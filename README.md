@@ -19,3 +19,7 @@ The skills, commands and automations the Veto product team's agents use every da
 - **Tinycast (MCP)**: controls the Tinycast launcher
 
 These files are copies of what runs on Sebastian's Mac.
+
+## Workflows
+
+- **ship-a-feature**: think → research → design → micro-interactions → make it work. [workflows/ship-a-feature.md](workflows/ship-a-feature.md)
