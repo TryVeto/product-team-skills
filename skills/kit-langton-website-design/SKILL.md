@@ -80,3 +80,9 @@ Copy this into `workflow/CHECKLIST.md` and tick it as you go.
 - The hero mark needs an interaction (drag or click, spring, small sound).
 - Show every platform the product runs on (a Mac / iPhone toggle).
 - "How it works" cards must carry the same story, not stand alone.
+
+## OG / link-preview images (required, learned from scrawl.kitlangton.com, 2026-11-26)
+Every page must ship a 1200×630 `og.png`. Kit's Scrawl card is the reference: a dark ground, the app icon and name top-left, a big two-line headline (the product's one-sentence promise), the shortcut keycaps under it, and the real product UI on the right, mid-action (a red circle, an arrow, the spoken note).
+Also ship a 1200×630 `og.mp4` (a 3–6 s loop of the demo's key moment) as `og:video`.
+Tags: og:type, og:site_name, og:title (product + promise), og:description (one plain sentence), og:url, og:image + type/width/height/alt (the alt describes what's drawn), og:video (+secure_url/type/width/height), twitter:card=summary_large_image, twitter:creator, twitter:title/description/image/image:alt.
+Every sub-page gets its own card, e.g. /credits shows the names. Check it with a real share in iMessage, Slack and X before calling the page done.

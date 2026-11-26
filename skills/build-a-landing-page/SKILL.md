@@ -40,3 +40,5 @@ Each step ends on its gate. A failed gate is fixed before the next step starts.
 - Cloudflare: `cf` cannot deploy a plain static folder (2026-11-26: `cf deploy` demands a dev server, `cf pages deploy` is legacy). `deploy.sh` uses Wrangler with cf's login and prints no token.
 - `score/` and `workflow/` never deploy: `deploy.sh` ships only root-level site files.
 - A tool that fails goes in the step's file with its exact error; continue with what does not depend on it. A failed Better Design call means the page is not reviewed: say so, never present it as passed.
+
+- Rubric item: a link-preview card, as a 1200×630 og.png (plus og.mp4) in Kit's Scrawl format, with full og/twitter tags. See kit-langton-website-design → "OG / link-preview images".
