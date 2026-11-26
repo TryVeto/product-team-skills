@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SLOT:meta  Replace title, description and favicon. -->
+<title>Hush: Present without the pings.</title>
+<meta name="description" content="Hush holds every notification while you share your screen, then hands them back when the call ends.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23d9d4ff'/%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS (Kit Langton product mode; measured values) ============ */
+:root{
+  --bg:#0a0a0b; --fg:#f4f4f5; --muted:#8e8e93; --faint:#48484a;
+  --line:rgba(255,255,255,.08); --card:#161618; --ink:#ff3b30;
+  /* SLOT:accent  one accent, used for meaning only (live, success, the product's own color) */
+  --accent:#9d8cff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-pop:cubic-bezier(.22,1.35,.36,1);
+  --ease-thumb:cubic-bezier(.22,1.25,.36,1); --ease-panel:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:linear-gradient(#2c2c2e,#1f1f21);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font:500 13px var(--sans);color:var(--fg);vertical-align:2px;margin:0 1px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ NAV ============ */
+.nav{height:58px;max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px var(--sans);letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.nav-links a{transition:color .18s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links .pill{background:rgba(255,255,255,.1);color:var(--fg);padding:7px 14px;border-radius:999px}
+
+/* ============ HERO ============ */
+.hero{text-align:center;padding:56px 24px 0}
+.mark{display:block;margin:0 auto;width:124px;height:124px;touch-action:none;cursor:grab;position:relative;border-radius:30%}
+.mark:active{cursor:grabbing}
+.mark svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.mark .glow{position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent);pointer-events:none;transition:transform .22s var(--ease-out),opacity .22s}
+.mark.pressed .glow{transform:scale(1.22);opacity:1}
+.mark-hint{height:18px;margin-top:6px;font-size:12px;color:var(--faint);transition:opacity .3s}
+.mark-hint.gone{opacity:0}
+h1{font:650 58px/1.05 var(--sans);letter-spacing:-.035em;margin-top:22px;text-wrap:balance}
+.lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:600px;margin:16px auto 0;text-wrap:pretty}
+.cta-row{margin-top:30px;display:flex;justify-content:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:46px;background:#f5f5f7;color:#000;font:600 15px var(--sans);padding:13px 22px 13px 20px;border-radius:999px;transition:transform .15s ease,background .15s}
+.btn-primary:hover{transform:translateY(-1px);background:#fff}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary svg{width:16px;height:16px}
+.cmd-pill{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 8px 0 20px;border-radius:999px;background:#111113;box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.05);font:14px var(--mono);color:#d1d1d6}
+.cmd-pill .p{color:var(--faint)} .cmd-pill .f{color:var(--muted)} .cmd-pill .s{color:var(--accent)}
+.cmd-pill .copy-btn{height:36px;border-radius:999px;padding:0 14px}
+.meta{margin-top:12px;font-size:13px;line-height:18px;color:var(--muted)}
+
+/* ============ DEMO: device toggle, stage, transport ============ */
+.demo{max-width:1240px;margin:0 auto;padding:44px 20px 0}
+.devices{position:relative;display:flex;width:max-content;margin:0 auto 22px;padding:4px;border-radius:999px;background:rgba(18,18,24,.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.06)}
+.devices[hidden]{display:none}
+.devices button{position:relative;z-index:1;height:38px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:7px;font:550 14px var(--sans);color:var(--muted);transition:color .2s,transform .24s var(--ease-pop)}
+.devices button[aria-selected=true]{color:var(--fg)}
+.devices button:active{transform:scale(.96)}
+.devices button svg{width:15px;height:15px}
+.devices .thumb{position:absolute;top:4px;left:0;height:38px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 .5px 0 rgba(255,255,255,.25);transition:transform .38s var(--ease-thumb),width .38s var(--ease-thumb)}
+.stage-wrap{position:relative;width:100%;aspect-ratio:1200/720;border-radius:16px;overflow:hidden;background:#0c0b16;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.stage{position:absolute;left:0;top:0;width:1200px;height:720px;transform-origin:0 0;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1));overflow:hidden;font:13px/1.35 var(--sans);color:#ececf0;user-select:none}
+.stage-wrap.m .stage{transition:transform .6s var(--ease-panel)}
+/* wallpaper: color lives only inside the frame; the frame ring stays neutral */
+.wall{position:absolute;inset:0;background:radial-gradient(900px 600px at 95% -10%,rgba(96,80,230,.55),transparent 60%),radial-gradient(800px 560px at -5% 110%,rgba(204,62,128,.34),transparent 60%),#0c0b16}
+.world{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+.world.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:50;pointer-events:none;transform-origin:3px 2px;will-change:transform}
+.cursor svg{width:22px;height:22px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5));transition:transform .09s ease-out}
+.cursor.down svg{transform:scale(.88)}
+.cursor.hide{opacity:0}
+.ring{position:absolute;z-index:49;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);pointer-events:none;animation:ring .46s var(--ease-out) forwards}
+@keyframes ring{from{transform:scale(.3);opacity:.6}to{transform:scale(1);opacity:0}}
+.play-pill,.end-btn{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;font:600 16px var(--sans);color:#fff;background:rgba(40,40,52,.55);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.1);transition:transform .32s var(--ease-pop),opacity .25s}
+.play-pill:hover,.end-btn:hover{transform:scale(1.035)}
+.play-pill:active,.end-btn:active{transform:scale(.96)}
+.play-pill{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:60}
+.play-pill.gone{opacity:0;pointer-events:none}
+.endcard{position:absolute;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(6,6,10,.36);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.endcard.on{opacity:1;pointer-events:auto}
+.transport{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tbtn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .15s,transform .12s}
+.tbtn:hover{background:rgba(255,255,255,.14)}
+.tbtn:active{transform:scale(.94)}
+.tbtn svg{width:14px;height:14px}
+.sound{flex:none;height:34px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);font-size:12px;color:var(--muted);transition:color .15s,background .15s}
+.sound[aria-pressed=true]{color:var(--fg);background:rgba(255,255,255,.16)}
+.sound svg{width:14px;height:14px}
+.chapters{flex:1;display:flex;gap:4px;margin-left:6px;min-width:0}
+.chap{position:relative;min-width:0;height:34px;padding-top:12px;text-align:left;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap::before{content:"";position:absolute;left:0;right:0;top:4px;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.chap::after{content:"";position:absolute;left:0;right:0;top:4px;height:3px;border-radius:2px;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.chap b{color:var(--faint);font-weight:500;margin-right:5px}
+.chap.cur{color:var(--fg)}
+.caption{min-height:26px;margin:10px auto 0;text-align:center;font-size:15px;color:var(--muted);max-width:760px}
+
+/* ============ SECTIONS BELOW ============ */
+.section{max-width:1080px;margin:0 auto;padding:56px 24px;border-top:1px solid var(--line)}
+.demo + .section{margin-top:64px}
+.section h2{font:600 22px var(--sans);letter-spacing:-.02em;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.06);display:flex;flex-direction:column}
+.card .art{position:relative;height:260px;overflow:hidden;background:radial-gradient(at 70% 0%,rgba(90,80,200,.18),transparent 60%),#0e0e12}
+.card .copy{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:600 16px var(--sans);letter-spacing:-.01em}
+.card p{font-size:14px;line-height:1.6;color:var(--muted)}
+.card .seek{align-self:flex-start;margin-top:auto;padding-top:10px;min-height:32px;font-size:13px;color:var(--fg);opacity:.8;transition:opacity .15s}
+.card .seek:hover{opacity:1}
+.card .seek b{color:var(--faint);font-weight:500}
+.controls{display:grid;grid-template-columns:300px 1fr;gap:0 24px}
+.controls h2{margin:0}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.key{display:grid;grid-template-columns:128px 1fr;align-items:center;min-height:46px;font-size:15px;color:var(--muted)}
+.install{display:grid;grid-template-columns:300px 1fr;gap:24px}
+.install-left .meta{text-align:left}
+.install-left .btn-primary{margin-top:2px}
+.blocks{display:flex;flex-direction:column;gap:14px}
+.block{border-radius:12px;background:#111113;box-shadow:0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.block header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted)}
+.copy-btn{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);font:500 12px var(--sans);color:var(--fg);transition:transform .12s ease-out,background .15s}
+.copy-btn:active{transform:scale(.96)}
+.block pre{padding:14px 16px;font:13px/26px var(--mono);color:#d1d1d6;white-space:pre-wrap;word-break:break-word}
+.block pre i{font-style:normal;color:var(--faint);user-select:none}
+.block p{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.55}
+footer{max-width:1080px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+footer .brand{font-size:13px;color:var(--muted)}
+footer .brand svg{width:18px;height:18px}
+.reveal{opacity:0;transform:translateY(4px);transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ PHONE WIDTHS ============ */
+@media (max-width:640px){
+  .nav{padding:0 16px}.nav-links a:not(.pill){display:none}
+  .nav-links .pill{min-height:44px;display:inline-flex;align-items:center}
+  .hero{padding-top:36px}
+  h1{font-size:40px}
+  .lede{font-size:17px}
+  .demo{padding:36px 12px 0}
+  .devices button{height:44px}.devices .thumb{height:44px}
+  .stage-wrap.m{aspect-ratio:660/600}
+  .stage-wrap.m.portrait{aspect-ratio:360/640}
+  .tbtn{width:44px;height:44px}.sound{height:44px}
+  .transport{flex-wrap:wrap}
+  .chapters{flex-basis:100%;margin-left:0}
+  .chap{height:44px;padding-top:16px;min-width:44px}
+  .chap span{display:none}
+  .brand{min-height:44px}
+  .cards{grid-template-columns:1fr}
+  .controls,.install{grid-template-columns:1fr}
+  .keys{grid-template-columns:1fr}
+  .card .seek{min-height:44px}
+  .copy-btn{height:44px;padding:0 14px}
+  .section{padding:44px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .stage-wrap.m .stage{transition:none}
+  .reveal{transform:none;transition:opacity .2s}
+  .devices .thumb{transition:none}
+}
+
+/* ================================================================
+   SLOT:world-css  Everything below styles the fake devices.
+   Keep true OS sizes: macOS 13px UI, 28px menubar, 12px traffic lights;
+   iOS screen is a 393x852 box scaled by .76 (17px body, 34px large title).
+   ================================================================ */
+.menubar{position:absolute;left:0;right:0;top:0;height:28px;padding:0 14px;display:flex;align-items:center;gap:18px;background:rgba(20,18,34,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:#f2f2f7;z-index:20}
+.menubar b{font-weight:700}
+.menubar .right{margin-left:auto;display:flex;gap:14px;align-items:center}
+.menubar .right svg{width:16px;height:16px}
+.win{position:absolute;border-radius:10px;background:#1e1e22;box-shadow:0 0 0 .5px rgba(255,255,255,.14),0 22px 60px rgba(0,0,0,.55);overflow:hidden}
+.win .bar{height:34px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:#b8b8c0}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i+i{background:#febc2e}.lights i+i+i{background:#28c840}
+.win .title{flex:1;text-align:center;margin-right:52px}
+/* example world */
+.slide{position:absolute;left:60px;top:70px;width:700px;height:470px}
+.slide .canvas{position:absolute;inset:34px 0 0;background:linear-gradient(160deg,#f3f1ec,#e6e2da);color:#1d1d1f;padding:48px 52px}
+.slide .canvas h4{font:700 34px/1.1 var(--sans);letter-spacing:-.02em}
+.slide .canvas p{margin-top:12px;font-size:17px;color:#55534e}
+.slide .canvas .bars{position:absolute;left:52px;right:52px;bottom:48px;height:170px;display:flex;align-items:flex-end;gap:22px}
+.slide .canvas .bars i{flex:1;border-radius:6px 6px 0 0;background:#2b2b2e}
+.slide .canvas .bars i:last-child{background:#5b4bdb}
+.share{position:absolute;left:290px;top:44px;height:30px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:8px;background:#e5484d;color:#fff;font:600 12px var(--sans);opacity:0;transform:translateY(-4px);transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
+.share.on{opacity:1;transform:none}
+.share .dot{width:7px;height:7px;border-radius:50%;background:#fff}
+.banner{position:absolute;right:14px;top:40px;width:340px;padding:11px 13px;border-radius:14px;display:flex;gap:10px;background:rgba(48,46,58,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateX(24px);transition:opacity .3s var(--ease-out),transform .36s var(--ease-out);z-index:30}
+.banner.on{opacity:1;transform:none}
+.banner .ic{flex:none;width:34px;height:34px;border-radius:8px;background:#4a154b;display:grid;place-items:center;font:700 16px var(--sans);color:#fff}
+.banner b{display:block;font-size:13px}
+.banner span{font-size:13px;color:#d6d6de}
+.client{position:absolute;left:790px;top:70px;width:350px;height:250px}
+.client .face{position:absolute;inset:34px 0 0;background:radial-gradient(circle at 50% 42%,#3a3550 0 46px,transparent 47px),radial-gradient(ellipse 90px 60px at 50% 100%,#3a3550 0 99%,transparent),#25222f}
+.client .name{position:absolute;left:10px;bottom:8px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.5);font-size:12px}
+.wince{position:absolute;left:50%;top:118px;translate:-50% 0;font:600 12px var(--sans);color:#fff;padding:4px 9px;border-radius:999px;background:#e5484d;opacity:0;transition:opacity .2s}
+.wince.on{opacity:1}
+.hushicon{display:grid;place-items:center;width:20px;height:16px;border-radius:4px;transition:background .2s}
+.hushicon.on{background:rgba(157,140,255,.35)}
+.held{position:absolute;right:14px;top:36px;width:300px;border-radius:12px;padding:12px;background:rgba(36,34,46,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(255,255,255,.16),0 16px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(-4px) scale(.985);transition:opacity .3s var(--ease-out),transform .36s var(--ease-out);z-index:31}
+.held.on{opacity:1;transform:none}
+.held h5{font:600 13px var(--sans);display:flex;justify-content:space-between;color:#fff}
+.held h5 span{color:#a8a8b3;font-weight:400}
+.held ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.held li{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06);font-size:12.5px;opacity:0;transform:translateY(2px);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.held li.on{opacity:1;transform:none}
+.held li b{font-weight:600}
+.ghost{position:absolute;right:14px;top:40px;width:340px;padding:11px 13px;border-radius:14px;display:flex;gap:10px;background:rgba(48,46,58,.82);box-shadow:0 0 0 .5px rgba(255,255,255,.16);font-size:13px;opacity:0;transform-origin:92% 0;transition:opacity .2s,transform .36s var(--ease-out);z-index:29}
+.ghost.on{opacity:1}
+.ghost.caught{opacity:0;transform:translate(-8px,-30px) scale(.08)}
+.ghost .ic{flex:none;width:34px;height:34px;border-radius:8px;background:#4a154b;display:grid;place-items:center;font:700 16px var(--sans);color:#fff}
+.counter{position:absolute;right:58px;top:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:#120f2a;font:700 10px/16px var(--sans);text-align:center;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease-pop);z-index:21}
+.counter.on{opacity:1;transform:none}
+/* iPhone world */
+.phone{position:absolute;left:50%;top:24px;width:324px;height:672px;margin-left:-162px;border-radius:54px;background:#0b0b0d;box-shadow:0 0 0 2px #2a2a30,0 0 0 6px #121216,0 30px 80px rgba(0,0,0,.6)}
+.screen{position:absolute;left:12px;top:12px;width:393px;height:852px;transform:scale(.763);transform-origin:0 0;border-radius:56px;overflow:hidden;background:linear-gradient(180deg,#1b1830,#0d0c16);font:17px/1.3 var(--sans);color:#fff}
+.island{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;z-index:5}
+.status{height:54px;padding:18px 32px 0;display:flex;justify-content:space-between;font:600 17px var(--sans)}
+.lock-time{text-align:center;margin-top:40px;font:700 92px/1 var(--sans);letter-spacing:-.02em;color:#e9e6ff}
+.lock-date{text-align:center;font:600 19px var(--sans);color:#cfcbe8;margin-top:6px}
+.ios-note{margin:12px 14px 0;padding:14px 16px;border-radius:22px;background:rgba(60,58,72,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease-out),transform .36s var(--ease-out)}
+.ios-note.on{opacity:1;transform:none}
+.ios-note b{display:block;font-size:15px}
+.ios-note.bad{background:rgba(229,72,77,.32)}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">
+    <!-- SLOT:brand-mark  small version of the hero object, 26px -->
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bm" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9adff"/><stop offset="1" stop-color="#3b2f8f"/></radialGradient></defs><circle cx="32" cy="32" r="24" fill="url(#bm)"/></svg>
+    Hush
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a><a href="#install">Install</a><a class="pill" href="#install">Download</a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <!-- SLOT:hero-object  A lit, tilted object that IS the product's idea. Not an app tile. Layered gradients + specular arc + glow. -->
+  <button class="mark" id="mark" type="button" aria-label="Drag the Hush mark">
+    <span class="glow"></span>
+    <svg viewBox="0 0 124 124" aria-hidden="true">
+      <defs>
+        <radialGradient id="hb" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d4ccff"/><stop offset=".72" stop-color="#6a58e0"/><stop offset="1" stop-color="#1d1650"/></radialGradient>
+        <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="62" cy="112" rx="34" ry="5" fill="#000" opacity=".55"/>
+      <g transform="rotate(-18 62 60)">
+        <circle cx="62" cy="58" r="46" fill="url(#hb)"/>
+        <path d="M30 44 A36 36 0 0 1 70 20" stroke="url(#hs)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+        <rect x="40" y="55" width="44" height="7" rx="3.5" fill="#1d1650" opacity=".85"/>
+      </g>
+    </svg>
+  </button>
+  <p class="mark-hint" id="markHint">Drag me</p>
+  <!-- SLOT:copy  Headline 2-6 words, ends in a full stop. Lede 12-22 words: the literal mechanism, keycaps inline. -->
+  <h1>Present without the pings.</h1>
+  <p class="lede">Hush holds every notification while you share your screen, then hands them back the moment the call ends.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.4c0-1.6 1.3-2.3 1.3-2.4-.7-1.1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4zM9.7 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>Download for Mac</a>
+  </div>
+  <p class="meta">Free while in beta. macOS 15 or later, iPhone with iOS 18.</p>
+</header>
+
+<section class="demo" aria-labelledby="demoTitle">
+  <h2 class="sr" id="demoTitle">Demo: Maya's Thursday pitch</h2>
+  <!-- Device toggle: one button per world in STORY.worlds. Hidden automatically when there is only one. -->
+  <div class="devices" id="devices" role="tablist" aria-label="Platform"><span class="thumb" id="thumb"></span></div>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="wall"></div>
+
+      <!-- SLOT:world-mac  The Mac world, 1200x720. Everything the story needs, laid out once; render() toggles states. -->
+      <div class="world" data-world="mac">
+        <div class="menubar"><svg viewBox="0 0 16 16" width="14" height="14"><path fill="#fff" d="M11.2 8.4c0-1.6 1.3-2.3 1.3-2.4-.7-1.1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4zM9.7 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg><b>Keynote</b><span>File</span><span>Edit</span><span>View</span><span>Play</span>
+          <div class="right"><span class="hushicon" id="hushIcon"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="5" y="7.3" width="6" height="1.5" rx=".7" fill="#fff"/></svg></span><span class="num" id="clock">Thu 2:00 PM</span></div>
+        </div>
+        <span class="counter num" id="counter">0</span>
+        <div class="win slide"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Q3 Renewal, Northwind.key</span></div>
+          <div class="canvas"><h4>Renewal plan for Northwind</h4><p>Three changes for next quarter</p><div class="bars"><i style="height:42%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:90%"></i></div></div>
+        </div>
+        <div class="win client"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Zoom</span></div><div class="face"></div><span class="name">Dana, Northwind</span><span class="wince" id="wince">Dana can see this</span></div>
+        <div class="share" id="share"><span class="dot"></span>You are sharing your screen</div>
+        <div class="banner" id="b1"><div class="ic">#</div><div><b>Leo in #sales</b><span>did she approve the discount or are we eating it again</span></div></div>
+        <div class="ghost" id="g1"><div class="ic">#</div><div><b>Leo in #sales</b><br>ok but seriously, the discount?</div></div>
+        <div class="ghost" id="g2"><div class="ic" style="background:#2c6be0">31</div><div><b>Calendar</b><br>Standup moved to 3:30</div></div>
+        <div class="held" id="held"><h5>Held while you presented <span id="heldN">3</span></h5>
+          <ul><li id="h1"><b>Leo</b>: did she approve the discount</li><li id="h2"><b>Calendar</b>: Standup moved to 3:30</li><li id="h3"><b>Mom</b>: call me when you can</li></ul></div>
+      </div>
+
+      <!-- SLOT:world-iphone  The iPhone world. Phone centred; the .screen is true iOS size (393x852) scaled .763. -->
+      <div class="world" data-world="iphone">
+        <div class="phone"><div class="screen"><div class="island"></div>
+          <div class="status"><span class="num">2:00</span><span>5G</span></div>
+          <div class="lock-time num" id="pTime">2:00</div><div class="lock-date">Thursday, October 15</div>
+          <div class="ios-note bad" id="pBad"><b>Leo</b>did she approve the discount or are we eating it again</div>
+          <div class="ios-note" id="pHeld"><b>Hush</b><span id="pHeldT">Holding notifications until your call ends</span></div>
+          <div class="ios-note" id="pGhost"><b>Leo</b>ok but seriously, the discount?</div>
+          <div class="ios-note" id="pBack"><b>3 held while you presented</b>Leo, Calendar, Mom</div>
+        </div></div>
+      </div>
+
+      <div class="cursor" id="cursor"><svg viewBox="0 0 22 22"><path d="M3 2l14 9.2-6.3 1.2 3.7 6.6-2.4 1.3-3.7-6.6L3.6 18z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    </div>
+    <button class="play-pill" id="playPill" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Play with sound</button>
+    <div class="endcard" id="endcard"><button class="end-btn" id="replay" type="button">↻ Replay</button><button class="end-btn" id="endNext" type="button"></button></div>
+  </div>
+  <div class="transport">
+    <button class="tbtn" id="playBtn" type="button" aria-label="Pause"><svg viewBox="0 0 14 14" id="playIcon"><path d="M3.5 2h2.5v10H3.5zM8 2h2.5v10H8z" fill="currentColor"/></svg></button>
+    <button class="tbtn" id="restartBtn" type="button" aria-label="Restart"><svg viewBox="0 0 14 14"><path d="M7 2.5a4.5 4.5 0 1 1-4.3 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.2 1.8v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false"><svg viewBox="0 0 14 14"><path d="M2 5h2.5L8 2v10L4.5 9H2z" fill="currentColor"/><path d="M10 4.5c1 .8 1 4.2 0 5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>Sound</button>
+    <div class="chapters" id="chapters"></div>
+  </div>
+  <p class="caption" id="caption"></p>
+</section>
+
+<!-- SLOT:how  3-4 cards. Each card = one chapter of the SAME story, same person, same data. data-chapter is the chapter index. -->
+<section class="section" id="how" aria-labelledby="howTitle">
+  <h2 id="howTitle">How it works</h2>
+  <div class="cards">
+    <article class="card reveal" data-chapter="1"><div class="art" aria-hidden="true"></div><div class="copy"><h3>Turns on when you share</h3><p>Maya clicks Share in Zoom, and the Hush icon lights before her first slide.</p><button class="seek" data-seek="1" type="button"><b>2</b> Watch it in the demo</button></div></article>
+    <article class="card reveal" data-chapter="2"><div class="art" aria-hidden="true"></div><div class="copy"><h3>Holds pings without a sound</h3><p>Leo's message waits in the menu bar while Dana sees only slides.</p><button class="seek" data-seek="2" type="button"><b>3</b> Watch it in the demo</button></div></article>
+    <article class="card reveal" data-chapter="3"><div class="art" aria-hidden="true"></div><div class="copy"><h3>Hands back in order</h3><p>When the call ends, Leo, the calendar change and Mom arrive as one short list.</p><button class="seek" data-seek="3" type="button"><b>4</b> Watch it in the demo</button></div></article>
+    <article class="card reveal" data-chapter="0"><div class="art" aria-hidden="true"></div><div class="copy"><h3>Same on your iPhone</h3><p>Mirror to a TV or share from FaceTime, and the lock screen stays just as quiet.</p><button class="seek" data-seek="0" type="button"><b>1</b> Watch it in the demo</button></div></article>
+  </div>
+</section>
+
+<section class="section" id="install" aria-labelledby="installTitle">
+  <div class="install">
+    <div class="install-left"><h2 id="installTitle">Install</h2>
+      <a class="btn-primary" href="#install">Download for Mac</a>
+      <p class="meta">macOS 15 or later.</p></div>
+    <div class="blocks">
+      <div class="block"><header>Homebrew<button class="copy-btn" data-copy="brew install --cask hush" type="button">Copy</button></header><pre><i>$ </i>brew install --cask hush</pre></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#b9adff"/></svg>Hush</span><span>Your mom will still call. Later.</span></footer>
+
+<!-- ================================================================
+     STORY: the only script you edit. Times are seconds.
+     ================================================================ -->
+<script>
+window.STORY = {
+  // One entry per platform the product runs on. Order = toggle order. First one is the default.
+  worlds: [
+    { id: 'mac',    label: 'Mac',    icon: 'mac'    },
+    { id: 'iphone', label: 'iPhone', icon: 'iphone' },
+  ],
+  // 4-6 chapters, 3-8 s each, 20-40 s total. Chapter 0 is the bad moment; the last is that moment fixed.
+  // caption: one sentence, present tense, names the person; it is the story for anyone who cannot see the stage.
+  chapters: [
+    { label: 'Ping',    start: 0,    caption: 'Maya shares her screen with a client, and Leo’s message lands on top of her slide.' },
+    { label: 'Share',   start: 6,    caption: 'Next pitch: the moment Maya starts sharing, Hush turns on by itself.' },
+    { label: 'Hold',    start: 11,   caption: 'Leo pings again. Dana sees only the slide; the menu bar counts what waits.' },
+    { label: 'Hand back', start: 18, caption: 'The call ends and Hush hands back all three, in order.' },
+  ],
+  end: 25,
+  payoffT: 21.5,          // the still that best explains the product: reduced motion and review use it
+  nextWorldLabel: 'Watch it on iPhone',   // end-card second button when there are 2+ worlds
+  // Sound cues. Sparse: one per visible event that matters, at most one every 2 s, 14 max, nothing for typing.
+  // Each cue names the visible change it belongs to; the scorer checks the stage changes at that time.
+  cues: [
+    { t: 1.4,  sound: 'thud',  what: 'Leo banner lands on the shared slide' },
+    { t: 7.2,  sound: 'click', what: 'cursor clicks Share' },
+    { t: 13.0, sound: 'tick',  what: 'Leo\'s second ping is caught before it lands' },
+    { t: 15.5, sound: 'tick',  what: 'the calendar ping is caught too' },
+    { t: 19.0, sound: 'chime', what: 'held list opens with all three' },
+  ],
+  // Cursor keyframes per world: [t, x, y, 'click'?] in world pixels (1200x720). Omit a world to hide the cursor there.
+  cursor: {
+    mac: [[0, 640, 600], [5.6, 640, 600], [6.6, 420, 60], [7.2, 420, 58, 'click'], [9, 520, 400], [18.2, 520, 400], [18.9, 1078, 14, 'click'], [24, 1060, 120]],
+  },
+  // Phone widths: the Mac world zooms to one rectangle per chapter [x, y, w, h]. iPhone world uses its phone.
+  focus: {
+    mac:    [[40, 30, 1160, 520], [260, 30, 640, 420], [700, 0, 500, 360], [760, 0, 440, 260]],
+    iphone: [[420, 16, 360, 690]],
+  },
+  hero: { // the hero object's own small moment on click (no drag): add a class for 900 ms
+    pokeClass: 'poked',
+  },
+};
+
+// render(t, prev, world): derive EVERYTHING from t. No timers, no state, no setTimeout.
+// Helpers from the engine: on(t,a,b) true when a<=t<b (b optional), prog(t,a,b) 0..1 eased, typed(text,t,a,cps), set(el,cls,bool), $(sel)
+function render(t, prev, world, h) {
+  const { on, set, $ } = h;
+  if (world === 'mac') {
+    set($('#b1'), 'on', on(t, 1.4, 5.4));
+    set($('#wince'), 'on', on(t, 1.9, 5.4));
+    set($('#share'), 'on', on(t, 7.2, 18.9) || on(t, 0, 5.4));
+    set($('#hushIcon'), 'on', on(t, 7.6, 19));
+    // a held ping is visibly caught: it starts to land, then shrinks into the menu bar icon (the cue sounds as it lands)
+    set($('#g1'), 'on', on(t, 12.4, 13.4)); set($('#g1'), 'caught', t >= 13);
+    set($('#g2'), 'on', on(t, 14.9, 15.9)); set($('#g2'), 'caught', t >= 15.5);
+    const n = t >= 15.5 ? 3 : t >= 14.2 ? 2 : t >= 13 ? 1 : 0;
+    $('#counter').textContent = n; set($('#counter'), 'on', n > 0 && t < 19);
+    set($('#held'), 'on', t >= 19);
+    ['#h1', '#h2', '#h3'].forEach((s, i) => set($(s), 'on', t >= 19.15 + i * .12));
+    $('#clock').textContent = t < 6 ? 'Thu 2:00 PM' : t < 18 ? 'Thu 3:00 PM' : 'Thu 3:31 PM';
+  } else {
+    set($('#pBad'), 'on', on(t, 1.4, 5.4));
+    set($('#pHeld'), 'on', on(t, 7.6, 18.6));
+    set($('#pGhost'), 'on', on(t, 12.4, 13) || on(t, 14.9, 15.5));
+    const n = t >= 15.5 ? 3 : t >= 14.2 ? 2 : t >= 13 ? 1 : 0;
+    $('#pHeldT').textContent = n ? `Holding ${n} until your call ends` : 'Holding notifications until your call ends';
+    set($('#pBack'), 'on', t >= 19);
+    $('#pTime').textContent = t < 6 ? '2:00' : t < 18 ? '3:00' : '3:31';
+  }
+}
+</script>
+
+<!-- ================================================================
+     ENGINE: do not edit. Clock, transport, sound, cursor, toggle, hero spring,
+     phone focus, reduced motion, ?t= ?world= and window.__stageAt for review.
+     ================================================================ -->
+<script>
+(() => {
+'use strict';
+const S = window.STORY, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage'), wrap = $('#wrap'), qs = new URLSearchParams(location.search);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const H = {
+  $, $$, ease, clamp,
+  on: (t, a, b = Infinity) => t >= a && t < b,
+  prog: (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1)),
+  typed: (text, t, a, cps = 18) => text.slice(0, clamp(Math.floor((t - a) * cps), 0, text.length)),
+  set: (el, cls, v) => el && el.classList.toggle(cls, !!v),
+};
+window.__soundLog = []; window.__firstGesture = null; window.__audioCreated = null;
+addEventListener('pointerdown', () => { window.__firstGesture ??= performance.now(); }, true);
+addEventListener('keydown', () => { window.__firstGesture ??= performance.now(); }, true);
+
+/* ---------- sound: Web Audio synth, opt-in ---------- */
+let ac = null, master = null, soundOn = false;
+function audio() {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); window.__audioCreated = performance.now();
+    master = ac.createGain(); master.gain.value = .2; master.connect(ac.destination); }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, d, type = 'sine', vol = .5, at = 0, glide) {
+  const a = audio(), o = a.createOscillator(), g = a.createGain(), s = a.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, s); if (glide) o.frequency.exponentialRampToValueAtTime(glide, s + d);
+  g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + .006); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+  o.connect(g); g.connect(master); o.start(s); o.stop(s + d + .02);
+}
+function noise(d, f, q = 1, vol = .4) {
+  const a = audio(), n = Math.ceil(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), c = b.getChannelData(0);
+  for (let i = 0; i < n; i++) c[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const src = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+  bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.value = vol; src.buffer = b;
+  src.connect(bp); bp.connect(g); g.connect(master); src.start();
+}
+const SYN = {
+  tick: () => tone(2200, .035, 'sine', .22),
+  click: () => { noise(.03, 3200, 2, .5); tone(1400, .03, 'sine', .15); },
+  tap: () => tone(1250, .05, 'sine', .25),
+  pop: () => { tone(520, .08, 'sine', .35); tone(780, .1, 'sine', .3, .05); },
+  swish: () => noise(.22, 1800, .7, .25),
+  thud: () => { tone(150, .18, 'sine', .55, 0, 90); noise(.05, 600, 1, .2); },
+  chime: () => { tone(659, .5, 'triangle', .28); tone(988, .7, 'sine', .3, .11); },
+  hero: (k = 1) => { tone(420 + 260 * k, .12, 'sine', .32); tone(630 + 380 * k, .16, 'sine', .2, .05); },
+};
+function play(name, meta) {
+  window.__soundLog.push({ name, t: +t.toFixed(3), ms: Math.round(performance.now()), ...meta });
+  try { SYN[name] ? SYN[name]() : SYN.tick(); } catch (e) {}
+}
+
+/* ---------- clock and state ---------- */
+const CH = S.chapters, END = S.end;
+let t = 0, playing = false, userPaused = false, held = false, ended = false, started = false, inView = false;
+let world = (qs.get('world') && S.worlds.some(w => w.id === qs.get('world'))) ? qs.get('world') : S.worlds[0].id;
+const chapterAt = x => { let i = 0; CH.forEach((c, k) => { if (x >= c.start) i = k; }); return i; };
+
+/* ---------- chapters UI ---------- */
+const chapEls = CH.map((c, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chap';
+  const len = (CH[i + 1] ? CH[i + 1].start : END) - c.start;
+  b.style.flexGrow = len; b.innerHTML = `<b>${i + 1}</b><span>${c.label}</span>`;
+  b.setAttribute('aria-label', `Chapter ${i + 1}: ${c.label}`);
+  b.addEventListener('click', () => { interact(); seek(c.start); resume(); });
+  $('#chapters').appendChild(b); return b;
+});
+
+/* ---------- worlds and toggle ---------- */
+const ICON = {
+  mac: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 14h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  iphone: '<svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  terminal: '<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6l2 2-2 2M8 10.5h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  cloud: '<svg viewBox="0 0 16 16"><path d="M4.5 12.5h7a3 3 0 0 0 .3-6 4 4 0 0 0-7.6 1A2.5 2.5 0 0 0 4.5 12.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  watch: '<svg viewBox="0 0 16 16"><rect x="4" y="3.5" width="8" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.5l.5-2h3l.5 2M6 12.5l.5 2h3l.5-2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
+};
+const devices = $('#devices'), thumb = $('#thumb');
+const tabEls = S.worlds.map(w => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.world = w.id;
+  b.innerHTML = (ICON[w.icon] || '') + w.label;
+  b.addEventListener('click', () => { interact(); setWorld(w.id); if (ended) { seek(0); } resume(); });
+  devices.appendChild(b); return b;
+});
+devices.hidden = S.worlds.length < 2;
+function placeThumb() { const b = tabEls.find(x => x.dataset.world === world); if (!b) return; thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = `translateX(${b.offsetLeft}px)`; }
+function setWorld(id) {
+  world = id;
+  $$('.world').forEach(el => el.classList.toggle('on', el.dataset.world === id));
+  tabEls.forEach(b => b.setAttribute('aria-selected', b.dataset.world === id));
+  placeThumb(); layout(); renderAll(t, t);
+  const others = S.worlds.filter(w => w.id !== world);
+  $('#endNext').textContent = others.length ? (S.nextWorldLabel && world === S.worlds[0].id ? S.nextWorldLabel : `Watch it on ${others[0].label}`) + ' →' : 'Download →';
+}
+
+/* ---------- layout: scale the fixed world; phones zoom to a focus rect ---------- */
+let mobile = false;
+function layout() {
+  const W = wrap.clientWidth; mobile = innerWidth <= 640;
+  wrap.classList.toggle('m', mobile);
+  const f = S.focus && S.focus[world];
+  wrap.classList.toggle('portrait', mobile && world !== 'mac' && !!f && f[0] && f[0][3] > f[0][2]);
+  const Hh = wrap.clientHeight;
+  if (!mobile || !f) { stage.style.setProperty('--s', W / 1200); stage.style.setProperty('--tx', '0px'); stage.style.setProperty('--ty', '0px'); return; }
+  const r = f[Math.min(chapterAt(t), f.length - 1)] || f[0];
+  const s = Math.min(W / r[2], Hh / r[3]);
+  stage.style.setProperty('--s', s);
+  stage.style.setProperty('--tx', (-r[0] * s + (W - r[2] * s) / 2) + 'px');
+  stage.style.setProperty('--ty', (-r[1] * s + (Hh - r[3] * s) / 2) + 'px');
+}
+addEventListener('resize', () => { layout(); placeThumb(); });
+
+/* ---------- cursor ---------- */
+const cur = $('#cursor');
+function cursorAt(x) {
+  const k = S.cursor && S.cursor[world];
+  if (!k || !k.length) { cur.classList.add('hide'); return; }
+  cur.classList.remove('hide');
+  let i = 0; while (i < k.length - 1 && x >= k[i + 1][0]) i++;
+  const a = k[i], b = k[Math.min(i + 1, k.length - 1)];
+  const u = b === a || b[0] === a[0] ? 1 : ease(clamp((x - a[0]) / (b[0] - a[0]), 0, 1));
+  const dx = b[1] - a[1], dy = b[2] - a[2], dist = Math.hypot(dx, dy) || 1, bend = .05 * Math.min(240, dist) * 4 * u * (1 - u);
+  const px = a[1] + dx * u - dy / dist * bend, py = a[2] + dy * u + dx / dist * bend;
+  cur.style.transform = `translate(${px - 3}px,${py - 2}px)`;
+  cur.classList.toggle('down', k.some(p => p[3] === 'click' && x >= p[0] - .06 && x < p[0] + .14));
+}
+function clickRings(now, prev) {
+  const k = S.cursor && S.cursor[world]; if (!k) return;
+  k.forEach(p => { if (p[3] === 'click' && prev < p[0] && p[0] <= now && now - prev < .5) {
+    const r = document.createElement('span'); r.className = 'ring'; r.style.left = p[1] + 'px'; r.style.top = p[2] + 'px';
+    stage.appendChild(r); setTimeout(() => r.remove(), 600); } });
+}
+
+/* ---------- render ---------- */
+let lastCh = -1;
+function renderAll(now, prev) {
+  try { render(now, prev, world, H); } catch (e) { console.error(e); }
+  cursorAt(now); clickRings(now, prev);
+  const ci = chapterAt(now);
+  chapEls.forEach((el, i) => {
+    const a = CH[i].start, b = CH[i + 1] ? CH[i + 1].start : END;
+    el.style.setProperty('--p', clamp((now - a) / (b - a), 0, 1)); el.classList.toggle('cur', i === ci);
+  });
+  if (ci !== lastCh) { lastCh = ci; $('#caption').textContent = CH[ci].caption; if (mobile) layout(); }
+  if (soundOn && playing && now - prev < .5) S.cues.forEach(c => {
+    if (prev < c.t && c.t <= now && (!c.world || c.world === world)) play(c.sound, { cue: c.t, what: c.what });
+  });
+}
+function seek(x) { const p = t; t = clamp(x, 0, END); ended = t >= END; $('#endcard').classList.toggle('on', ended); renderAll(t, t === p ? t : -1e9); if (mobile) layout(); }
+// note: prev=-1e9 on a jump means "big step", so one-shot effects (sounds, rings) never fire on a seek
+function setPlaying(v) {
+  playing = v; $('#playBtn').setAttribute('aria-label', v ? 'Pause' : 'Play');
+  $('#playIcon').innerHTML = v ? '<path d="M3.5 2h2.5v10H3.5zM8 2h2.5v10H8z" fill="currentColor"/>' : '<path d="M3.5 1.8v10.4l8.5-5.2z" fill="currentColor"/>';
+}
+function resume() { held = false; userPaused = false; if (t >= END) seek(0); setPlaying(true); }
+function interact() { started = true; $('#playPill').classList.add('gone'); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (playing && !document.hidden) {
+    const p = t; t = Math.min(END, t + dt); renderAll(t, p);
+    if (t >= END) { setPlaying(false); ended = true; $('#endcard').classList.add('on'); }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- controls ---------- */
+$('#playBtn').addEventListener('click', () => { interact(); if (playing) { userPaused = true; setPlaying(false); } else resume(); });
+$('#restartBtn').addEventListener('click', () => { interact(); seek(0); resume(); });
+function setSound(v) { soundOn = v; $('#soundBtn').setAttribute('aria-pressed', v); if (v) audio(); }
+$('#soundBtn').addEventListener('click', () => { interact(); setSound(!soundOn); });
+$('#playPill').addEventListener('click', () => { interact(); setSound(true); seek(0); resume(); });
+$('#replay').addEventListener('click', () => { seek(0); resume(); });
+$('#endNext').addEventListener('click', () => {
+  const others = S.worlds.filter(w => w.id !== world);
+  if (others.length) { setWorld(others[0].id); seek(0); resume(); } else location.hash = '#install';
+});
+$$('[data-seek]').forEach(b => b.addEventListener('click', () => {
+  interact(); const c = CH[+b.dataset.seek]; if (!c) return;
+  seek(c.start); resume(); wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+}));
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+  const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1400);
+}));
+new IntersectionObserver(es => es.forEach(e => {
+  inView = e.isIntersecting;
+  if (inView && !userPaused && !held && !ended && !reduce && !playing) setPlaying(true);
+  if (!inView && playing) setPlaying(false);
+}), { threshold: .4 }).observe(wrap);
+const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .2 });
+$$('.reveal').forEach(el => reduce ? el.classList.add('in') : rv.observe(el));
+
+/* ---------- hero object: drag with a spring, poke on click, small sound ---------- */
+const mark = $('#mark'), hint = $('#markHint');
+let mx = 0, my = 0, vx = 0, vy = 0, drag = null, spring = false, moved = 0, rot = 0, vr = 0;
+const K = 170, C = 13;  // ~0.48 s, bounce ~.5: lively but settles
+function applyMark() { mark.style.transform = `translate(${mx}px,${my}px) rotate(${rot}deg)`; }
+mark.addEventListener('pointerdown', e => {
+  mark.setPointerCapture(e.pointerId); drag = { x: e.clientX - mx, y: e.clientY - my }; moved = 0; spring = false;
+  mark.classList.add('pressed'); hint.classList.add('gone');
+});
+mark.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const rx = e.clientX - drag.x, ry = e.clientY - drag.y, d = Math.hypot(rx, ry) || 1, lim = 90;
+  const k = d > lim ? (lim + (d - lim) * .25) / d : 1;   // rubber band past 90px
+  mx = rx * k; my = ry * k; moved = Math.max(moved, Math.hypot(mx, my)); applyMark();
+});
+function release() {
+  if (!drag) return; drag = null; mark.classList.remove('pressed');
+  const strength = clamp(moved / 90, 0, 1);
+  if (moved < 4) { vr = 260; mark.classList.add(S.hero.pokeClass); setTimeout(() => mark.classList.remove(S.hero.pokeClass), 900); }
+  play('hero', { k: strength, hero: true }); window.__heroLog = (window.__heroLog || 0) + 1;
+  spring = true;
+}
+mark.addEventListener('pointerup', release); mark.addEventListener('pointercancel', release);
+mark.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vr = 260; play('hero', { k: .3, hero: true }); spring = true; } });
+let lt = performance.now();
+(function step(now) {
+  const dt = Math.min(.032, (now - lt) / 1000); lt = now;
+  if (spring && !reduce) {
+    const ax = -K * mx - C * vx, ay = -K * my - C * vy, ar = -K * rot - C * vr;
+    vx += ax * dt; vy += ay * dt; vr += ar * dt; mx += vx * dt; my += vy * dt; rot += vr * dt;
+    if (Math.abs(mx) + Math.abs(my) + Math.abs(rot) < .05 && Math.abs(vx) + Math.abs(vy) + Math.abs(vr) < .05) { mx = my = rot = vx = vy = vr = 0; spring = false; }
+    applyMark();
+  } else if (spring && reduce) { mx = my = rot = 0; spring = false; applyMark(); }
+  requestAnimationFrame(step);
+})(lt);
+
+/* ---------- boot ---------- */
+setWorld(world);
+const qt = qs.get('t');
+if (qt !== null) { held = true; interact(); seek(parseFloat(qt) || 0); }
+else if (reduce) { held = true; seek(S.payoffT); }
+else seek(0);
+setPlaying(false);
+requestAnimationFrame(frame);
+window.__stageAt = (x, w) => { if (w) setWorld(w); held = true; setPlaying(false); interact(); seek(x); return { t, world, chapter: chapterAt(t) }; };
+window.__stage = { get t() { return t; }, get world() { return world; }, get playing() { return playing; }, get soundOn() { return soundOn; },
+  END, chapters: CH, cues: S.cues, worlds: S.worlds.map(w => w.id), payoffT: S.payoffT, setSound, play: () => { interact(); resume(); } };
+})();
+</script>
+</body>
+</html>

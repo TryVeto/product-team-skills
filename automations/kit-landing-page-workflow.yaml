@@ -1,0 +1,13 @@
+name: Kit Langton landing page
+description: Sebastian types "/kit-langton-landing-page <request>" (or "!kit-langton-landing-page <request>"). Bernstein runs the build-a-landing-page skill end to end and posts the live URL only once it scores 9.5 or higher.
+enabled: true
+trigger:
+  on: message_posted
+  filter: 'trigger_author == "2c1c851a122429436c712140a28bb68fda1bedc137fdc22bcb6a984a1e888fc6" && (str_starts_with(trigger_text, "/kit-langton-landing-page") || str_starts_with(trigger_text, "!kit-langton-landing-page"))'
+steps:
+  - id: build
+    name: Ask Bernstein to build the landing page
+    action: send_message
+    text: |
+      @Bernstein the Product Manager Landing page request from Sebastian: {{trigger.text}}
+      Run the build-a-landing-page skill (~/.claude/skills/build-a-landing-page, falling back to kit-langton-website-design) end to end. That covers the story, the playable demo, the hero interaction, synced sound and deploy, then the rubric gate at 9.5 or higher against scrawl.kitlangton.com. Post in the main chat, no threads: the live URL, the score and one frame. Show nothing below 9.5.
