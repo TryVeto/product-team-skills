@@ -18,6 +18,7 @@ Pages: Inspiration · Walkthroughs · References · Examples
 
 ## 3. Design
 Pages: States · Flows
+- Run the [product design loop](product-design.md) ([YAML](product-design.yaml)): maker makes, evaluators judge, repeat until the rule check passes and the chills check scores 9 or higher, or 5 rounds run out and Sebastian gets the best version.
 - Duplicate artboards into a new row and never edit the originals.
 - Draw the hard states too: empty, loading, error, and nothing at risk.
 

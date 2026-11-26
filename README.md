@@ -24,3 +24,4 @@ These files are copies of what runs on Sebastian's Mac.
 ## Workflows
 
 - **ship-a-feature**: think → research → design → micro-interactions → make it work. [workflows/ship-a-feature.md](workflows/ship-a-feature.md)
+- **product-design**: the design step as a loop. Maker makes, a rule check and a chills check judge, notes loop back until both pass or 5 rounds run out. [workflows/product-design.md](workflows/product-design.md) · machine-readable: [workflows/product-design.yaml](workflows/product-design.yaml)
