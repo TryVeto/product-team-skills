@@ -7,6 +7,7 @@ The skills, commands and automations the Veto product team's agents use every da
 - **Kit Langton style**: pages and UI in Kit's design look
 - **Kit website design**: a full product site, start to finish
 - **Kit writing style**: plain, short, dry copy
+- **Tatem copywriting**: copy in Tatem's voice, from its style guide
 - **Motion Vision**: measures a website's motion
 - **Build a landing page**: one sentence to a live page
 - **Find the best**: the top five in any category

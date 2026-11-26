@@ -13,6 +13,7 @@ Worked example of every step: `/Users/seb/.buzz/OUTBOX/founder-coach-site/` (Tal
 
 ## When to use
 
+- Before asking for or adding a reference, check the gallery (REFERENCES_INDEX.json / veto-refs). When Sebastian sends one already there, reply with its gallery card instead of re-filing.
 - A product, app, CLI or library needs a one-page site whose job is "show it working, then get the download".
 - Someone says "like Scrawl", "Kit Langton style", or "a demo-first landing page".
 

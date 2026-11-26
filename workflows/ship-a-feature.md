@@ -10,6 +10,7 @@ Pages: Hypotheses · Goals · Spec · Milestones (Wonder, "Big Bear - Product")
 
 ## 2. Research
 Pages: Inspiration · Walkthroughs · References · Examples
+- Before asking for or adding a reference, check the gallery (REFERENCES_INDEX.json / veto-refs). When Sebastian sends one already there, reply with its gallery card instead of re-filing.
 - Prior art first. Use `/find-the-best <category>`: the person, the article, the product, the repo, and the library to start from.
 - Lock the reference ("the Kit of X"). Ours: Kit Langton for landing pages, Tapbots (Ivory) for product craft.
 - Product refs go in Big Bear. Landing-page refs are growth, so they go elsewhere.
