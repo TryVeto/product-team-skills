@@ -35,6 +35,12 @@ These are copies. The working originals live in `~/.claude/skills/`, `~/.claude/
 | `automations/window-snap/` | `snap.js` snaps the front window to the left 2/3 or right 1/3 of the screen; `ensure-float.sh` floats it in Spaceman first. |
 | `automations/screenshot-art/` | `art.sh` puts each new screenshot from `~/Screenshots` on a dark backdrop with rounded corners and a shadow, saves it to `~/Screenshots/Shareable` and copies it to the clipboard. |
 
+## MCP servers
+
+| Path | What it does |
+|---|---|
+| `mcp/tinycast/` | `server.py` is a stdio MCP server that controls the Tinycast launcher: run commands, open the launcher or Settings, and read and write snippets, quicklinks and notes. Install with `claude mcp add --scope user tinycast -- uv run --quiet --script <path>/server.py`. See its README. |
+
 ## Install
 
 Symlink a skill so updates in this repo show up right away:
