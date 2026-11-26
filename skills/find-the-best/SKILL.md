@@ -50,7 +50,7 @@ Do not share a pick until every box is true. If any box is open, keep working an
 8. **Teaches.** Bonus signal, not required: they teach their craft through courses, essays, talks or open source (like Kit). Count it in their favor.
 9. **Confidence of 80% or more** that the top pick is right, and you can name what would change it.
 
-When it passes, share at most one pick and two runners-up as S/A/B tiers in the Tiers app, plus one line per pick on what to steal. Expect this to take a long time; that is fine.
+When it passes, share at most one pick and two runners-up as S/A/B tiers in the Taste app, plus one line per pick on what to steal. Expect this to take a long time; that is fine.
 
 Every pick in the deliverable includes the person's own homepage (their personal site), shown as a screenshot plus link. Sebastian judges taste partly from it: seeing Kit's homepage is what convinced him.
 
@@ -63,3 +63,5 @@ Write one file per category: `<out>/<category-slug>.md` (default `~/.buzz/RESEAR
 3. Method: Exa calls made for this category (count lines in `exa_calls.jsonl` with this category) and any gaps.
 
 When the caller asks for several categories, also write `SUMMARY.md`: a category × slot table, each cell the winner, a link and the confidence.
+
+Rankings are presented as S/A/B/C/D tiers in the Taste app (add a lists/*.json): write `~/.buzz/automations/taste/lists/<id>.json` as its README describes, then run `npm run deploy` there.
