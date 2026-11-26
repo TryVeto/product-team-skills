@@ -47,9 +47,12 @@ Do not share a pick until every box is true. If any box is open, keep working an
 5. **Tested against our job.** You compared the pick with the strongest rival on one specific Veto workflow (for example, triaging an escrow inbox) and can say in two sentences why it wins.
 6. **Survives a blind second pass.** A fresh agent, given only the rubric and the long list, ranks the same top pick in its top two.
 7. **Closest to what we're building.** Same platform and same kind of job. For Palomar that means a desktop or web productivity app, ideally email or an inbox. A great mobile or game designer is the wrong reference for a desktop inbox, however good they are.
-8. **Confidence of 80% or more** that the top pick is right, and you can name what would change it.
+8. **Teaches.** Bonus signal, not required: they teach their craft through courses, essays, talks or open source (like Kit). Count it in their favor.
+9. **Confidence of 80% or more** that the top pick is right, and you can name what would change it.
 
 When it passes, share at most one pick and two runners-up as S/A/B tiers in the Tiers app, plus one line per pick on what to steal. Expect this to take a long time; that is fine.
+
+Every pick in the deliverable includes the person's own homepage (their personal site), shown as a screenshot plus link. Sebastian judges taste partly from it: seeing Kit's homepage is what convinced him.
 
 ## Output
 
