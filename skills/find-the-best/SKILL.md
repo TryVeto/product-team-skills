@@ -36,6 +36,20 @@ Search a lot. Breadth is the norm; the rubric, not the budget, decides when to s
 5. **Score and steelman.** Rescore finalists. Write the strongest honest case for the runners-up as well as the leader, then pick. Done when the winner survives its rivals' steelman with a stated reason.
 6. **Calibrate.** Give each winner a confidence in percent, using the scale in `references/RUBRICS.md`, and name what would change the answer: the evidence or event that would flip it, and to whom.
 
+## Conviction gate (Sebastian, 2026-11-26)
+
+Do not share a pick until every box is true. If any box is open, keep working and say nothing, or say "not ready" with the open box when he asks.
+
+1. **Prolific.** The person has shipped 5 or more good things you can name, not one hit.
+2. **Known.** Peers in their field know them: an active X, Mastodon or Bluesky following, talks, or people citing them.
+3. **Current.** They shipped or published something notable in the last 12 months (like Kit's Blood language).
+4. **The work itself.** Every pick links to 2 or more things he can open and judge directly: the live product, a playable demo, a video of it in use, or the App Store page. Articles, histories and interviews are support, never the main link. Nothing to download; give a link, or a localhost page if there is no link.
+5. **Tested against our job.** You compared the pick with the strongest rival on one specific Veto workflow (for example, triaging an escrow inbox) and can say in two sentences why it wins.
+6. **Survives a blind second pass.** A fresh agent, given only the rubric and the long list, ranks the same top pick in its top two.
+7. **Confidence of 80% or more** that the top pick is right, and you can name what would change it.
+
+When it passes, share at most one pick and two runners-up as S/A/B tiers in the Tiers app, plus one line per pick on what to steal. Expect this to take a long time; that is fine.
+
 ## Output
 
 Write one file per category: `<out>/<category-slug>.md` (default `~/.buzz/RESEARCH/FIND_THE_BEST/`), with YAML frontmatter (quoted title, tags, status, created). Structure:
