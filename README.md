@@ -5,7 +5,8 @@
 The skills, commands and automations the Veto product team's agents use every day.
 
 - **Kit Langton style**: pages and UI in Kit's design look
-- **Kit website design**: a full product site, start to finish
+- **Growth design: Kit Langton** (`growth-design-kit-langton`, was `kit-langton-website-design`): a full product site, start to finish
+- **Product design: Rauno Freiberg** (`product-design-rauno-freiberg`): product UI interaction craft in Rauno's style
 - **Kit writing style**: plain, short, dry copy
 - **Tatem copywriting**: copy in Tatem's voice, from its style guide
 - **Motion Vision**: measures a website's motion
@@ -18,6 +19,8 @@ The skills, commands and automations the Veto product team's agents use every da
 - **PRs**: your open pull requests and CI status
 - **Spaceman**: tiling windows on macOS
 - **Tinycast (MCP)**: controls the Tinycast launcher
+
+Practitioner skills are named `/<discipline>-<best-practitioner>`. Filled and open slots: [references/practitioner-index.md](references/practitioner-index.md).
 
 These files are copies of what runs on Sebastian's Mac.
 

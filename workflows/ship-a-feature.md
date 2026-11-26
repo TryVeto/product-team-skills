@@ -12,7 +12,7 @@ Pages: Hypotheses · Goals · Spec · Milestones (Wonder, "Big Bear - Product")
 Pages: Inspiration · Walkthroughs · References · Examples
 - Before asking for or adding a reference, check the gallery (REFERENCES_INDEX.json / veto-refs). When Sebastian sends one already there, reply with its gallery card instead of re-filing.
 - Prior art first. Use `/find-the-best <category>`: the person, the article, the product, the repo, and the library to start from.
-- Lock the reference ("the Kit of X"). Ours: Kit Langton for landing pages, Tapbots (Ivory) for product craft.
+- Lock the reference ("the Kit of X"). Ours: Kit Langton for landing pages (`/growth-design-kit-langton`), Tatem for the Palomar inbox layout, Rauno Freiberg for product interaction craft (`/product-design-rauno-freiberg`), Tapbots (Ivory) for native product craft.
 - Product refs go in Big Bear. Landing-page refs are growth, so they go elsewhere.
 - Share one example file (18 Alder Lane) so every page uses the same dates.
 
@@ -25,6 +25,7 @@ Pages: States · Flows
 ## 4. Micro-interactions
 Pages: Motion · Interaction · Style · Typography · Iconography · Gradients
 - Every gesture also has a visible button. Write specs as numbers: duration, spring, and sound cue.
+- Use `/product-design-rauno-freiberg` for motion and interaction craft. It does not change Tatem's layout.
 
 ## 5. Present: make it work
 - Bach builds from Wonder (Wonder is the source of truth), signs and notarizes the build, and installs it to `~/Applications`, keeping the old copy.
