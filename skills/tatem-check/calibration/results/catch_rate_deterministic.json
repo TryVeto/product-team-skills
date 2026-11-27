@@ -1,0 +1,140 @@
+{
+ "caught": 16,
+ "tested": 17,
+ "total": 19,
+ "rows": [
+  {
+   "id": "PC1",
+   "quote": "Remove the web/calendar thing ... remove web from the sidebar ... remove calendar only inbox for now",
+   "tested": true,
+   "caught": true,
+   "by": "N2 P1 (deterministic) on Inbox Needs You (old, Pal panel)"
+  },
+  {
+   "id": "PC2",
+   "quote": "get rid of the files thing",
+   "tested": true,
+   "caught": true,
+   "by": "N2 P1 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC3",
+   "quote": "fix the icon for compose",
+   "tested": false,
+   "caught": false,
+   "by": ""
+  },
+  {
+   "id": "PC4",
+   "quote": "fix the spacing for needs you to read waiting promised",
+   "tested": true,
+   "caught": true,
+   "by": "D6 P2 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC5",
+   "quote": "remove the \"3 are due today\" slop",
+   "tested": true,
+   "caught": true,
+   "by": "N3 P1 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC6",
+   "quote": "remove the start with dana ruiz button",
+   "tested": true,
+   "caught": true,
+   "by": "N6 P1 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC7",
+   "quote": "remove the pal side bar until we figure out what the ai shape is",
+   "tested": true,
+   "caught": true,
+   "by": "N1 P1 (deterministic) on Inbox Needs You (old, Pal panel)"
+  },
+  {
+   "id": "PC8",
+   "quote": "redo the logo (it sat at the top of the rail)",
+   "tested": true,
+   "caught": true,
+   "by": "L2 P2 (deterministic) on Inbox Needs You (old, Pal panel)"
+  },
+  {
+   "id": "PC9",
+   "quote": "Reply drawn as a box inside the email card: 'Is this weird? What does Tatem do?'",
+   "tested": true,
+   "caught": true,
+   "by": "T8 P1 (deterministic) on Email Reply Ready Before Pal Move"
+  },
+  {
+   "id": "PC10",
+   "quote": "Command menu with cut-off words around it",
+   "tested": true,
+   "caught": true,
+   "by": "L7 P2 (deterministic) on Tapbot Command Menu"
+  },
+  {
+   "id": "PC11",
+   "quote": "get rid of reply ready needs your answer",
+   "tested": true,
+   "caught": true,
+   "by": "R2 P1 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC12",
+   "quote": "please follow the reference more closely on labels",
+   "tested": true,
+   "caught": false,
+   "by": ""
+  },
+  {
+   "id": "PC13",
+   "quote": "our logo in the bottom left, say palomar",
+   "tested": true,
+   "caught": true,
+   "by": "L4 P2 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC14",
+   "quote": "also counts in the sidebar not topbar",
+   "tested": true,
+   "caught": true,
+   "by": "T2 P1 (deterministic) on Tapbot Inbox Needs You"
+  },
+  {
+   "id": "PC15",
+   "quote": "remove the pal right bar everywhere",
+   "tested": true,
+   "caught": true,
+   "by": "N1 P2 (deterministic) on Tapbot Reply Ready"
+  },
+  {
+   "id": "PC16",
+   "quote": "the email page should resemble the reference much more closely",
+   "tested": true,
+   "caught": true,
+   "by": "T6 P2 (deterministic) on Email Reply Ready Before Pal Move"
+  },
+  {
+   "id": "PC17",
+   "quote": "Pal Move Line - slop",
+   "tested": true,
+   "caught": true,
+   "by": "N3 P1 (deterministic) on Tapbot Reply Ready"
+  },
+  {
+   "id": "PC18",
+   "quote": "Held Warning Text - remove the warning text element, we're not here to be their mom",
+   "tested": false,
+   "caught": false,
+   "by": ""
+  },
+  {
+   "id": "PC19",
+   "quote": "no does not stay (the wire hold, 'Held for Veto', in v1)",
+   "tested": true,
+   "caught": true,
+   "by": "N4 P1 (deterministic) on Tapbot Inbox Needs You"
+  }
+ ]
+}

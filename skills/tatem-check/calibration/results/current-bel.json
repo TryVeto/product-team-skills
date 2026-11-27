@@ -1,0 +1,43 @@
+{
+ "name": "Command Menu Open",
+ "state": "command",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N1",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=558 y=140",
+   "node": "",
+   "on_screen": "AI marker \"Type a command, search mail or ask Pal\".",
+   "fix": "Remove AI markers until the AI shape is decided; Tatem has none."
+  },
+  {
+   "rule": "T10",
+   "tier": "P2",
+   "layer": "jev",
+   "where": "",
+   "node": "",
+   "on_screen": "Jev answered no (p_yes=0.24): Items worded like Tatem ('Mark thread done', 'Star thread')?",
+   "fix": "See TATEM_SPEC.md T10"
+  },
+  {
+   "rule": "A5",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot x=558 y=140",
+   "node": "",
+   "on_screen": "Command input reads 'Type a command, search mail or ask Pal'.",
+   "fix": "Use 'Enter a command or search...'."
+  },
+  {
+   "rule": "A5",
+   "tier": "P3",
+   "on_screen": "Context line 'Dana Ruiz · HOA docs, 2nd ask' above the items.",
+   "fix": "Drop the context line; Tatem groups items under plain headings only.",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  }
+ ]
+}

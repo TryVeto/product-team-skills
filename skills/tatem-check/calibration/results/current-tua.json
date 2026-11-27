@@ -1,0 +1,43 @@
+{
+ "name": "Inbox Needs You",
+ "state": "list",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "R6",
+   "tier": "P2",
+   "on_screen": "Subject and sender are the same regular weight (450); Tatem sets the subject heavier.",
+   "fix": "Set the subject to medium (500); keep the sender regular.",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  },
+  {
+   "rule": "R7",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1360 y=315",
+   "node": "",
+   "on_screen": "Right column shows 'No date', 'No draft'.",
+   "fix": "The right column is a date or time only."
+  },
+  {
+   "rule": "R7",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1347 y=125",
+   "node": "",
+   "on_screen": "Dates are brighter than the rest of the row: 'Due today'.",
+   "fix": "Make every date muted, the same grey as the preview."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  }
+ ]
+}

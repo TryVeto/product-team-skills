@@ -1,0 +1,52 @@
+{
+ "name": "Email Reply Ready",
+ "state": "reply",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N1",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1094 y=516",
+   "node": "",
+   "on_screen": "AI marker \"e Written by Pal\".",
+   "fix": "Remove AI markers until the AI shape is decided; Tatem has none."
+  },
+  {
+   "rule": "N10",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=615 y=726",
+   "node": "",
+   "on_screen": "Pinned tip \"You can undo for 20 seconds.\".",
+   "fix": "Remove it; keys belong in menus, tooltips and the shortcuts panel."
+  },
+  {
+   "rule": "T6",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=514",
+   "node": "",
+   "on_screen": "Email address shown in a header: 'Reply to Dana Ruiz dana@coastalhomeloans.example'.",
+   "fix": "Show the sender name + '›' only; no address."
+  },
+  {
+   "rule": "T9",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1119 y=726",
+   "node": "",
+   "on_screen": "Send is a white filled button.",
+   "fix": "Make Send a quiet grey button (white 8-10% fill), like Tatem's."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  }
+ ]
+}

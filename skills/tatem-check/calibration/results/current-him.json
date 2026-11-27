@@ -1,0 +1,52 @@
+{
+ "name": "First Morning Inbox Tip (Flows)",
+ "state": "list",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N3",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=357 y=75",
+   "node": "",
+   "on_screen": "AI explanation line \"Pal put what needs you here. Press Enter to open the first.\".",
+   "fix": "Delete it; Tatem shows the draft only."
+  },
+  {
+   "rule": "N10",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=357 y=75",
+   "node": "",
+   "on_screen": "Pinned tip \"Pal put what needs you here. Press Enter to open the first.\".",
+   "fix": "Remove it; keys belong in menus, tooltips and the shortcuts panel."
+  },
+  {
+   "rule": "R7",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1343 y=77",
+   "node": "",
+   "on_screen": "Right column shows 'Hide tip', 'No date'.",
+   "fix": "The right column is a date or time only."
+  },
+  {
+   "rule": "R7",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1347 y=181",
+   "node": "",
+   "on_screen": "Dates are brighter than the rest of the row: 'Due today'.",
+   "fix": "Make every date muted, the same grey as the preview."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  }
+ ]
+}

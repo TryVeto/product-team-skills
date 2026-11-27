@@ -1,0 +1,34 @@
+{
+ "name": "Email To Read",
+ "state": "thread",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "A8",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=950 y=424",
+   "node": "",
+   "on_screen": "Filled call-to-action button 'Mark done, next: Summit Insurance'.",
+   "fix": "Remove it; Tatem moves on with keys (E marks done and opens the next). The only filled button is Send."
+  },
+  {
+   "rule": "N3",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=426",
+   "node": "",
+   "on_screen": "AI explanation line \"No reply needed.\".",
+   "fix": "Delete it; Tatem shows the draft only."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  }
+ ]
+}

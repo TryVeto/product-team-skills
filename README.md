@@ -9,6 +9,7 @@ The skills, commands and automations the Veto product team's agents use every da
 - **Product design: Rauno Freiberg** (`product-design-rauno-freiberg`): product UI interaction craft in Rauno's style
 - **Kit writing style**: plain, short, dry copy
 - **Tatem copywriting**: copy in Tatem's voice, from its style guide
+- **Tatem check** (`/tatem-check`): checks an inbox screen against real Tatem screens and returns P1/P2/P3 fixes with a verdict
 - **Motion Vision**: measures a website's motion
 - **Build a landing page**: one sentence to a live page
 - **Find the best**: the top five in any category

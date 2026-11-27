@@ -1,0 +1,43 @@
+{
+ "name": "Email Pal Asks",
+ "state": "thread",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N3",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=529",
+   "node": "",
+   "on_screen": "AI explanation line \"Pal has a reply ready for each.\".",
+   "fix": "Delete it; Tatem shows the draft only."
+  },
+  {
+   "rule": "R2",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=529",
+   "node": "",
+   "on_screen": "Status words 'Pal has a reply ready for each.'.",
+   "fix": "Remove status words from rows and threads."
+  },
+  {
+   "rule": "N1",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1130 y=395",
+   "node": "",
+   "on_screen": "AI marker \"• Pal asks\".",
+   "fix": "Remove AI markers until the AI shape is decided; Tatem has none."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  }
+ ]
+}

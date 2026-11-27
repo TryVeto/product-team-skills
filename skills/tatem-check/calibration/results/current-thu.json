@@ -1,0 +1,43 @@
+{
+ "name": "Email Toolbar Overflow",
+ "state": "menu",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N3",
+   "tier": "P1",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=426",
+   "node": "",
+   "on_screen": "AI explanation line \"No reply needed.\".",
+   "fix": "Delete it; Tatem shows the draft only."
+  },
+  {
+   "rule": "A8",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=950 y=424",
+   "node": "",
+   "on_screen": "Filled call-to-action button 'Mark done, next: Summit Insurance'.",
+   "fix": "Remove it; Tatem moves on with keys (E marks done and opens the next). The only filled button is Send."
+  },
+  {
+   "rule": "L7",
+   "tier": "P2",
+   "on_screen": "The more menu overlaps the white 'Mark done, next: Summit Insurance' button and cuts it off.",
+   "fix": "Remove the button (A8); the menu then floats over empty space.",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  },
+  {
+   "rule": "T10",
+   "tier": "P2",
+   "layer": "jev",
+   "where": "",
+   "node": "",
+   "on_screen": "Jev answered no (p_yes=0.03): Tatem's exact menu words?",
+   "fix": "See TATEM_SPEC.md T10"
+  }
+ ]
+}

@@ -138,6 +138,38 @@ nodes:
         Answer each as a probability of yes from 0 to 1, then PASS if every
         check meets its min_threshold, else FAIL with the misses.
 
+  - id: tatem_gate
+    at: { col: 2, row: 2 }        # canvas position
+    label: Tatem check (inbox screens)
+    mode: evaluator
+    layer: quantitative
+    optional: true                 # runs only for inbox screens
+    trigger:
+      after: rules_gate
+      when: the brief's surface is the inbox (list, thread, reply, compose, empty, command menu, menus, toasts); locked reference is Tatem
+    actor: tatem-check skill (deterministic OCR + pixel checks, Jev via mcp__buzz__decisions_ask, vision side by side)
+    skill: /tatem-check
+    skill_path: skills/tatem-check/SKILL.md
+    spec: skills/tatem-check/TATEM_SPEC.md
+    input: the round's 1440x900 screenshot and the matching Tatem reference state
+    does: >
+      Says "be more Tatem" so Sebastian doesn't have to. Compares the screen with
+      the real Tatem screen for the same state and returns P1/P2/P3 fixes, each
+      naming the Tatem rule, what is on screen and the exact change. Read-only.
+    pass_when: verdict is "on Tatem" (no P1 and at most one P2)
+    calibration: >
+      2026-11-26 on Big Bear: caught 17 of 17 testable past "be more Tatem"
+      corrections (16 with the deterministic layer alone). See
+      skills/tatem-check/calibration/CALIBRATION.md.
+    output: verdict + fix list; P1 and P2 fixes go to notes
+    run:
+      target: claude
+      prompt: >
+        Use the tatem-check skill on the latest artboard (read-only). Take the
+        screenshot, run det, the Jev questions and the side-by-side vision pass
+        against the matching Tatem reference, then report. PASS only if the
+        verdict is "on Tatem"; otherwise FAIL with the P1 and P2 fixes.
+
   - id: better_design_gate
     at: { col: 0, row: 3 }        # canvas position
     label: Better Design review
@@ -286,7 +318,10 @@ nodes:
 edges:
   - { from: brief, to: make }
   - { from: make, to: rules_gate }
-  - { from: rules_gate, to: better_design_gate, when: pass }
+  - { from: rules_gate, to: tatem_gate, when: "pass and inbox screen" }
+  - { from: rules_gate, to: better_design_gate, when: "pass and not an inbox screen" }
+  - { from: tatem_gate, to: better_design_gate, when: "verdict on Tatem" }
+  - { from: tatem_gate, to: notes, when: "verdict partly or off" }
   - { from: rules_gate, to: notes, when: fail }
   - { from: better_design_gate, to: taste_gate, when: pass }
   - { from: better_design_gate, to: notes, when: fail }

@@ -1,0 +1,25 @@
+{
+ "name": "Inbox Nothing Needs You",
+ "state": "empty",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "E1",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Empty state says \"Nothing needs you.\" instead of 'No emails here.'.",
+   "fix": "One muted line 'No emails here.' top-left where the first row would be."
+  },
+  {
+   "rule": "E1",
+   "tier": "P2",
+   "on_screen": "Large centred title 'Nothing needs you.' plus a stats line and a button over a full-bleed photo.",
+   "fix": "One muted line 'No emails here.' top-left (keep the photo only if Sebastian approves it as a Palomar exception).",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  }
+ ]
+}

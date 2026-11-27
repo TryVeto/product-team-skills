@@ -1,0 +1,21 @@
+[
+ {"id": "PC1", "quote": "Remove the web/calendar thing ... remove web from the sidebar ... remove calendar only inbox for now", "rules": ["N2", "L3"], "match": "calendar|web", "before_artboards": ["Inbox Needs You (old, Pal panel)", "Email Reply Ready Before Pal Move"]},
+ {"id": "PC2", "quote": "get rid of the files thing", "rules": ["N2", "L3"], "match": "files", "before_artboards": ["Tapbot Inbox Needs You", "Tapbot Reply Ready"]},
+ {"id": "PC3", "quote": "fix the icon for compose", "rules": ["L2"], "match": "compose", "before_artboards": [], "note": "The old compose icon was replaced in place; no before-state survives in the file."},
+ {"id": "PC4", "quote": "fix the spacing for needs you to read waiting promised", "rules": ["D6"], "before_artboards": ["Tapbot Inbox Needs You"]},
+ {"id": "PC5", "quote": "remove the \"3 are due today\" slop", "rules": ["N3", "T1"], "match": "due today|summary", "before_artboards": ["Tapbot Inbox Needs You"]},
+ {"id": "PC6", "quote": "remove the start with dana ruiz button", "rules": ["N6", "A8", "T1"], "match": "start with|button", "before_artboards": ["Tapbot Inbox Needs You", "Inbox Needs You (old, Pal panel)"]},
+ {"id": "PC7", "quote": "remove the pal side bar until we figure out what the ai shape is", "rules": ["N1", "L1"], "match": "panel|column", "before_artboards": ["Inbox Needs You (old, Pal panel)", "Tapbot Reply Ready"]},
+ {"id": "PC8", "quote": "redo the logo (it sat at the top of the rail)", "rules": ["L2", "L4"], "match": "logo|top", "before_artboards": ["Tapbot Inbox Needs You", "Inbox Needs You (old, Pal panel)"]},
+ {"id": "PC9", "quote": "Reply drawn as a box inside the email card: 'Is this weird? What does Tatem do?'", "rules": ["T8", "N8"], "before_artboards": ["Email Reply Ready Before Pal Move", "Tapbot Reply Ready"]},
+ {"id": "PC10", "quote": "Command menu with cut-off words around it", "rules": ["L7"], "before_artboards": ["Tapbot Command Menu"]},
+ {"id": "PC11", "quote": "get rid of reply ready needs your answer", "rules": ["R2", "N4", "R1"], "match": "reply ready|needs your answer|status", "before_artboards": ["Tapbot Inbox Needs You", "Inbox Needs You (old, Pal panel)"]},
+ {"id": "PC12", "quote": "please follow the reference more closely on labels", "rules": ["R5", "T5"], "before_artboards": ["Tapbot Inbox Needs You", "Email Reply Ready Before Pal Move"]},
+ {"id": "PC13", "quote": "our logo in the bottom left, say palomar", "rules": ["L4"], "before_artboards": ["Tapbot Inbox Needs You", "Inbox Needs You (old, Pal panel)"]},
+ {"id": "PC14", "quote": "also counts in the sidebar not topbar", "rules": ["T2", "N9"], "before_artboards": ["Tapbot Inbox Needs You"]},
+ {"id": "PC15", "quote": "remove the pal right bar everywhere", "rules": ["N1", "L1"], "match": "panel|column|pal", "before_artboards": ["Tapbot Reply Ready", "Tapbot Command Menu", "Email Reply Ready Before Pal Move"]},
+ {"id": "PC16", "quote": "the email page should resemble the reference much more closely", "rules": ["T5", "T6", "L6", "T7"], "before_artboards": ["Email Reply Ready Before Pal Move", "Tapbot Reply Ready"]},
+ {"id": "PC17", "quote": "Pal Move Line - slop", "rules": ["N3"], "match": "explanation|ai line|nothing is left open", "before_artboards": ["Tapbot Reply Ready"]},
+ {"id": "PC18", "quote": "Held Warning Text - remove the warning text element, we're not here to be their mom", "rules": ["N7"], "before_artboards": [], "note": "The element was deleted, not archived; no before-state survives. Covered by the JSX check (label 'Warning Text') only."},
+ {"id": "PC19", "quote": "no does not stay (the wire hold, 'Held for Veto', in v1)", "rules": ["N4"], "match": "held for veto|hold for veto|wire", "before_artboards": ["Tapbot Inbox Needs You", "Inbox Needs You (old, Pal panel)", "Tapbot Command Menu"]}
+]

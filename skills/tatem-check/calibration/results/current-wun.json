@@ -1,0 +1,52 @@
+{
+ "name": "Inbox Promised",
+ "state": "list",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N1",
+   "tier": "P2",
+   "on_screen": "Row copy 'Pal ticked it.' credits the AI.",
+   "fix": "Say what happened: 'You sent it Monday.'",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  },
+  {
+   "rule": "R12",
+   "tier": "P2",
+   "on_screen": "A grey heading 'Kept this week' splits the list.",
+   "fix": "Drop in-list headings; Tatem lists are flat (use a split tab or filter instead).",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  },
+  {
+   "rule": "R7",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1345 y=76",
+   "node": "",
+   "on_screen": "Dates are brighter than the rest of the row: 'Due today'.",
+   "fix": "Make every date muted, the same grey as the preview."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  },
+  {
+   "rule": "R1",
+   "tier": "P3",
+   "on_screen": "Rows start with hollow circles instead of the unread dot.",
+   "fix": "Use the unread dot column; show done state with the check only on hover.",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "New Email Written",
+ "state": "compose",
+ "verdict": "partly",
+ "findings": [
+  {
+   "rule": "N1",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=535 y=225",
+   "node": "",
+   "on_screen": "AI marker \"Written by Pal\".",
+   "fix": "Remove AI markers until the AI shape is decided; Tatem has none."
+  },
+  {
+   "rule": "N10",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=594 y=504",
+   "node": "",
+   "on_screen": "Pinned tip \"You can undo for 20 seconds.\".",
+   "fix": "Remove it; keys belong in menus, tooltips and the shortcuts panel."
+  },
+  {
+   "rule": "T9",
+   "tier": "P2",
+   "layer": "deterministic",
+   "where": "screenshot x=1140 y=504",
+   "node": "",
+   "on_screen": "Send is a white filled button.",
+   "fix": "Make Send a quiet grey button (white 8-10% fill), like Tatem's."
+  },
+  {
+   "rule": "C1",
+   "tier": "P3",
+   "layer": "deterministic",
+   "where": "screenshot",
+   "node": "",
+   "on_screen": "Content background is #0a0a0a.",
+   "fix": "Tatem's dark ground is about #141414; cards #1c1c1c-#212121."
+  },
+  {
+   "rule": "T6",
+   "tier": "P3",
+   "on_screen": "To field shows the address beside the name chip.",
+   "fix": "Show the name chip only; reveal the address on hover.",
+   "where": "vision side-by-side",
+   "node": "",
+   "layer": "vision"
+  }
+ ]
+}
