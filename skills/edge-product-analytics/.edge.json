@@ -1,0 +1,7 @@
+{
+  "source": "wshobson/agents",
+  "skill": "startup-metrics-framework",
+  "version": "ed66db9482fd059b94a2a5f5a999535d156b85229df97e9616ccba0c6877eb48",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

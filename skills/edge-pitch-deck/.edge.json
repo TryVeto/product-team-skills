@@ -1,0 +1,7 @@
+{
+  "source": "getedgehq/skills",
+  "skill": "pitch-deck",
+  "version": "48f5bd6fe84b23e2ac4389e9393805f289d29454fe5243a466d2453eadbc425c",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

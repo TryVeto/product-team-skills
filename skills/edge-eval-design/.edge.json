@@ -1,0 +1,7 @@
+{
+  "source": "nickcrew/claude-cortex",
+  "skill": "eval-designer",
+  "version": "862b949e9afa243b02a8f2b681b8757c9c3ba45c62d02dcf74a6521de5615c12",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

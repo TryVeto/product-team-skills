@@ -1,0 +1,7 @@
+{
+  "source": "asyrafhussin/agent-skills",
+  "skill": "e2e-playwright-testing",
+  "version": "316f6b0ff7d74d3088bac36fb68c2a27a07fa4440d7c70a60f83f76c446cecb1",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

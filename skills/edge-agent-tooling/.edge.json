@@ -1,0 +1,7 @@
+{
+  "source": "anthropics/skills",
+  "skill": "mcp-builder",
+  "version": "f3c4e74b7420c6d7c90bbd591e1d3fa07bf9e78d4b124fcbd91fe9485da3a93f",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

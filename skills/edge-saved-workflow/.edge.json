@@ -1,0 +1,7 @@
+{
+  "source": "anthropics/knowledge-work-plugins",
+  "skill": "build-agent",
+  "version": "4c3e4bae339faab32389eefe119f3e20a4222df489c9bd70d86638d154a0d234",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

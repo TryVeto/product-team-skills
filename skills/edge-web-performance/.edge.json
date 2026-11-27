@@ -1,0 +1,7 @@
+{
+  "source": "addyosmani/agent-skills",
+  "skill": "performance-optimization",
+  "version": "523c2ec9c8390b3c71ea1488bc2eb016f3ac3fa4a69f8ff1de204b02f7936514",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

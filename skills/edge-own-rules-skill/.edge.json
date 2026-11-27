@@ -1,0 +1,7 @@
+{
+  "source": "getedgehq/skills",
+  "skill": "clone-yourself",
+  "version": "1c3c8ad1f9da61131b5837facd091002c16ec6da0e7c5f7c77a5f936b9cc1db4",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}

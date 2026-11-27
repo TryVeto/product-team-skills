@@ -25,7 +25,7 @@ Read the category through the **reader's lens** the caller gives (for Veto: an e
 - **GitHub**: `gh search repos`, `gh api repos/<owner>/<repo>` for stars, last push, license, contributors.
 - **Primary sources**: read the candidate's own site, article, repo or product page with Exa `contents` or a web fetch.
 
-Search a lot. Breadth is the norm; the rubric, not the budget, decides when to stop.
+Search a lot. Breadth is the norm; the rubric, not the budget, decides when to stop. If Exa returns `NO_MORE_CREDITS`, stop calling it, finish with free search, page reads and `gh`, and name every slot that missed the Exa protocol in the Method section, with its confidence lowered.
 
 ## Steps
 
@@ -53,6 +53,15 @@ Do not share a pick until every box is true. If any box is open, keep working an
 When it passes, share at most one pick and two runners-up as S/A/B tiers in the Taste app, plus one line per pick on what to steal. Expect this to take a long time; that is fine.
 
 Every pick in the deliverable includes the person's own homepage (their personal site), shown as a screenshot plus link. Sebastian judges taste partly from it: seeing Kit's homepage is what convinced him.
+
+## S-tier run kit (Sebastian, 2026-11-27)
+
+Every S-tier or Locked pick ships with a run kit: enough context that any agent can use it immediately, without researching it again. Keep it in `~/.buzz/RESEARCH/taste-refs/<slug>/KIT.md`, listed in `~/.buzz/RESEARCH/FIND_THE_BEST/RUN_KITS.md`. An S-tier pick without a kit is not done.
+
+- **Product:** every screen we would copy, captured as full-resolution PNGs (or a walkthrough video plus extracted frames), named by state, plus a path to HTML (screenshot-to-HTML rebuilds, or the pipeline command that makes them).
+- **Repo or library:** the local clone path, how to run it, the license, and the files that hold the parts we would steal.
+- **Person:** their homepage screenshot, links to their 3 best works, and which run kits cover those works.
+- **Article:** a local PDF or Markdown copy, plus the 3–5 rules we take from it.
 
 ## Output
 

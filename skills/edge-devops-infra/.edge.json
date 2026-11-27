@@ -1,0 +1,7 @@
+{
+  "source": "manutej/luxor-claude-marketplace",
+  "skill": "docker-compose-orchestration",
+  "version": "c4e165d3f89c8649f739b006f7394bb019bbf3b965e3597f1126ea8a31257394",
+  "install": "9f60574d0200d517a969cc8f018c688e",
+  "backend": "https://getedge.cc/api/mcp"
+}
