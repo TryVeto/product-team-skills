@@ -32,3 +32,7 @@ These files are copies of what runs on Sebastian's Mac.
 - **agent-loops-smoke**: one harmless run per Agent Loops target (Buzz, OpenCode, Wonder). [workflows/agent-loops-smoke.yaml](workflows/agent-loops-smoke.yaml)
 
 The Agent Loops app (`/Applications/Agent Loops.app`) draws and runs these YAML files. The YAML is the source of truth: each node's `run` block says whether the step runs in Buzz, Wonder, OpenCode, Claude or the shell.
+
+## Templates and snippets
+
+Owned by Bernstein. `templates/` holds the review, decision-ask and Linear issue formats. `snippets/` holds short reusable lines such as release approvals.
