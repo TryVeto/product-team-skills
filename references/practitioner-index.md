@@ -7,7 +7,8 @@ Practitioner skills are named `/<discipline>-<best-practitioner>`: the disciplin
 | Skill | Practitioner | Use for |
 | --- | --- | --- |
 | `/growth-design-kit-langton` | Kit Langton | Demo-first product landing pages |
-| `/product-design-rauno-freiberg` | Rauno Freiberg | Product UI interaction craft (Palomar's inbox layout stays Tatem's) |
+| `/product-design-kit-langton` | Kit Langton | Product UI craft from his apps: onboarding as play, keycaps, Labs settings, tone, motion and sound. Veto's locked product-design reference (Palomar's inbox layout stays Tatem's) |
+| `/product-design-rauno-freiberg` | Rauno Freiberg | Secondary reference for interaction detail: motion, morphs and keyboard flow |
 
 ## Open slots
 
