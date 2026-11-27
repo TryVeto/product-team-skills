@@ -16,6 +16,8 @@ Experts rarely get it right in one shot. They make something, squint at it, and 
 8. **Sebastian looks** (human) when both gates pass. He approves it or sends notes, which start a new round.
 9. **Escalate** (human) when rounds run out. Sebastian gets the best version, its scores and the last notes, and picks: keep going, accept, or change the brief.
 
+**Optional: final mile** (maker, Codex Pro). When the chills check has plateaued for 3 rounds, stop doing small fix rounds. Run one deep pass on the strongest long-reasoning model Codex allows (`codex exec -p codex-pro`, today `gpt-6.2-astra` at max effort, since GPT Pro is refused for Codex on a ChatGPT account). It gets the source, the rubric, the judges' notes from the last 5 rounds, the locked reference, Wonder and Better Design, and works on a copy. The result goes back through both gates with a fresh judge; keep it only if the score rises. Prompt template: [final-mile-prompt.md](final-mile-prompt.md).
+
 Cheap checks run first. Rules cost milliseconds, Better Design costs seconds, the taste pass costs a strong model. A screen that fails a rule never reaches the taste pass.
 
 ## The two gates

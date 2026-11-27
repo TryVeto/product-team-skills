@@ -7,6 +7,9 @@
 # Each node's run block says where the step executes in Agent Loops:
 #   buzz (post to a channel), wonder (claude -p with the Wonder MCP),
 #   opencode (opencode run in a repo), claude (claude -p), shell.
+#   A node may also name a runner (e.g. runner: codex-pro, the profile in
+#   ~/.codex/codex-pro.config.toml) and be optional: true with a trigger block;
+#   optional nodes run only when their trigger fires.
 #   Nodes without run are plain-code control steps.
 #
 # Modes:
@@ -182,6 +185,46 @@ nodes:
       target: claude
       prompt: "{prompt}"
 
+  - id: final_mile
+    at: { col: 2, row: 4 }        # canvas position
+    label: Final mile (Codex Pro)
+    mode: maker
+    optional: true                 # skipped unless the trigger fires
+    runner: codex-pro              # codex exec -p codex-pro: ~/.codex/codex-pro.config.toml
+    actor: Strongest long-reasoning model in Codex (gpt-6.2-astra at max effort; GPT Pro is refused for Codex on a ChatGPT account)
+    trigger:
+      after: taste_gate
+      when: the chills check has plateaued for 3 rounds (below pass, no gain of 0.3 or more over the best of the 3)
+    does: >
+      One deep pass instead of another small fix round. The maker gets
+      everything: the source, the rubric, the judges' notes from the last 5
+      rounds, the locked reference, Wonder and Better Design. It diagnoses what
+      has held the score flat and makes a few decisive changes. It never
+      deploys, commits or scores itself; the build goes back through the
+      gates and a fresh judge.
+    also_reads:
+      - the source of the current version
+      - the rubric and the judge prompt
+      - every judge's notes and scores from the last 5 rounds
+      - the locked reference, live and as screenshots
+    output: a changed build + a plateau diagnosis + a list of changes and the sub-score each targets
+    keep_if: the fresh judge's score is higher than the plateau score; otherwise keep the previous version
+    tested_on: >
+      Grande Armee landing page, 2026-11-26 (stuck at 8.8-9.2 against a 9.5 bar
+      for 5 rounds). One gpt-6.2-astra max pass rewrote the story and phone framing.
+      Fresh judges: old build re-judged 8.2, final-mile build 8.5 (round 14's own
+      judge had said 9.1), so it was not deployed. Both fresh judges failed the same
+      check (the stage does not read as a paper theatre). Judges vary by about 0.9 on
+      one build: compare against a fresh re-judge of the old build, not the old score.
+      Record: OUTBOX/landing-pages/grande-armee-final-mile (branch final-mile).
+    prompt_template: workflows/final-mile-prompt.md   # fill it into $FINAL_MILE_DIR/final-mile-prompt.md
+    run:
+      target: shell
+      cmd: >
+        D="${FINAL_MILE_DIR:?set FINAL_MILE_DIR to the build folder}";
+        codex exec -p codex-pro --skip-git-repo-check --sandbox danger-full-access
+        -C "$D" -o "$D/final-mile-report.md" - < "$D/final-mile-prompt.md"
+
   - id: notes
     at: { col: 1, row: 3 }        # canvas position
     label: Write revision notes
@@ -249,6 +292,8 @@ edges:
   - { from: better_design_gate, to: notes, when: fail }
   - { from: taste_gate, to: sebastian_review, when: "score >= 9" }
   - { from: taste_gate, to: notes, when: "score < 9" }
+  - { from: taste_gate, to: final_mile, when: "plateau: score < 9 for 3 rounds" }
+  - { from: final_mile, to: rules_gate, loop: true }
   - { from: notes, to: round_check }
   - { from: round_check, to: make, when: rounds left, loop: true }
   - { from: round_check, to: escalate, when: out of rounds }
