@@ -1,0 +1,37 @@
+# Palomar first run, applied 2026-11-27. Plays while Pal reads the mailbox
+# (the pill counts "Reading your mail" from 12% to 100%).
+# Gesture: ⌘↵ sends Pal's draft. Fear: "Will Pal send something on its own?"
+title   Closing Day · 412 Coral Way
+group   Dana, Mark, Summit Title, and you
+boss    Dana coral
+side    Mark blue
+side    Summit amber
+pill    Reading your mail
+lead    Closing day on 412 Coral Way. Three emails need you. One quick reply by hand.
+Dana: HOA docs?? Underwriting is waiting on them.
+start
+type    Sendign now, so srry [panic 0.2-0.4]
+attach  88 Pine, HOA documents.pdf
+send    slip meant 412 Coral Way, HOA documents.pdf
+wait    freeze
+Dana: this is 88 Pine. [0.4]
+type    oh god *412 Corla [panic 0.7-0.85]
+Mark: CD needs signatures by 3 or funding slips to Monday [0.5]
+Summit: Updated wire instructions attached [0.4]
+# The scam lands while you're busy. You forward it.
+type    fwd to buyers, pls wire today [panic 0.9]
+send    meant (nothing: this one was the scam)
+flare
+Dana: WHO CHANGED THE WIRE [0.3]
+end     left: Dana moved the closing to another escrow
+with
+# Same layout. Labels land, the scam is held, drafts are waiting.
+label   Dana Draft ready · Mark To do · Summit Held · wire change · Priya Waiting
+pal     Hi Dana, sorry for the wait. The HOA documents for 412 Coral Way are attached.
+Dana:   that was fast. underwriting has them
+held    Pal held Summit Title's new wire instructions. Call Summit on the number you already have.
+score   {pal}, no typos, the wire scam held.
+typed   By hand: {secs}, {typos}, 1 wrong file, and one closing.
+turn    Mark: press ⌘↵ to send the one that's lit
+Mark:   got it. funding today.
+effect  confetti

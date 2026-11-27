@@ -14,6 +14,7 @@ Every principle below cites a frame from Sebastian's two Hex recordings. `R1/` a
 Other Kit skills own other jobs. Reuse them; do not restate them:
 - `growth-design-kit-langton` and `kit-langton-style` own landing pages and the demo stage.
 - `kit-langton-writing-style` owns the voice of every word on screen.
+- `kit-langton-onboarding-flow` owns onboarding end to end: the flow shapes, Hex's scene scripts and the catalog of every Kit onboarding. Principle 1 below is its summary.
 
 Reproduce the thinking, not the work. Use the product's own design system, copy and data.
 
