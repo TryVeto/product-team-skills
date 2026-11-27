@@ -28,3 +28,6 @@ These files are copies of what runs on Sebastian's Mac.
 
 - **ship-a-feature**: think → research → design → micro-interactions → make it work. [workflows/ship-a-feature.md](workflows/ship-a-feature.md)
 - **product-design**: the design step as a loop. Maker makes, a rule check and a chills check judge, notes loop back until both pass or 5 rounds run out. [workflows/product-design.md](workflows/product-design.md) · machine-readable: [workflows/product-design.yaml](workflows/product-design.yaml)
+- **agent-loops-smoke**: one harmless run per Agent Loops target (Buzz, OpenCode, Wonder). [workflows/agent-loops-smoke.yaml](workflows/agent-loops-smoke.yaml)
+
+The Agent Loops app (`/Applications/Agent Loops.app`) draws and runs these YAML files. The YAML is the source of truth: each node's `run` block says whether the step runs in Buzz, Wonder, OpenCode, Claude or the shell.

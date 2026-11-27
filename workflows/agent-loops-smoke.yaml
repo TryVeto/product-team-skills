@@ -1,0 +1,51 @@
+# Agent Loops adapter smoke test
+#
+# One harmless, real run per target. Proves the Buzz, OpenCode and Wonder
+# adapters work end to end from the Agent Loops app.
+
+id: agent-loops-smoke
+name: Adapter smoke test
+version: 1
+summary: One harmless run per target. Buzz posts a test message, OpenCode reads a repo, Wonder lists a file's pages.
+owner: Agent Loops
+
+nodes:
+  - id: buzz_post
+    at: { col: 0, row: 0 }
+    label: Post a test message
+    mode: control
+    actor: Buzz CLI
+    does: Posts one message, prefixed so nobody mistakes it for real work.
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops test] Buzz adapter check from the Agent Loops app. No action needed."
+
+  - id: opencode_read
+    at: { col: 0, row: 1 }
+    label: Read a repo
+    mode: control
+    actor: OpenCode
+    does: Read-only question about the product-team-skills repo.
+    run:
+      target: opencode
+      dir: ~/.buzz/REPOS/product-team-skills
+      prompt: "Read-only. Do not edit, create or delete any file. List the files in the workflows folder and say in one sentence what product-design.yaml describes."
+
+  - id: wonder_read
+    at: { col: 0, row: 2 }
+    label: List Wonder pages
+    mode: control
+    actor: Claude with the Wonder MCP
+    does: Read-only. Lists the pages of the Usage file in the Operations folder.
+    run:
+      target: wonder
+      read_only: true
+      file: Usage
+      file_id: 01a219f1-305f-7c48-9411-e15f352a3894
+      prompt: "Read-only. Do not create or change anything. Call get_design_context with fileId {file_id} and guidelines none, then reply with only the file name and a list of its page names."
+
+edges:
+  - { from: buzz_post, to: opencode_read }
+  - { from: opencode_read, to: wonder_read }

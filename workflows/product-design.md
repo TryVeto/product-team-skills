@@ -7,7 +7,7 @@ Experts rarely get it right in one shot. They make something, squint at it, and 
 ## The loop
 
 1. **Brief and locked reference** (human). The spec, the screen's one job, and the locked reference for the surface: Tatem for inbox, Kit Langton for landing pages, Duna for homepages, Rauno Freiberg for product craft. Check the Taste gallery first. No locked reference, no start.
-2. **Make the screen** (maker). Run `/product-design-rauno-feiberg` with the reference open beside the artboard. Use Palomar kit tokens and components only, inside the app shell, with 18 Alder Lane sample data. Duplicate the last round to a new artboard; never edit an old one.
+2. **Make the screen** (maker). Run `/product-design-rauno-freiberg` with the reference open beside the artboard. Use Palomar kit tokens and components only, inside the app shell, with 18 Alder Lane sample data. Duplicate the last round to a new artboard; never edit an old one.
 3. **Rule check** (evaluator, quantitative). Jev answers each rule as a yes/no probability through `decisions_ask`, in milliseconds. Every rule has its own pass threshold (0.75 to 0.95). One miss fails the gate.
 4. **Better Design review** (evaluator, quantitative). `get-review-rules`, `check-comprehension` and `inspect-spacing`. Pass means zero critical and zero serious findings.
 5. **Chills check** (evaluator, qualitative). A strong vision model, or Sebastian, sees our screen next to the reference at the same size and scores it 1 to 10. **Pass is 9 or higher**: you would put it next to the reference without apology.

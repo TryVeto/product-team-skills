@@ -4,6 +4,11 @@
 # The Loops canvas app (~/.buzz/automations/loops, /Applications/Loops.app) draws this file as-is.
 # Human-readable version: product-design.md
 #
+# Each node's run block says where the step executes in Agent Loops:
+#   buzz (post to a channel), wonder (claude -p with the Wonder MCP),
+#   opencode (opencode run in a repo), claude (claude -p), shell.
+#   Nodes without run are plain-code control steps.
+#
 # Modes:
 #   maker     - makes or remakes the design
 #   evaluator - judges it; never edits it
@@ -52,14 +57,19 @@ nodes:
       Hands over the spec, the one job of the screen, and the locked reference
       for this surface. Nothing starts without a locked reference.
     output: brief + reference screenshot
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] Product design loop is starting. Reply with the spec, the screen's one job and the locked reference."
 
   - id: make
     at: { col: 0, row: 1 }        # canvas position
     label: Make the screen
     mode: maker
     actor: Product designer agent
-    skill: /product-design-rauno-feiberg
-    skill_path: skills/product-design-rauno-feiberg/SKILL.md   # on branch clara/practitioner-design-skills, not yet on main
+    skill: /product-design-rauno-freiberg
+    skill_path: skills/product-design-rauno-freiberg/SKILL.md   # on branch clara/practitioner-design-skills, not yet on main
     also_reads:
       - the locked reference, open side by side
       - Better Design get-ui-principle (before styling) and get-ux-principle (before behavior)
@@ -71,6 +81,15 @@ nodes:
       craft, not its look. Duplicate the last version to a new artboard; never
       edit an earlier round. Round {round} notes to fix: {notes}.
     output: a new Wonder artboard + a 1440x900 screenshot + a one-paragraph description
+    run:
+      target: wonder
+      file: Agent Loops            # trial file in Operations. Never Big Bear.
+      page: Trials
+      prompt: >
+        Use the product-design-rauno-freiberg skill. Design the screen named in
+        the brief on this page, in dark mode, with realistic sample data.
+        Duplicate the last round to a new artboard; never edit an earlier one.
+        Fix these notes: {notes}
 
   - id: rules_gate
     at: { col: 0, row: 2 }        # canvas position
@@ -109,6 +128,12 @@ nodes:
       app_shell_and_real_data:
         instructions: Does the screen sit inside the Palomar app shell with realistic escrow sample data rather than lorem ipsum or placeholders?
         min_threshold: 0.80
+    run:
+      target: claude
+      prompt: >
+        Score the latest artboard description against each check in this node.
+        Answer each as a probability of yes from 0 to 1, then PASS if every
+        check meets its min_threshold, else FAIL with the misses.
 
   - id: better_design_gate
     at: { col: 0, row: 3 }        # canvas position
@@ -130,6 +155,12 @@ nodes:
         tool: mcp__better-design__inspect-spacing
         args: { newScreen: true }
         threshold: 0 serious
+    run:
+      target: claude
+      prompt: >
+        Run Better Design get-review-rules, check-comprehension (surface
+        workspace) and inspect-spacing (newScreen true) on the latest build.
+        PASS only with zero critical and zero serious findings.
 
   - id: taste_gate
     at: { col: 0, row: 4 }        # canvas position
@@ -147,6 +178,9 @@ nodes:
       fix and where it is.
     pass_when: score >= 9
     threshold: 9                   # the "chills" bar
+    run:
+      target: claude
+      prompt: "{prompt}"
 
   - id: notes
     at: { col: 1, row: 3 }        # canvas position
@@ -157,6 +191,12 @@ nodes:
       Merges every failed check and taste note into one ranked list, worst first,
       at most seven. Each note follows loop.notes_rule. Records the round's scores.
     output: revision notes for the next make
+    run:
+      target: claude
+      prompt: >
+        Merge this round's failed checks and taste notes into at most seven
+        notes, worst first. Each names one thing, where it is, and what fixed
+        looks like.
 
   - id: round_check
     at: { col: 1, row: 4 }        # canvas position
@@ -173,6 +213,11 @@ nodes:
     does: >
       Gets the best version, its scores, the last notes and one question:
       keep going, accept, or change the brief. Sent once, through Linear To Review.
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] Product design loop ran out of rounds. Best version, scores and last notes are in Agent Loops. Keep going, accept, or change the brief?"
 
   - id: sebastian_review
     at: { col: 0, row: 5 }        # canvas position
@@ -182,6 +227,11 @@ nodes:
     does: >
       Sees the passing version as a Wonder link and an HTML preview beside the
       reference. Approves it or sends notes, which count as a new round.
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] A design passed both gates and is ready for you to look at in Agent Loops."
 
   - id: handoff
     at: { col: 0, row: 6 }        # canvas position
