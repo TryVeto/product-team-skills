@@ -7,7 +7,7 @@ description: Product design in Rauno Freiberg's style (rauno.me, Vercel, Devouri
 
 > **Palomar:** the locked inbox reference is **Tatem**. Tatem decides the information layout: what is on the screen, in what order, in which columns. This skill decides the craft: how it moves, responds, morphs and feels. Where they disagree on layout, Tatem wins. Where they disagree on interaction, this skill wins.
 
-Rauno Freiberg is an Estonian interaction designer, a Staff Design Engineer at Vercel (platform, design system, Next.js Dev Tools, the Vercel Toolbar), formerly at The Browser Company on Arc, and the author of cmdk, the Web Interface Guidelines and Devouring Details. His work reads as calm, familiar software with one surprising, well-made moment. Every principle below comes from his own essays, prototypes and posts; sources with what each showed are in [references/sources.md](references/sources.md).
+Rauno Freiberg is an Estonian interaction designer, a Staff Design Engineer at Vercel (platform, design system, Next.js Dev Tools, the Vercel Toolbar), formerly at The Browser Company on Arc, co-maker of cmdk with Paco Coursey, and the author of the Web Interface Guidelines and Devouring Details. His work reads as calm, familiar software with one surprising, well-made moment. Every principle below comes from his own essays, prototypes and posts; sources with what each showed are in [references/sources.md](references/sources.md).
 
 Reproduce the thinking, not the work. Use the product's own design system, copy and assets.
 

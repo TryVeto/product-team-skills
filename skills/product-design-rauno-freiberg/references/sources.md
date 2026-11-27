@@ -18,6 +18,17 @@ Read firsthand on 2026-11-26 in ego-browser. Prototype videos were downloaded fr
 | Back to Basics | [gobacktobasics.com](https://gobacktobasics.com/) | "I will not" list: reinvent the wheel, make glass liquid, skip mobile testing, make it boring, animate icons, use gradients, make it slow, use dialogs, ship junk. "The heart of design was never in veneer, it was always in thought." |
 | Home | [rauno.me](https://rauno.me/) | "Make it fast. Make it beautiful. Make it consistent. Make it carefully. Make it timeless. Make it soulful." |
 
+## Code, themes and his project list
+
+Checked on 2026-11-26 in ego-browser and with `gh`. cmdk authorship is from its README and contributor list (pacocoursey 69 commits, raunofreiberg 19).
+
+| Tag | Source | What to learn |
+|---|---|---|
+| Projects | [rauno.me/projects](https://rauno.me/projects) | His own list of what he made, newest first: History of Software Design (2026), Devouring Details, Web Interface Guidelines, Vesper, (Basic) Bookmarks, ⌘K, uiwtf, Flow, UI Playbook. Start here to find a primary source. |
+| cmdk | [dip/cmdk](https://github.com/dip/cmdk) | **The reference implementation for Palomar's command menu.** Paco Coursey wrote it in 2019 and rewrote it in 2022; Rauno used it for the Vercel command menu and autocomplete in 2020. Learn its unstyled, composable parts (Input, List, Group, Item, Empty, Loading, Separator), built-in filtering, nested pages, `loop`, and the Radix-based Dialog. |
+| Vesper | [raunofreiberg/vesper](https://github.com/raunofreiberg/vesper) | **Palette reference.** A dark theme with near-black `#101010`, white text, grey `#A0A0A0` for secondary text, and only two accents: orange `#FFC799` (buttons, focus) and peppermint `#99FFE4`, with `#FF8080` for errors. Restraint in two accents. |
+| next-themes | [pacocoursey/next-themes](https://github.com/pacocoursey/next-themes) (Paco Coursey) | Light, dark and system themes with no flash on load, synced across tabs, set by class or data attribute. How a theme switch should behave. |
+
 ## Prototypes and production work ([rauno.me/craft](https://rauno.me/craft))
 
 | Tag | Video | What it showed |
