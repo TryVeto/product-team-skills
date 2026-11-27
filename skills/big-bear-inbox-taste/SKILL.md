@@ -83,11 +83,11 @@ Why: Emil, "keyboard-initiated actions... You should *never* animate them", and 
 | # | Rule | Why |
 |---|---|---|
 | S1 | Row height 40-48 px (one-line). Text 13-14 px, one size per row. | Tatem D1, R8. Denser than 40 hides targets; looser than 48 loses a screen of rows. |
-| S2 | Rest: no background. Focus (keyboard) and hover (mouse): white 6% fill, full row width, no radius change, no border. | Tatem R10. One quiet fill means keyboard and mouse show the same thing, so the officer never wonders which row is "current". |
+| S2 | Rest: no background. Focus (keyboard) and hover (mouse): `--tatem-surface` (#2E2E30) fill, full row width, no radius change, no border. | The fill is Tatem's own surface token, and Tatem is the locked reference, so the row matches the sidebar and panels instead of a made-up tint (Bernstein 2026-11-27, replacing "white 6%"). One quiet fill means keyboard and mouse show the same thing, so the officer never wonders which row is "current" (Tatem R10). |
 | S3 | Hover or focus replaces the date with exactly three muted icons: done ✓, remind/clock, ⌘ (more). Icons 16 px, 28 px hit area. | Tatem R9. Three is the ceiling; the ⌘ icon routes everything else to the command menu (Paco: one menu, every action has a key). |
 | S4 | Every row action has a single-key shortcut and appears in the ⌘K menu with its `<kbd>`. | Paco: "the menu teaches the keyboard". An officer who learns E for done never needs the hover icons. |
 | S5 | Hover styles are gated: `@media (hover: hover) and (pointer: fine)`. | Emil: hover effects on touch stick after a tap. |
-| S6 | Selected (checkbox) state: blue `#386CF4` checkbox only; row fill stays white 6%. | Tatem C2: blue is reserved for unread and selection; a blue row fill would compete with unread dots. |
+| S6 | Selected (checkbox) state: blue `#386CF4` checkbox only; row fill stays `--tatem-surface`. | Tatem C2: blue is reserved for unread and selection; a blue row fill would compete with unread dots. |
 
 ## 4. Output format (always this)
 
