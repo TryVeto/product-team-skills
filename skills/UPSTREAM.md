@@ -2,7 +2,7 @@
 
 **Skills copied from other authors, each pinned to one commit and left unedited.** Our opinions go in `agents/product-designer/`, never in these folders. To update one, copy the new commit over the folder and change its line here.
 
-Each folder carries the upstream `LICENSE`. All three sources below are MIT.
+Each folder carries the upstream `LICENSE`. Every source pinned below is MIT.
 
 ## Jakub Krehel, `jakubkrehel/skills`
 
@@ -17,14 +17,29 @@ Each folder carries the upstream `LICENSE`. All three sources below are MIT.
 - Pinned 2026-11-27, byte-identical to upstream: all nine `layers-*` skills.
 - Use: route to one only when that product decision is open. Not for a spacing fix.
 
+## Jakub Krehel, `jakubkrehel/make-interfaces-feel-better`
+
+- Commit `6d9f2f1df10e8ce2ae1708598a73b0506fb98794` (2026-11-17). MIT, copyright Jakub Krehel. A separate repo from `jakubkrehel/skills`.
+- Pinned 2026-11-28, byte-identical to upstream: `make-interfaces-feel-better`, with the upstream `LICENSE` added beside it.
+- Use: a polish pass over animation, icons, surfaces, typography and performance. Present, not an owner. The project's design file outranks any value it suggests, and it overlaps `better-*` on purpose; compare before naming an owner.
+
 ## Julien Thibeaut (Ibelick), `ibelick/ui-skills`
 
 - Commit `49289efa4ce27c3c174f9c90731c6ce4013830eb`. MIT, copyright 2026 Julien Thibeaut.
-- Already in the repo: `baseline-ui`, `improve-ui`, `fixing-motion-performance`. The missing `LICENSE` was added to each on 2026-11-27. The skill files were not touched.
+- Already in the repo: `baseline-ui`, `improve-ui`, `fixing-motion-performance`.
+- Pinned 2026-11-28 at the same commit, byte-identical: `fixing-accessibility`, with the upstream `LICENSE`. It overlaps `better-accessibility`. Neither is the accessibility owner until a matched comparison on one screen.
+- Left out on purpose: `component-canvas`, `create-canvas`, `create-design-md`, `device-frames`, `filming-software`, `photographing-software`, `fixing-metadata`. These are not this agent's jobs, or they overlap Wonder. The missing `LICENSE` was added to each on 2026-11-27. The skill files were not touched.
 
 ## Emil Kowalski, `emilkowalski/skills`
 
 - Commit `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`, per `references/product-design-agent/EXISTING_REPO.md`. Already in the repo with a license beside each skill. Not re-checked here.
+
+## Considered and not pinned, 2026-11-28
+
+- `vercel-labs/agent-skills` `web-design-guidelines`: MIT. Used as a rule source in `agents/product-designer/improvement/SOURCES.md`, not pinned as an owner. Its update steps download with curl.
+- `raphaelsalaja/userinterface-wiki`: MIT. A rule source, one rule per file. Not pinned.
+- `detaildotdesign/skill`: no license stated, so it is not copied into this public repo. Linked as a source only.
+- `arvindrk/extract-design-system`: MIT, but it ships a TypeScript CLI and overlaps Taste Engine. On hold.
 
 ## What was checked before pinning
 

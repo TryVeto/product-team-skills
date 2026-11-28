@@ -12,6 +12,17 @@ Read in this order. Stop when the hour is used.
 4. **Anthony Hobday's site,** when a decision card needs its source checked.
 5. **The pinned skills' upstream repos,** for changes since the pinned commit.
 
+6. **The Interfaces changelog** (interfaces.dev/changelog), for new issues. Paid issues are read only if Sebastian subscribes, and are never copied here.
+7. **detail.design.** Small shipped details, sorted by kind. No license and no feed: use entries as pass and fail examples, described in our words with a link. Never copy an image or text.
+
+### Rule sources, mined for `kb/rules.json`
+
+Read when a rule record needs a source, or once a month for new rules. Each candidate becomes a record with status `proposed`, two pass and two fail examples, and a link.
+
+- **Vercel Web Interface Guidelines** (`vercel-labs/web-interface-guidelines`, MIT). Mostly countable rules, so most belong in `checks/gates/`.
+- **userinterface-wiki** (`raphaelsalaja/userinterface-wiki`, MIT). One rule per file. The `appropriate-*` set (no punishing, no decorative, confirmations only when they matter) matches `SOUL.md`.
+- **Apple Human Interface Guidelines**, with the WWDC26 talk "Principles of great design". Apple's copyright: rules in our own words, each linking its HIG page. Only rules that carry to Windows desktop and the web: feedback, hierarchy, consistency, accessibility, writing, privacy prompts. Skip platform chrome.
+
 A source is added only if it teaches a new decision, exposes a failure, shows better execution or improves a check.
 
 ## The weekly pass
