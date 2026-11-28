@@ -5,6 +5,10 @@ Usage:
   sidecar.py FOLDER [--surface inbox,form] [--answers answers.json] [--questions out.json]
   sidecar.py --selftest
 
+FOLDER may also hold impeccable.json (from `npx impeccable detect --json`).
+Those findings are advisory: listed, never scored, and waived when they
+match an accepted house choice in kb/exceptions.json.
+
 FOLDER holds states/*.html, pairs.json (see START_HERE.md) and render.json,
 which gates/render_gate.mjs writes. Without render.json the render rules
 are untested, and an untested blocking rule blocks.
@@ -71,6 +75,22 @@ def code_findings(folder):
     return found, bool(names), has_pairs, has_render
 
 
+def advisory(folder):
+    """Detector findings (impeccable.json), minus accepted exceptions. Never scored."""
+    path = os.path.join(folder, "impeccable.json")
+    if not os.path.isfile(path):
+        return None
+    exc = json.load(open(os.path.join(HERE, "..", "kb", "exceptions.json")))["exceptions"]
+    notes, waived = {}, {}
+    for f in json.load(open(path)):
+        rule, text = f.get("antipattern", "?"), (f.get("snippet") or "").lower()
+        hit = next((e for e in exc if e["detector"] == "impeccable" and e["rule"] == rule and e["match"] in text), None)
+        bucket = waived if hit else notes
+        key = f"{rule}: {f.get('snippet', '')}" + (f"  (accepted: {hit['reason']})" if hit else "")
+        bucket[key] = bucket.get(key, 0) + 1
+    return {"notes": notes, "waived": waived}
+
+
 def run(folder, surfaces=(), answers=None, rules=None):
     answers = answers or {}
     rules = route(rules or load_rules(), surfaces)
@@ -105,6 +125,7 @@ def run(folder, surfaces=(), answers=None, rules=None):
     score = round(100 * passed / total) if total else None
     blocked = [x for x in results if x["severity"] == "blocking" and x["status"] in ("fail", "untested")]
     return {"score": score, "blocked": bool(blocked), "results": results, "questions": questions,
+            "advisory": advisory(folder),
             "applied": len(results), "decided": len(scored)}
 
 
@@ -121,6 +142,11 @@ def report(out):
         ids = [f"{x['id']} {x['title']}" for x in r if x["status"] == status]
         if ids:
             print(f"{label}: " + "; ".join(ids))
+    adv = out.get("advisory")
+    if adv:
+        for label, group in (("Detector note (advisory)", adv["notes"]), ("Waived by an accepted house choice", adv["waived"])):
+            for key, n in group.items():
+                print(f"{label}: {key}" + (f"  x{n}" if n > 1 else ""))
     print("A score lists probable rule breaks. It is not a verdict on the design.")
 
 
@@ -147,6 +173,11 @@ def selftest():
     json.dump({"findings": [{"code": "V2", "state": "sent.html", "width": 1440, "detail": "x: 16 by 16"}]},
               open(os.path.join(d, "render.json"), "w"))
     assert any(x["id"] == "R-041" and x["status"] == "fail" for x in run(d)["results"])
+    json.dump([{"antipattern": "overused-font", "snippet": "Primary font: inter"},
+               {"antipattern": "bounce-easing", "snippet": "cubic-bezier(.3,1.6,.6,1)"}],
+              open(os.path.join(d, "impeccable.json"), "w"))
+    adv = run(d)["advisory"]
+    assert len(adv["waived"]) == 1 and len(adv["notes"]) == 1, adv
     os.remove(os.path.join(d, "pairs.json"))
     out = run(d)
     assert any(x["id"] == "R-010" and x["status"] == "untested" for x in out["results"]) and out["blocked"]

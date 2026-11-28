@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "note": "The six-output pilot: three conditions, two briefs, one run each in a fresh session. This file names what each condition may read. It does not change the protocol in evals/README.md. Paths are from the repo root.",
+ "briefs": ["evidence_review", "marketing_website"],
+ "limits": {"minutes_per_output": 45, "tokens_per_output": 24000},
+ "views": {"desktop": 1280, "mobile": 390, "zoom_200_percent_of_desktop": 640},
+ "run_settings": {"maker_model": null, "reasoning_effort": null, "temperature": null, "harness": null, "date": null},
+ "conditions": {
+  "A": {"label": "Existing designer and workflow",
+        "paths": ["workflows/product-design.yaml", "workflows/product-design.md", "skills/product-design-rauno-freiberg", "skills/tatem-check"]},
+  "B": {"label": "A plus the pinned Jakub selection", "extends": "A",
+        "paths": ["skills/better-interface", "skills/better-ui", "skills/better-colors"]},
+  "C": {"label": "B plus the decision cards and Layers", "extends": "B",
+        "paths": ["agents/product-designer/knowledge/DECISION_CARDS.md", "skills/layers-intro", "skills/layers-orient", "skills/layers-product-strategy", "skills/layers-user-needs", "skills/layers-domain", "skills/layers-conceptual-model", "skills/layers-interaction-flow", "skills/layers-surface", "skills/layers-observed-behaviour"]}
+ },
+ "during_the_pilot": "The maker gets the workflow's own feedback and nothing else. Sidecar, interaction check, review controller and detectors run on the frozen outputs afterward, by the evaluator."
+}

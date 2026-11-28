@@ -72,3 +72,11 @@ The log has two uses. It is the score over time. And a person's picks with reaso
 - From blind pairs: which output the judges preferred, on the outputs they saw.
 - From user tasks: what was observed, under those conditions.
 - Not from either: that the work is the best of its kind. That claim needs many briefs, outside judges and time.
+
+## Tools added on 2026-11-27
+
+- `freeze.py` and `pilot/conditions.json`: one hash per condition, a commit, and run settings that must be filled before a run counts. The protocol above is unchanged.
+- `smoke/`: a five-state fixture on a brief outside the pilot, with its renders, interaction record and report. It tests the pipeline, not the designer.
+- `review-cases.json`: 26 synthetic cases for `checks/review_controller.py`.
+- During the pilot every automated check runs on frozen outputs, by the evaluator. Nothing here feeds the maker.
+- The held-out briefs and their answer key stay in the private corpus. They are not in this repo and the designer cannot read them.

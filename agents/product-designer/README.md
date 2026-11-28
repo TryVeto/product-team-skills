@@ -52,3 +52,9 @@ Two of these disagree: surface it, do not pick.
 - Two outside write-ups of Meta's Muse runtime report the same set plus a separate `TOOLS.md`, a `HEARTBEAT.md`, and dated notes under `memory/`. Those are third-party accounts, not Meta documentation.
 - This folder follows the shared set and keeps a separate `TOOLS.md`, as Muse is reported to. The rules that must always be in view are repeated in `AGENTS.md`.
 - One difference on purpose: in Muse, `AGENTS.md` is written by the agent as it learns. Here the owner writes it, and the agent's lessons go through `/design-learn` and `DECISIONS.proposed.md`.
+
+## Added on 2026-11-27
+
+- Entry skill: `skills/product-designer/SKILL.md`. Project facts: `PROJECT_CONTEXT.md`. Routing: `knowledge/find.py "<the decision>"`.
+- Decision cards D01 to D18: `knowledge/DECISION_CARDS.md`.
+- What was built, what ran and what did not: `HANDOFF.md`.

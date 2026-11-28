@@ -1,0 +1,13 @@
+[
+ {"do":"click","role":"button","name":"Rename"},
+ {"do":"expect_focus","label":"Name"},
+ {"do":"fill","label":"Name","value":"Callbacks still open this week"},
+ {"do":"press","key":"Enter"},
+ {"do":"expect_text","text":"Not saved"},
+ {"do":"expect_no_text","text":"Saved at"},
+ {"do":"expect_focus","role":"button","name":"Try again"},
+ {"do":"press","key":"Enter"},
+ {"do":"expect_text","text":"Saved"},
+ {"do":"expect_text","text":"Callbacks still open this week"},
+ {"do":"expect_focus","role":"button","name":"Rename"}
+]

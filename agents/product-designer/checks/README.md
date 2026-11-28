@@ -104,3 +104,11 @@ One section per area of the product. Commands are from the Failproof docs as rea
 - Failproof evaluations in code: the count is what it is.
 - Decision models and judges: a model's estimate. Calibrate against people before trusting a threshold.
 - People: what they saw, on the outputs they saw.
+
+## Added on 2026-11-27
+
+- `gates/interact.mjs`: drives a prototype through a written list of steps by pointer and keyboard and records focus, live regions and what changed. It reports `not_found` and `not_run`; it never guesses. It does not measure animation.
+- `review_controller.py`: six decision rules from the designer contract (a missing required check is untested, never passed; an accepted house choice is not a defect; a summary cannot hide a blocker).
+- `state_model_check.py`: walks a small state machine and prints the shortest path to a state that must never be reached.
+- `kb/exceptions.json` and the sidecar's detector notes: findings from a taste detector are listed, never scored, and waived when they match an accepted house choice.
+- `ADAPTERS.md`: the optional outside tools and what each may and may not decide.

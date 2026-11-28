@@ -1,0 +1,52 @@
+[
+ {
+  "antipattern": "overused-font",
+  "name": "Overused font",
+  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+  "severity": "warning",
+  "category": "slop",
+  "file": "default.html",
+  "line": 0,
+  "snippet": "Primary font: inter"
+ },
+ {
+  "antipattern": "overused-font",
+  "name": "Overused font",
+  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+  "severity": "warning",
+  "category": "slop",
+  "file": "editing.html",
+  "line": 0,
+  "snippet": "Primary font: inter"
+ },
+ {
+  "antipattern": "overused-font",
+  "name": "Overused font",
+  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+  "severity": "warning",
+  "category": "slop",
+  "file": "not-saved.html",
+  "line": 0,
+  "snippet": "Primary font: inter"
+ },
+ {
+  "antipattern": "overused-font",
+  "name": "Overused font",
+  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+  "severity": "warning",
+  "category": "slop",
+  "file": "saved.html",
+  "line": 0,
+  "snippet": "Primary font: inter"
+ },
+ {
+  "antipattern": "overused-font",
+  "name": "Overused font",
+  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+  "severity": "warning",
+  "category": "slop",
+  "file": "saving.html",
+  "line": 0,
+  "snippet": "Primary font: inter"
+ }
+]

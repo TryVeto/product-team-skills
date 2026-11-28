@@ -72,7 +72,7 @@ nodes:
     mode: maker
     actor: Product designer agent
     skill: /product-design-rauno-freiberg
-    skill_path: skills/product-design-rauno-freiberg/SKILL.md   # on branch clara/practitioner-design-skills, not yet on main
+    skill_path: skills/product-design-rauno-freiberg/SKILL.md
     also_reads:
       - the locked reference, open side by side
       - Better Design get-ui-principle (before styling) and get-ux-principle (before behavior)

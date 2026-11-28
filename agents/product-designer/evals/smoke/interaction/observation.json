@@ -1,0 +1,272 @@
+{
+ "source": "prototype.html",
+ "observed_at": "2026-11-28T03:19:03.571Z",
+ "mode": "operated by script in headless Chromium",
+ "environment": {
+  "viewport_width": 1280,
+  "input": "synthetic pointer and keyboard",
+  "fonts_loaded": [],
+  "fonts_declared": 0,
+  "webgl_available": true,
+  "reduced_motion": false,
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "steps": [
+  {
+   "n": 1,
+   "step": {
+    "do": "click",
+    "role": "button",
+    "name": "Rename"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 67,
+   "changed": {
+    "text": true,
+    "focus": true
+   },
+   "focus_after": {
+    "tag": "input",
+    "role": "",
+    "name": "Callbacks still open this week"
+   },
+   "live_after": [],
+   "screenshot": "01-click.png"
+  },
+  {
+   "n": 2,
+   "step": {
+    "do": "expect_focus",
+    "label": "Name"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 31,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": {
+    "tag": "input",
+    "role": "",
+    "name": "Callbacks still open this week"
+   },
+   "live_after": [],
+   "screenshot": "02-expect_focus.png"
+  },
+  {
+   "n": 3,
+   "step": {
+    "do": "fill",
+    "label": "Name",
+    "value": "Callbacks still open this week"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 12,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": {
+    "tag": "input",
+    "role": "",
+    "name": "Callbacks still open this week"
+   },
+   "live_after": [],
+   "screenshot": "03-fill.png"
+  },
+  {
+   "n": 4,
+   "step": {
+    "do": "press",
+    "key": "Enter"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 4,
+   "changed": {
+    "text": true,
+    "focus": true
+   },
+   "focus_after": null,
+   "live_after": [
+    "Saving the new name."
+   ],
+   "screenshot": "04-press.png"
+  },
+  {
+   "n": 5,
+   "step": {
+    "do": "expect_text",
+    "text": "Not saved"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 792,
+   "changed": {
+    "text": true,
+    "focus": true
+   },
+   "focus_after": {
+    "tag": "button",
+    "role": "",
+    "name": "Try again"
+   },
+   "live_after": [
+    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
+   ],
+   "screenshot": "05-expect_text.png"
+  },
+  {
+   "n": 6,
+   "step": {
+    "do": "expect_no_text",
+    "text": "Saved at"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 301,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": {
+    "tag": "button",
+    "role": "",
+    "name": "Try again"
+   },
+   "live_after": [
+    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
+   ],
+   "screenshot": "06-expect_no_text.png"
+  },
+  {
+   "n": 7,
+   "step": {
+    "do": "expect_focus",
+    "role": "button",
+    "name": "Try again"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 10,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": {
+    "tag": "button",
+    "role": "",
+    "name": "Try again"
+   },
+   "live_after": [
+    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
+   ],
+   "screenshot": "07-expect_focus.png"
+  },
+  {
+   "n": 8,
+   "step": {
+    "do": "press",
+    "key": "Enter"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 4,
+   "changed": {
+    "text": true,
+    "focus": true
+   },
+   "focus_after": null,
+   "live_after": [
+    "Saving the new name."
+   ],
+   "screenshot": "08-press.png"
+  },
+  {
+   "n": 9,
+   "step": {
+    "do": "expect_text",
+    "text": "Saved"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 3,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": null,
+   "live_after": [
+    "Saving the new name."
+   ],
+   "screenshot": "09-expect_text.png"
+  },
+  {
+   "n": 10,
+   "step": {
+    "do": "expect_text",
+    "text": "Callbacks still open this week"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 786,
+   "changed": {
+    "text": true,
+    "focus": true
+   },
+   "focus_after": {
+    "tag": "button",
+    "role": "",
+    "name": "Rename"
+   },
+   "live_after": [
+    "✓ Saved at 9:12 AM."
+   ],
+   "screenshot": "10-expect_text.png"
+  },
+  {
+   "n": 11,
+   "step": {
+    "do": "expect_focus",
+    "role": "button",
+    "name": "Rename"
+   },
+   "result": "ok",
+   "detail": "",
+   "animation_ms": null,
+   "tool_ms": 10,
+   "changed": {
+    "text": false,
+    "focus": false
+   },
+   "focus_after": {
+    "tag": "button",
+    "role": "",
+    "name": "Rename"
+   },
+   "live_after": [
+    "✓ Saved at 9:12 AM."
+   ],
+   "screenshot": "11-expect_focus.png"
+  }
+ ],
+ "limits": [
+  "Timings are tool time, not animation time.",
+  "One browser, one width, one path. Other inputs and assistive technology were not tried."
+ ]
+}
