@@ -17,14 +17,20 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - 2026-11-28, Sebastian, Palomar: the calendar is the second surface after the inbox. It keeps Outlook calendar's basic shape so officers have as little to learn as possible, and v1 stays small enough to adopt. Source of truth for designs: Wonder.
 - 2026-11-27, Sebastian, websites: ego.ist is the quality bar for marketing websites. It does not replace Tatem for the Palomar inbox. Source: the private Designer Corpus, project context.
 
+- 2026-11-27, Sebastian, tools: accepted as optional adapters, none of them a gate: the Impeccable detector, the TASTE scorer as a model judge beside his picks, the Taste Labs adherence check against our own system, taste-skill for canon folders, and board-to-rules with a traceable image behind each rule. Source: this session; detail in `checks/ADAPTERS.md`.
+- 2026-11-27, standing, pilot: six outputs, unchanged. New checks run on frozen outputs afterward and never feed the maker. Source: the private Designer Corpus.
 - 2026-11-28, Sebastian, everything: Agenta is the source of truth, not GitHub ("agenta is where i will be github is just like something i never ever loko at"). This kit lives in the agent's Agenta files; skills and doctrine are edited here, proposals are reviewed in Agenta chat.
 - 2026-11-28, Sebastian, stack: Effect UI adopted for prototypes and new stateful screens (from PR #6).
 - 2026-11-28, Sebastian, constitution: SOUL.md changes from PR #4 accepted ("i trust u on the soul i blanket approve all of it").
 
+- 2026-11-28, Sebastian, Palomar type: Inter everywhere officers read, with tabular figures for times and numbers; `kit/font-mono` retired from product screens (was DECISIONS item 9, PR #7, "approved"). The Wonder design file still sets Geist Mono until Sebastian edits it. Enforced by R-121 (render gate V7).
+- 2026-11-28, Sebastian, forms: rules R-119 to R-122 live (PR #7). R-119 is blocking through render gate V6.
+- 2026-11-28, Sebastian, designer build from the research corpus (PR #5) accepted: decision cards, knowledge router, interaction check, review controller, state model check, pilot freeze.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
-2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The YAML comment saying that skill is not on main is stale.
+2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The stale YAML comment was removed on 2026-11-27; the maker skill is unchanged until the pilot ends.
 3. **Motion defaults.** `baseline-ui` forbids custom easing unless asked. Emil's skills recommend custom curves. The Rauno synthesis caps motion at 200ms. No motion owner is named.
 4. **Destructive actions.** `baseline-ui` requires an alert dialog. The Rauno synthesis supports hold and undo. The right answer depends on consequence and recoverability. `SOUL.md` belief 4 (2026-11-28) now gives the principle; `DECISIONS.proposed.md` item 4 is the concrete rule awaiting acceptance.
 5. **Token values.** Two house sources give different canvas colors, hit-area sizes and motion durations for Palomar.

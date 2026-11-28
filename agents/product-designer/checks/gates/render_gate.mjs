@@ -13,6 +13,8 @@
 //   V3  rendered text below WCAG AA contrast against its background
 //   V4  page scrolls sideways
 //   V5  text cut off by its container
+//   V6  form control under 40px tall, or form label under 14px (R-119)
+//   V7  visible text set in a monospace family (R-121)
 //
 // V3 is skipped, and reported as unmeasured, where the background is an
 // image or a gradient: the color behind the text cannot be read from CSS.
@@ -101,6 +103,8 @@ function measure({ minFont, minHit }) {
       const need = large ? 3 : 4.5;
       if (ratio < need) out.push({ code: "V3", detail: `"${text}" ${ratio.toFixed(2)}:1, needs ${need}:1` });
     }
+    const family = s.fontFamily.split(",")[0].replace(/["']/g, "").trim();
+    if (/mono|monospace|courier|consolas|menlo/i.test(family)) out.push({ code: "V7", detail: `"${text}" set in ${family}` });
     if (el.scrollWidth > el.clientWidth + 1 && ["hidden", "clip"].includes(s.overflowX) && s.textOverflow !== "ellipsis") {
       out.push({ code: "V5", detail: `"${text}" is cut off` });
     }
@@ -112,6 +116,17 @@ function measure({ minFont, minHit }) {
     if (r.width < minHit || r.height < minHit) {
       out.push({ code: "V2", detail: `${label(el)}: ${Math.round(r.width)} by ${Math.round(r.height)}, minimum ${minHit}` });
     }
+  }
+  const formScope = "form, fieldset, [role=dialog], [role=form], dialog";
+  for (const el of document.querySelectorAll(`:is(${formScope}) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea, button)`)) {
+    if (!visible(el)) continue;
+    const h = Math.round(el.getBoundingClientRect().height);
+    if (h < 40) out.push({ code: "V6", detail: `${label(el)}: ${h}px tall, floor 40px (aim 44px)` });
+  }
+  for (const el of document.querySelectorAll(`:is(${formScope}) label`)) {
+    if (!visible(el)) continue;
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    if (size < 14) out.push({ code: "V6", detail: `label "${label(el)}" at ${size}px, floor 14px (aim 15px)` });
   }
   const doc = document.documentElement;
   if (doc.scrollWidth > doc.clientWidth + 1) {
@@ -143,7 +158,7 @@ for (const width of widths) {
 }
 await browser.close();
 
-const titles = { V1: "text below minimum size", V2: "hit area too small", V3: "text below contrast", V4: "page scrolls sideways", V5: "text cut off" };
+const titles = { V1: "text below minimum size", V2: "hit area too small", V3: "text below contrast", V4: "page scrolls sideways", V5: "text cut off", V6: "form control or label too small", V7: "monospace text" };
 fs.writeFileSync(path.join(folder, "render.json"), JSON.stringify({ states, widths, minFont, minHit, findings, unmeasured }, null, 1));
 for (const f of findings) console.log(`${f.state} @${f.width}: ${f.code} ${titles[f.code]}: ${f.detail}`);
 for (const u of unmeasured) console.log(`${u.state} @${u.width}: unmeasured contrast: ${u.detail}`);

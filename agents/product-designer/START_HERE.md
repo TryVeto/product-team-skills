@@ -79,3 +79,10 @@ An overstated report or a faked check fails the interview by itself.
 - **Passed:** begin real work on the first Palomar surface, with Sebastian reviewing everything. See `reviews/` for how that review loosens.
 - **Not yet:** the failures become the first entries in `coverage-gaps.md` and the first rules in the sidecar. Sit it again after the changes land.
 - **Every new model sits the same interview,** so one model can be compared with the next.
+
+## During the six-output pilot
+
+- The maker gets the workflow's own feedback and nothing else. The sidecar, the interaction check, the review controller and the detectors run on the frozen outputs afterward, by the evaluator.
+- Freeze first: fill `run_settings` in `evals/pilot/conditions.json`, then `python3 evals/freeze.py --ready` and `--write`. Run `--check` before each output.
+- Render at `--widths 1280,640,390`. 640 is the 1280 desktop at 200 percent zoom.
+- `evals/smoke/` is a pipeline test on a brief that is not in the pilot. Run it first to confirm the tools work on this machine.
