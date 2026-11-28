@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "note": "What makes the locked references good, one mechanism at a time. Each names the image it was seen in. Status is extracted, edited, locked or rejected. Only Sebastian locks. A maker may use an extracted mechanism; a critic may only fail work against a locked one. Reasons marked inferred are the extractor's reading, not the designer's stated intent.",
+ "mechanisms": [
+  {"id": "M-01", "name": "Panels float on a darker frame", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "List and reading pane are separate rounded panels with a hairline edge, sitting on a frame one step darker. The rail has no panel at all.", "why_inferred": "Depth comes from two surface steps and a hairline, so nothing needs a shadow or a border colour."},
+  {"id": "M-02", "name": "Light falls from the top of the card being read", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "The open message card carries a faint lighter wash at its top edge. No other surface does.", "why_inferred": "One lit surface tells the eye where the work is."},
+  {"id": "M-03", "name": "One title is allowed to be large", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "The subject is set far larger and heavier than anything else, with a small grey date above it. Everything else is one of two body sizes.", "why_inferred": "Confidence reads as one big thing and many quiet things, not a ladder of five sizes."},
+  {"id": "M-04", "name": "Hierarchy by ink step before anything else", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "Sender near-white, subject near-white, preview grey, time grey. No bold-versus-regular games inside a row, no dividers between label and value.", "why_inferred": "Three greys do the work that boxes and labels did in the trial outputs."},
+  {"id": "M-05", "name": "One accent, one meaning", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "The only colour on the screen is the small dot on unread rows. The primary action is a white pill.", "why_inferred": "Colour stays rare enough to be noticed."},
+  {"id": "M-06", "name": "Room around the thing being read", "seen_in": "palomar-inbox", "status": "extracted",
+   "what": "The message sits in a narrow column with generous padding and half the pane left empty below it.", "why_inferred": "Calm comes from unused space, which a dense label-and-value layout never leaves."}
+ ],
+ "not_yet_captured": ["Fey product flows (onboarding, paywall, motion)", "Thiago Costa's work", "ego.ist"]
+}

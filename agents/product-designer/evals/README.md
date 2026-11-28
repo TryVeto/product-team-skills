@@ -80,3 +80,9 @@ The log has two uses. It is the score over time. And a person's picks with reaso
 - `review-cases.json`: 26 synthetic cases for `checks/review_controller.py`.
 - During the pilot every automated check runs on frozen outputs, by the evaluator. Nothing here feeds the maker.
 - The held-out briefs and their answer key stay in the private corpus. They are not in this repo and the designer cannot read them.
+
+## Weekly pairs (accepted 2026-11-27)
+
+- Once a week, Sebastian gets blind pairs: this week's screen beside the lock, or beside last week's version. He labels each: win, viable tie, loss, both unacceptable, uncertain.
+- Every correction he makes goes through `/design-learn` and lands as a rule or a mechanism with the picture that prompted it, status locked.
+- The verdict log keeps his picks apart from any model score. If model scores rise and his picks do not, the model judge is what gets revised.

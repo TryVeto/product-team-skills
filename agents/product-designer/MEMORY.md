@@ -20,6 +20,9 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 
 - 2026-11-27, Sebastian, references: Gummble is added as a reference source, after Refero, for feature and pattern coverage. Source: this session.
 
+- 2026-11-27, Sebastian, craft, standing: makers start by duplicating the lock in Wonder and go up to five visual rounds, each compared beside it. Every screen names one signature detail or is not done. References are broken into mechanisms with an image each, and only accepted ones are locked (`kb/mechanisms.json`). His blind picks are the hill: weekly pairs, and each correction becomes a locked rule with a picture. Applies outside the frozen pilot. Source: this session.
+- 2026-11-27, Sebastian, organizing: one active lock per surface in `kb/locks.json`; no start without it. Source: this session.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
