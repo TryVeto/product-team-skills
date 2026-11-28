@@ -13,6 +13,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - Design loop, standing: evaluators never edit; makers never grade their own work; five rounds, then escalate. Source: `workflows/product-design.md`.
 - Palomar, standing: dark only; kit tokens only; one primary action; status never by color alone. Scope: Palomar screens, not printed documents. Source: `workflows/product-design.yaml`.
 
+- 2026-11-27, Sebastian, websites: ego.ist is the quality bar for marketing websites. It does not replace Tatem for the Palomar inbox. Source: the private Designer Corpus, project context.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.

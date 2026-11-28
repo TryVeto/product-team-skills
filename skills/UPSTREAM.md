@@ -8,6 +8,7 @@ Each folder carries the upstream `LICENSE`. All three sources below are MIT.
 
 - Commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578` (2026-11-18). MIT, copyright 2026 Jakub Krehel.
 - Pinned 2026-11-27, byte-identical to upstream: `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `interface-review`, `state-machine`, `variant`.
+- The research corpus's import manifest selects three of these (`better-interface`, `better-ui`, `better-colors`) and marks the other craft skills as not fully audited. The rest are pinned because `better-interface` routes to every `better-*` skill and cannot run without them. Treat them as present, not yet owners: `better-motion` in particular is not the motion owner.
 - Left out on purpose: `afk` and `upskill` (broad autonomous commands), `build-design` (a fidelity workflow that leaves missing states to defaults), `explain-interface` (fetches pages with shell commands), `break` (the repo already has `break-ui` for that job).
 
 ## Jamie Mill, `jamiemill/layers-skills`
