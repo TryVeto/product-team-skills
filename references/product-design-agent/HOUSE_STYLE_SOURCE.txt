@@ -1,0 +1,137 @@
+House Style: Rational Functionalism for Software
+Nov 27, 2026 · @Sebastian
+In 30 seconds
+We are Rational Functionalists. We build software the way Ulm and Braun built objects: every element is on the screen for a reason the user would accept, and nothing else is.
+• The movement. Rational Functionalism. It runs from the Ulm School of Design (1953 to 1968) through Braun under Dieter Rams to today's craft software: Linear, Vercel, Stripe, Fey.
+• What it believes. Form is reasoned, not styled. Less, but better. The interface tells the truth. Design is a system, not a set of screens. Quality lives in the last detail.
+• Our seat in it. Today's canon serves engineers and traders. Braun did not design for engineers; it designed for the household. We bring the same rigor to the escrow office: non-technical professionals making irreversible money decisions. That ground is open.
+• The bar. In three years, when people list the reference examples of this movement, they name us next to Linear and Vercel, and they name us for one thing those two do not do: software an owner with 45 years in escrow and no patience for technology can use without being taught.
+• For agents. Beliefs and Refusals are law. The Floor holds the current values. Nothing ships until it passes the Review test at the end.
+This is the foundation document. Tokens, components and motion specs come later and inherit from it.
+The movement
+Rational Functionalism holds that the form of a thing should follow from its purpose, by reasons anyone can inspect. Taste still decides, but taste has to show its work.
+Historians file this current under several names: Functionalism, gute Form, the Ulm Model, the International Typographic Style. "Rational Functionalism" is our working label for the whole line, from postwar Germany to current software.
+The line runs in five steps.
+1.  Ulm, 1953 to 1968. The Ulm School of Design broke with the artist-designer. After Max Bill left in 1957, Otl Aicher, Hans Gugelot and Tomás Maldonado rebuilt the teaching around technology and science, with the designer as an equal partner in industrial decisions. Design was declared not to be art.
+2.  Braun, 1955 onward. An Ulm group under Gugelot and Aicher set standards for the whole Braun programme: products, packaging, instructions, the labels on the controls. Dieter Rams joined Braun in 1955, led its design from 1961 to 1995, and in the late 1970s wrote the ten principles for good design.
+3.  The screen, 1994. Kevin Mullet and Darrell Sano, both then at Sun, wrote Designing Visual Interfaces. It carries the method of graphic design, industrial design and architecture into the graphical interface. It is still the best single manual we have.
+4.  Brazil to Fey. Alexandre Wollner studied at Ulm from 1954 to 1958, then co-founded ESDI, Brazil's first university design school. Thiago Costa says he continued his studies under Wollner's mentorship. Costa co-founded Fey in 2021. That is a teacher-to-student line from Ulm to the product we already treat as our floor.
+5.  Craft software, now. Linear, Vercel and Stripe made quality a business strategy. Karri Saarinen's "Why is quality so rare?" is the movement's current argument. Design engineers such as Jakub Krehel write its working practice.
+The lines from Ulm to Braun, Wollner and Costa are documented working or teaching relationships. The line from Braun to today's software is influence, and the dashed line marks a shared tradition, not a direct tie.
+Two facts change how we use this lineage. First, Wealthsimple bought Fey in August 2025 and the Fey app was due to shut down by September 30, 2025. Costa's current work is Wealthsimple's rebuilt trading interface. Our saved Fey extractions may be the only copy we can study. Second, Ulm overshot. Around 1960 part of the faculty wanted every design decision computed, which Maldonado later dismissed as "methodolatry". The school settled on design that is informed by method and justified by reasons, with judgment intact. We inherit the settled version.
+What the movement believes
+Eight beliefs. Each one is a rule an agent can apply to a screen today.
+1.  Purpose comes before form. Every element answers "what is this for?" in words the user would accept. On screen: before drawing, state who is on the screen, what they decide, and what happens next. An element with no stated reason is removed.
+2.  Less, but better. Reduction is the work, not the starting point. Rams's tenth principle is to concentrate on the essential and drop the rest. On screen: one primary action per screen. Hierarchy comes from type and ink steps first, and only then from color, borders or boxes.
+3.  The interface is honest. Rams: good design does not make a product seem more capable or valuable than it is. For us this is doctrine, not style. No source row, no claim. On screen: show what was recorded, by whom, from which source, and what remains open. Gaps are displayed, never hidden. An agent states what it did and what it did not do. Green means done and nothing else.
+4.  The system outranks the screen. Ulm designed programmes, not objects. Mullet and Sano call it module and program. On screen: build from existing tokens, grid and components. A new screen is a recombination. A new token needs a named gap.
+5.  It explains itself. Rams: at best, a product is self-explanatory. Our user will not read a manual or sit through a tour. On screen: words on controls, not icons alone. Plain names: Linear's rule is that projects should be called projects. If a screen needs teaching, the screen is wrong.
+6.  Thorough to the last detail. Nothing is arbitrary. Care in detail is how respect for the user becomes visible. On screen: optical alignment, concentric radii, tabular numbers, every state designed (empty, sparse, dense, error), interruptible motion. Speed is a detail too.
+7.  Unobtrusive and built to last. A tool is not a decorative object, and fashion dates. On screen: chrome recedes until needed. Motion appears only to show cause and effect. Ask whether the screen would embarrass us in five years.
+8.  Reasons, then judgment. Method informs the decision; it does not make it. Linear trusts intuition and customers over metrics, and Fey ran no A/B tests. On screen: when two rules conflict, the user's job wins. When two valid options remain, pick the one closer to the canon and say why in one line.
+The canon
+Study these, in this order of authority: origins for beliefs, the bridge for method, living products for the current bar, practitioners for detail. Each entry names what to take from it.
+Origins
+• HfG Ulm (Aicher, Gugelot, Maldonado). Take: design as a system, and decisions that come with reasons. Read: René Spitz, HfG Ulm: Concise History.
+• Dieter Rams at Braun and Vitsœ. Take: the ten principles as the short form of our beliefs. Read: Less but Better.
+• Alexandre Wollner. Take: visual identity as a programme, and the Ulm method carried into a new country. Read: Alex Wollner Brasil: Design Visual.
+The bridge to software
+• Mullet and Sano, Designing Visual Interfaces (1994). The operating manual. Six areas: elegance and simplicity; scale, contrast and proportion; organization and visual structure; module and program; image and representation; style. Each area gives principles, common errors, then techniques. Take: the squint test, perceptual layers, negative space, the grid as program, and its error catalogue as a review list. Jakob Nielsen ranks it first among visual design books. Anthony Hobday, in April 2026, called it the best book written on the visual design of software. Its limit: no motion, no touch, no AI.
+Living products
+• Fey (Thiago Costa). Take: editorial calm, a two-tone grey hierarchy in place of color, motion with rhythm. Costa's stated practice: draw inspiration from art, architecture and film instead of other apps, and skip A/B tests in favor of a strong first solution.
+• Linear. Take: dense product chrome on a disciplined grey ramp, and quality as the business strategy: unfinished work stays internal, and bugs are fixed within seven days. Also the Linear Method: purpose-built, simple first, then powerful.
+• Vercel. Take: the Web Interface Guidelines, a public list of the hundreds of small decisions that make an interface work. It is the closest thing the movement has to a building code.
+• Superhuman and Jace. Already our references for the email flow and for onboarding. Take: speed as a feature, and big plain first-run choices.
+Practitioners and playbooks
+• Jakub Krehel. Interfaces magazine, his essay "Details that make interfaces feel better", and the agent skill make-interfaces-feel-better. Take: the detail layer Mullet and Sano could not cover. Interfaces also sells agent skills and has an issue on agent-first design systems, which is our exact problem.
+• Metalab. The agency reference on Seb's list. Not reviewed for this document.
+Worth adding (named from general knowledge, not opened for this document)
+• Josef Müller-Brockmann, Grid Systems in Graphic Design: the grid as discipline.
+• Karl Gerstner, Designing Programmes: design as a program that generates solutions. The most useful single idea for a team of agents.
+• Massimo Vignelli, The Vignelli Canon: a short, opinionated model of what a canon document sounds like.
+• Edward Tufte, The Visual Display of Quantitative Information: every mark must carry data.
+• Things by Cultured Code, and Stripe: calm for general users, and rigor at scale.
+What we refuse
+A movement is defined as much by what it will not do. These are grounds to reject a screen.
+• Decoration without a job. Gradients, glows, 3D, glass and illustration that carry no information.
+• Color as mood. An accent with two meanings, or a meaning with two accents.
+• Boxes as a crutch. Cards inside cards and borders around everything. Mullet and Sano list explicit structure used as a crutch among the common errors. Structure comes from alignment and space first.
+• Novelty for its own sake. A new pattern where a known one does the job.
+• Claims the record cannot back. Any word, icon or color that implies an outcome the system did not produce. The banned-words list in canon applies to every surface.
+• Shipping the schema. Internal field names, invented terms and jargon on the screen.
+• Engagement mechanics. Streaks, badges, nudges and anything else built to hold attention the job does not need.
+• Motion that performs. Bounce, autoplay, and any animation the user must wait through.
+• Unfinished work in front of customers. Rough is fine internally. It does not ship.
+• Machine defaults. Untouched component-library styling, sparkle icons for AI, emoji headings, purple gradients. If it looks generated, it is not done.
+Where we depart from our own heroes
+• From Linear, Vercel and Superhuman: they assume a keyboard-fluent expert. We do not. Core jobs never require a hidden command. The keyboard is an accelerator, never the door.
+• From Fey: its quietest greys trade legibility for calm. Our users cannot pay that price. Contrast has a floor that mood does not override.
+• From Ulm: no methodolatry. A rule that produces a worse screen loses to the user's job.
+• From Rams and from Mullet and Sano: they had no time dimension. We treat speed and motion as materials, held to the same discipline as type and space.
+Our contribution
+Followers copy the canon. Reference examples add to it. We add three things nobody in the canon owns.
+1.  Rational design for the non-technical professional. Linear is for engineers, Fey was for traders, Vercel is for developers. Nobody has built to that standard for the owner of a small office who learned the trade on a typewriter and will not tolerate a learning curve. Braun did this for the household. We do it for the back office. The short form: Braun for the back office.
+2.  Evidential honesty. Rams asked that design not overstate the product. We make that literal. Every statement on the screen traces to a source row. Limitations and open gaps are shown as first-class content. As agents do more of the work, an interface that says exactly what was done, on what evidence, and what is still unknown becomes the hard problem of the decade. It is already our doctrine.
+3.  A standard that agents can hold. Ulm wanted the system, not the star designer, to be the author. This guide is written for agents to execute and for a Validator to gate. If a team of agents ships at this bar every time, that is the Ulm idea finished.
+What nailing it looks like
+• An owner with decades in the trade completes her first real job with no instruction and no call to us.
+• A designer at a company in our canon saves one of our screens to a reference board.
+• No screen says more than the record supports, and anyone can check that from the screen itself.
+• Any two of our surfaces, built by different agents months apart, look like one hand made them.
+The floor
+The split inbox is the floor: a new surface that looks cheaper, louder or busier beside it is not done. The values below are copied from the taste-floor skill. They were not checked against split.html or the references file, which this chat cannot reach. Where this section and the skill disagree, the skill and the file on disk win.
+• Canvas. Background #080808, panel #0f0f10. Ink in three steps: #f4f4f5, #a1a1aa, #71717a. Hierarchy comes from ink steps first.
+• Accents carry one meaning each. Amber #ffb547 is held, or needs a human. Green #4ade80 is sent or done, never "ready". Blue #6ea8ff is Pal speaking.
+• Motion. One curve everywhere: cubic-bezier(0.16, 1, 0.3, 1). Hover 150ms, reveals 300 to 550ms. Text arrives from 8px blur, staggered 20 to 50ms. No bounce. Reduced motion is respected.
+• Reading column. 520 to 640px wide, line height 1.5 to 1.55, one idea per block.
+• Chrome. Hairlines at 6 to 8 percent white. Navigation collapses until needed. Radius 8, 12, 16.
+• Controls. 40px hit areas, press scale 0.96, visible focus. Key hints match the user's operating system.
+• Copy. Quiet and specific. Canon vocabulary applies everywhere.
+• Data in mockups. Invented only.
+Each value should come to cite the belief it serves. That mapping is the next document.
+How agents use this guide
+Authority runs in one direction: canon (CLAUDE.md) for doctrine and words, this guide for beliefs, the taste-floor skill for values, disk for what is built. If two of them disagree, surface it and do not pick. Propose changes to this guide in a *.proposed.md file.
+Order of work
+1.  State the job in one sentence: who is on the screen, what they decide, what happens next.
+2.  Name the one or two canon references you are borrowing from, and the specific values taken.
+3.  Build from existing tokens and components. Add a token only for a gap you can name.
+4.  Remove until removing something would cost the user. Then stop.
+5.  Design every state: empty, sparse, dense, loading, error.
+6.  Render it and look at it next to the split inbox.
+7.  Run the review test. Any "no" is a fix, not a note.
+The review test
+The Validator asks these of every screen. It gates and fixes nothing.
+1.  Purpose. Can each element's reason be said in one plain sentence?
+2.  Squint. With eyes half closed, is the most important thing still the most visible thing?
+3.  Stranger. Could a first-time user with no technical comfort finish the job without help?
+4.  Honesty. Does every claim, color and icon match what the record shows, with gaps visible?
+5.  System. Is it built only from existing tokens and components, or a named addition?
+6.  Subtraction. Is there anything left that could go without loss?
+7.  Detail. Alignment, radii, numbers, focus, states, motion on the one curve: all correct?
+8.  Calm. Beside the split inbox, is it at least as quiet?
+9.  Time. Would this still look right in five years?
+Open questions and sources
+Five decisions are Seb's. None blocks using this guide today.
+1.  The name. "Rational Functionalism" is our label, not a historian's term of art. Keep it, or use "Functionalism" or "the Ulm line"?
+2.  Scope. This guide treats Veto and Palomar as one house style. The floor values are Palomar's dark canvas. Does the Review Record, which offices may print and file, need a light floor of its own? tryveto.com was not reviewed for this document.
+3.  Dark only, for this audience. Two sources disagree. The Palomar decision is dark only. The audience is older, non-technical owners, and the third ink step (#71717a on #080808) computes to about 4.1:1, under the 4.5:1 WCAG AA minimum for body text. Recommendation: keep dark, restrict the third step to non-essential text, and put one screen in front of PJ before locking it.
+4.  Glass and glow. The taste-floor references include small dark pages with glass controls and an accent glow. This guide refuses decoration without a job. Either those effects get a stated job or they leave the floor.
+5.  Fey is gone. The app was due to shut down by September 30, 2025. Confirm the saved extractions and screenshots are complete, because they may be the only copy.
+What was and was not checked
+• Opened and read for this document: every page linked in the text above.
+• Not read in full: Designing Visual Interfaces (table of contents, back cover and reviews only), Less but Better, the Spitz history, the Wollner retrospective. Buying the first two and distilling them chapter by chapter is the highest-value next step.
+• Not reviewed: Metalab, tryveto.com, split.html, the taste-floor references file, and the paid Interfaces issues.
+• Named from general knowledge only: the "Worth adding" list in the canon.
+Sources
+• HfG Ulm, history
+• Das Programm, "The Idea of a Programm" and "The Ulm Model"
+• Vitsœ, ten principles for good design
+• AGI, Alexandre Wollner and Pesquisa FAPESP obituary
+• Compound Manual, interview with Thiago Costa
+• BetaKit, Wealthsimple acquires Fey and NCFA, shutdown date
+• GUIdebook, Designing Visual Interfaces
+• Jakob Nielsen, recommended books about visual design
+• Anthony Hobday, lists of design books
+• Karri Saarinen, "Why is quality so rare?" and the Linear Method
+• Vercel, Web Interface Guidelines
+• Interfaces, "Details that make interfaces feel better" and make-interfaces-feel-better

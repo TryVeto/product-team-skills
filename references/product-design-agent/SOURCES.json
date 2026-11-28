@@ -1,0 +1,2703 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-27",
+  "timezone": "America/Los_Angeles",
+  "purpose": "On-demand research provenance for the analyst; not an agent prompt, import manifest or performance certification.",
+  "review_semantics": "Reviewed means the scope stated in review_note. It does not mean every claim was verified. Code review does not mean execution. Public access does not grant redistribution rights.",
+  "project_source": {
+    "file": "HOUSE_STYLE_SOURCE.txt",
+    "origin": "User attachment Pasted text(20261128-011619).txt",
+    "status": "Unchanged supplied November 27 text; project doctrine/preferences are authoritative within accepted scope. Dated factual claims are not all independently verified.",
+    "bytes": 18304
+  },
+  "scope_limits": [
+    "No skills installed or source code vendored.",
+    "No design-output quality benchmark run.",
+    "No full paid course or full Mullet/Sano book review.",
+    "No complete historical Fey flow review.",
+    "No native X design-engineer List URL verified."
+  ],
+  "sources": [
+    {
+      "url": "https://a-new-program-for-graphic-design.org/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Reinfurt — A New Program for Graphic Design",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Official site and full 10-page teaching guide inspected; full textbook not read.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-2cdd42ea34b6"
+    },
+    {
+      "url": "https://a-new-program-for-graphic-design.org/media/pdf/IP_Reinfurt_Teaching%20Guide.pdf",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Reinfurt — Teaching Guide",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Official site and full 10-page teaching guide inspected; full textbook not read.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-21b9cf759eef"
+    },
+    {
+      "url": "https://animations.dev/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-137cf5b97132",
+      "title": "animations course",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://anthonyhobday.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "Anthony Hobday — homepage and blog index",
+      "role": "principal-teacher",
+      "review_status": "index-reviewed",
+      "review_note": "Twenty current article entries enumerated; this is not a whole-site independent fact check.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-046255f4953e"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20220614",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "WWDC design talks — 20220614",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-05f17d982c90"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20220915",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "How software competes — 20220915",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-9639805302a9"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20221022",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "How software design differs — 20221022",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-43e5f0aa791a"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20221112",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Others' classifications — 20221112",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-5a18e65cb0a2"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20221221",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Why designers do not talk about interface design — 20221221",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-d4fda800afad"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20221222",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Frequency of use — 20221222",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a58dd8360292"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20221229",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "How I define — 20221229",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-e7efc40289d5"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20230428",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Useful design terms — 20230428",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-35d288c96b37"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20230819",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Novelty — 20230819",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-16e075a3442e"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20230927",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "When it is safe to copy — 20230927",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-61bed3f0bd54"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20240122",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Designer group interview — 20240122",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a127490027e6"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20240215",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Universal creative techniques — 20240215",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-19bd166777cf"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20250105",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Design folk wisdom — 20250105",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1c75a744a94a"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260112",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Stress-test values — 20260112",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a65d52d4b8fd"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260407",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Interface classifications — 20260407",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1a1ee11ec256"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260408",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "his explicit recommendation section",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-bc52de210606"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260409",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Career advice — 20260409",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-284fae86be58"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260410",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Notes on software quality — 20260410",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-e8e160ebddf1"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260411",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Notes on visual design — 20260411",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-12c8740d2f43"
+    },
+    {
+      "url": "https://anthonyhobday.com/blog/20260804",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Popular undefined terms — 20260804",
+      "role": "judgment-corpus",
+      "review_status": "body-retrieved-relevant-sections-reviewed",
+      "review_note": "Full article body retrieved. Relevant sections reviewed; linked works and every claim were not independently verified.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-9b8faff21f2f"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/craftspersonship",
+      "mentioned_in": [],
+      "title": "Craftspersonship",
+      "role": "practicum",
+      "review_status": "contents-reviewed",
+      "review_note": "Contents only; detailed lessons not reviewed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-40bec521d32d"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/interactionandvisual",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "What is good interaction and visual design?",
+      "role": "practicum",
+      "review_status": "contents-and-selected-chapters-reviewed",
+      "review_note": "Contents and chapter 04 inspected; not the full book.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-4ffb5729624f"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/interactionandvisual/04",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Interaction and visual design — Modest",
+      "role": "practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Frequent-action friction and interruption guidance inspected.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1b33b4d36be2"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/visualdesign",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HANDOFF.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "How to improve your visual design",
+      "role": "practicum",
+      "review_status": "contents-and-selected-chapters-reviewed",
+      "review_note": "Contents plus chapters 01, 02 and 09 inspected; not an assertion of complete book review.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-72f85f7df164"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/visualdesign/01",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "NETWORK.md"
+      ],
+      "title": "Visual design — apprenticeship",
+      "role": "practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Learning by reconstruction; no permission to misrepresent copied distinctive work.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-02231b764062"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/visualdesign/02",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Visual design — collect and study examples",
+      "role": "practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Example-study method inspected.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-20fdaa4f5a38"
+    },
+    {
+      "url": "https://anthonyhobday.com/books/visualdesign/09",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Visual design — iteration",
+      "role": "practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Iteration guidance inspected; numeric iteration advice is not a runtime quota.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-64355427ca6d"
+    },
+    {
+      "url": "https://anthonyhobday.com/portfolio/ai-notes",
+      "mentioned_in": [
+        "AGENT_BRIEF.md"
+      ],
+      "title": "Superthread AI notes case",
+      "role": "process-exemplar",
+      "review_status": "case-text-reviewed",
+      "review_note": "Research/design/usability account; self-reported results, not independent causal proof.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-15b8edf1fdbe"
+    },
+    {
+      "url": "https://anthonyhobday.com/portfolio/certa-interface-improvements",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "Certa interface improvements",
+      "role": "product-exemplar",
+      "review_status": "case-and-selected-image-reviewed",
+      "review_note": "Case text plus scheduling image inspected; no live product tests.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-be3d0d0844c1"
+    },
+    {
+      "url": "https://anthonyhobday.com/portfolio/clinicminds",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Clinicminds case",
+      "role": "process-exemplar",
+      "review_status": "case-text-reviewed",
+      "review_note": "First-party case read, including AI-assisted workflow. No full prototype or autonomous quality evaluation.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-72a9a4de353b"
+    },
+    {
+      "url": "https://anthonyhobday.com/portfolio/images/certa-interface-improvements/schedule-interface.png",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Certa scheduling form",
+      "role": "visual-exemplar",
+      "review_status": "visual-reviewed",
+      "review_note": "Complete 1400×588 static image viewed. No live behavior, contrast or accessibility testing.",
+      "source_type": "primary-visual",
+      "checked_at": "2026-11-27",
+      "id": "src-d72099f42d43"
+    },
+    {
+      "url": "https://anthonyhobday.com/portfolio/interaction-and-visual",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Interaction and visual design portfolio",
+      "role": "example-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Portfolio entry points observed; full video/example collection not inspected.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-c3ebdcb5f97b"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/designbookmarks",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "Design bookmarks",
+      "role": "discovery-index",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Tagged collection and relevant entries reviewed; linked pages not all read.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-6ee473e105e2"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/designbooknotes",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "Design book notes",
+      "role": "secondary-synthesis",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Eight-book collection and substantial relevant sections reviewed; underlying books not all read.",
+      "source_type": "secondary",
+      "checked_at": "2026-11-27",
+      "id": "src-c94e65f1563a"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/designquotes",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "Design quotes",
+      "role": "discovery-index",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Relevant anthology sections reviewed; original context not independently checked for every quote.",
+      "source_type": "secondary",
+      "checked_at": "2026-11-27",
+      "id": "src-5042886f55a8"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/googlefontsfamilies",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "NETWORK.md"
+      ],
+      "title": "Google Fonts superfamilies",
+      "role": "type-discovery",
+      "review_status": "content-reviewed",
+      "review_note": "Selection criteria and family list reviewed; font-file terms need separate checking.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-82aa574e6ce8"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/interactionconcepts",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Every interaction design concept",
+      "role": "decision-taxonomy",
+      "review_status": "content-reviewed",
+      "review_note": "Companion catalog reviewed for the whole-product scope; technical and psychological claims need context.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-b0d0f2df47b4"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/quickstart",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Design quick starts",
+      "role": "technique-routing",
+      "review_status": "index-reviewed",
+      "review_note": "Collection contents inspected; not all twelve guides deeply reviewed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1cbf4ac2fb7b"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/quickstart/visualdesign",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "Visual design quick start",
+      "role": "technique-reference",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Retained from initial research; actual task should retrieve the relevant guidance.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-6a50e6cf7eb4"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/saferules",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Visual design rules you can safely follow every time",
+      "role": "conditional-heuristics",
+      "review_status": "content-reviewed",
+      "review_note": "Content and exception framing inspected; do not promote defaults to universal standards.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1bb8d3e97f84"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/visualconcepts",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HANDOFF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Every visual design concept",
+      "role": "decision-taxonomy",
+      "review_status": "content-reviewed",
+      "review_note": "Concept catalog reviewed; terse claims need context and are not all independently validated.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-400030f7533b"
+    },
+    {
+      "url": "https://anthonyhobday.com/sideprojects/visualtechniques",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Visual design techniques",
+      "role": "technique-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Index inspected; individual demonstrations require selection and visual inspection.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-bc417698673f"
+    },
+    {
+      "url": "https://archive.org/details/designingvisuali00mull/page/n3/mode/2up",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Mullet and Sano — Designing Visual Interfaces record",
+      "role": "book-core",
+      "review_status": "record-reviewed",
+      "review_note": "Book record/reference supplied; full book not read in this research.",
+      "source_type": "book-record",
+      "checked_at": "2026-11-27",
+      "id": "src-fe371b801855"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/nuxb3jim/production-july-2025/3768c45dafa325ace6d509a33e7abda69973d676-2500x1500.png",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Metalab Pitch hero montage",
+      "role": "visual-exemplar",
+      "review_status": "visual-reviewed",
+      "review_note": "Component montage viewed; not one coherent application screen or a tested flow.",
+      "source_type": "primary-visual",
+      "checked_at": "2026-11-27",
+      "id": "src-5924d7ff0b71"
+    },
+    {
+      "url": "https://christopher-alexander-ces-archive.org/book/notes-on-the-synthesis-of-form/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-f45c1c059e2f",
+      "title": "Notes on the Synthesis of Form — Christopher Alexander",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://desengs.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "DesEngs",
+      "role": "practitioner-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Directory and source data inspected; identities and linked asset rights need primary checking.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-901b7b432b2d"
+    },
+    {
+      "url": "https://designbetter.com/books/design-engineering-handbook",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Design Engineering Handbook",
+      "role": "contemporary-practice",
+      "review_status": "public-preview-reviewed",
+      "review_note": "Public description/outline inspected; full paid material and its reuse terms not accessed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-0d53c808b38d"
+    },
+    {
+      "url": "https://designengineer.tools/",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Design Engineer Tools",
+      "role": "practitioner-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Supplementary directory; verify identity/work details from personal sites.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-ee8caa59fe9d"
+    },
+    {
+      "url": "https://designengineers.org/people",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Design Engineers people",
+      "role": "practitioner-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Supplementary directory; verify identity/work details from personal sites.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-ef8b934c4800"
+    },
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-07b452ceb262",
+      "title": "Apple — Human Interface Guidelines",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://devouringdetails.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Devouring Details",
+      "role": "contemporary-practice",
+      "review_status": "public-preview-reviewed",
+      "review_note": "Public description/outline inspected; full paid material and its reuse terms not accessed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-2a71d498539a"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.ijhcs.2003.09.002",
+      "mentioned_in": [
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Lavie and Tractinsky — Assessing dimensions of perceived visual aesthetics of web sites",
+      "role": "aesthetics-evidence",
+      "review_status": "abstract-and-metadata-reviewed",
+      "review_note": "Primary journal abstract/author records checked; findings do not establish universal aesthetic superiority.",
+      "source_type": "primary-research",
+      "checked_at": "2026-11-27",
+      "id": "src-5440034bb895"
+    },
+    {
+      "url": "https://flowstep.ai/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Flowstep",
+      "role": "execution-tool-lead",
+      "review_status": "public-product-description-reviewed",
+      "review_note": "Official product claims inspected; no independent quality or integration test.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-e8a048d8935c"
+    },
+    {
+      "url": "https://g-e-s-t-a-l-t.org/about",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "GESTALT",
+      "role": "studio-practicum",
+      "review_status": "access-limited",
+      "review_note": "Main/about pages failed direct retrieval; accessible Watch assignment separately recorded.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-4a5bbf4a9e26"
+    },
+    {
+      "url": "https://gestalten.com/products/less-but-better",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-eb16a81bbca0",
+      "title": "Less but Better — Dieter Rams",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Selected architecture/rules, self-reported benchmark, license and notices reviewed; not independently run.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-f9121cb3030d"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/bench/results/2026-11-07-opus-ablation/REPORT.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: bench/results/2026-11-07-opus-ablation/REPORT.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-5586a5d91ac6"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/docs/NOTICE.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: docs/NOTICE.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-c8fd3ce733f8"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/docs/SOUL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: docs/SOUL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-0d8ddb715058"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/skills/design-engineering/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: skills/design-engineering/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-a50e027e7613"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/skills/design-engineering/references/meta/grading-rubric.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: skills/design-engineering/references/meta/grading-rubric.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-d3ced3da63c7"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/skills/design-engineering/references/meta/interfaces-reconciliation.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: skills/design-engineering/references/meta/interfaces-reconciliation.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-1b99324bd91a"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/skills/design-engineering/references/meta/pov.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: skills/design-engineering/references/meta/pov.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-59b6f143e63a"
+    },
+    {
+      "url": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/skills/design-engineering/references/philosophy/states-are-the-work.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "AgentsORG/design-engineering: skills/design-engineering/references/philosophy/states-are-the-work.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "license_evidence": "MIT plus NOTICE",
+      "checked_at": "2026-11-27",
+      "id": "src-8a6d9f2771e7"
+    },
+    {
+      "url": "https://github.com/Dammyjay93/interface-design",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "Dammyjay93/interface-design",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Entry and root license reviewed; not adopted as constitution.",
+      "source_type": "primary-code",
+      "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-148871a3fc02"
+    },
+    {
+      "url": "https://github.com/Dammyjay93/interface-design/blob/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "Dammyjay93/interface-design: .claude/skills/interface-design/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-3d47778f8fc5"
+    },
+    {
+      "url": "https://github.com/TryVeto/product-team-skills",
+      "mentioned_in": [
+        "EXISTING_REPO.md"
+      ],
+      "title": "TryVeto/product-team-skills",
+      "role": "existing-project-authority",
+      "review_status": "repository-or-file-inspected",
+      "review_note": "Read-only implementation snapshot at 3eef238e7fa328246b0103f4a4f1cbb851c7fe6f; research save occurs later.",
+      "source_type": "private-project",
+      "checked_at": "2026-11-27",
+      "id": "src-57b4a716a5b3"
+    },
+    {
+      "url": "https://github.com/TryVeto/product-team-skills/blob/3eef238e7fa328246b0103f4a4f1cbb851c7fe6f/lessons/FEWER_AGENTS.md",
+      "mentioned_in": [
+        "EXISTING_REPO.md"
+      ],
+      "title": "FEWER_AGENTS.md",
+      "role": "existing-project-authority",
+      "review_status": "repository-or-file-inspected",
+      "review_note": "Read-only implementation snapshot at 3eef238e7fa328246b0103f4a4f1cbb851c7fe6f; research save occurs later.",
+      "source_type": "private-project",
+      "checked_at": "2026-11-27",
+      "id": "src-afdb0f559a84"
+    },
+    {
+      "url": "https://github.com/TryVeto/product-team-skills/blob/3eef238e7fa328246b0103f4a4f1cbb851c7fe6f/references/practitioner-index.md",
+      "mentioned_in": [
+        "EXISTING_REPO.md"
+      ],
+      "title": "practitioner index",
+      "role": "existing-project-authority",
+      "review_status": "repository-or-file-inspected",
+      "review_note": "Read-only implementation snapshot at 3eef238e7fa328246b0103f4a4f1cbb851c7fe6f; research save occurs later.",
+      "source_type": "private-project",
+      "checked_at": "2026-11-27",
+      "id": "src-909438c15aa8"
+    },
+    {
+      "url": "https://github.com/TryVeto/product-team-skills/blob/3eef238e7fa328246b0103f4a4f1cbb851c7fe6f/workflows/product-design.md",
+      "mentioned_in": [
+        "EXISTING_REPO.md"
+      ],
+      "title": "product-design.md",
+      "role": "existing-project-authority",
+      "review_status": "repository-or-file-inspected",
+      "review_note": "Read-only implementation snapshot at 3eef238e7fa328246b0103f4a4f1cbb851c7fe6f; research save occurs later.",
+      "source_type": "private-project",
+      "checked_at": "2026-11-27",
+      "id": "src-1547c461509f"
+    },
+    {
+      "url": "https://github.com/TryVeto/product-team-skills/blob/3eef238e7fa328246b0103f4a4f1cbb851c7fe6f/workflows/product-design.yaml",
+      "mentioned_in": [
+        "EXISTING_REPO.md"
+      ],
+      "title": "product-design.yaml",
+      "role": "existing-project-authority",
+      "review_status": "repository-or-file-inspected",
+      "review_note": "Read-only implementation snapshot at 3eef238e7fa328246b0103f4a4f1cbb851c7fe6f; research save occurs later.",
+      "source_type": "private-project",
+      "checked_at": "2026-11-27",
+      "id": "src-204f496d89fe"
+    },
+    {
+      "url": "https://github.com/emilkowalski/skills",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "emilkowalski/skills",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Selected entries and root license reviewed; all 29 skill-tree blobs matched existing imports.",
+      "source_type": "primary-code",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-6ec106f9407c"
+    },
+    {
+      "url": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/break-ui/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "emilkowalski/skills: skills/break-ui/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-4f52ba78b672"
+    },
+    {
+      "url": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/emil-design-eng/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "emilkowalski/skills: skills/emil-design-eng/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-c7e94266b62c"
+    },
+    {
+      "url": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/learn-taste/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "emilkowalski/skills: skills/learn-taste/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-ccd50a875220"
+    },
+    {
+      "url": "https://github.com/gustavo-fior/craft",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "gustavo-fior/craft",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Entry, motion reference, README, package and tree inspected; no standalone LICENSE observed.",
+      "source_type": "primary-code",
+      "commit": "586e23b34b9c27e48b2ad8be660c67db587f26ad",
+      "license_evidence": "README declares MIT; record incomplete",
+      "checked_at": "2026-11-27",
+      "id": "src-0a63b98d13a4"
+    },
+    {
+      "url": "https://github.com/gustavo-fior/craft/blob/586e23b34b9c27e48b2ad8be660c67db587f26ad/README.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "gustavo-fior/craft: README.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "586e23b34b9c27e48b2ad8be660c67db587f26ad",
+      "license_evidence": "README declares MIT; record incomplete",
+      "checked_at": "2026-11-27",
+      "id": "src-21dec315b740"
+    },
+    {
+      "url": "https://github.com/gustavo-fior/craft/blob/586e23b34b9c27e48b2ad8be660c67db587f26ad/skills/craft-design-engineering/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "gustavo-fior/craft: skills/craft-design-engineering/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "586e23b34b9c27e48b2ad8be660c67db587f26ad",
+      "license_evidence": "README declares MIT; record incomplete",
+      "checked_at": "2026-11-27",
+      "id": "src-c3127a3ae87c"
+    },
+    {
+      "url": "https://github.com/gustavo-fior/craft/blob/586e23b34b9c27e48b2ad8be660c67db587f26ad/skills/craft-design-engineering/references/motion.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "gustavo-fior/craft: skills/craft-design-engineering/references/motion.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "586e23b34b9c27e48b2ad8be660c67db587f26ad",
+      "license_evidence": "README declares MIT; record incomplete",
+      "checked_at": "2026-11-27",
+      "id": "src-bb0329f8c66f"
+    },
+    {
+      "url": "https://github.com/hermeticormus/design-mastery-claude-code/tree/main/skills/design-masters",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-c10db91558be",
+      "title": "Design Masters",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://github.com/ibelick/ui-skills",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "ibelick/ui-skills",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Selected entries and root license reviewed; five files in three imported subtrees matched.",
+      "source_type": "primary-code",
+      "commit": "49289efa4ce27c3c174f9c90731c6ce4013830eb",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-c53703a43c05"
+    },
+    {
+      "url": "https://github.com/ibelick/ui-skills/blob/49289efa4ce27c3c174f9c90731c6ce4013830eb/skills/create-design-md/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "ibelick/ui-skills: skills/create-design-md/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "49289efa4ce27c3c174f9c90731c6ce4013830eb",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-33036ca27c49"
+    },
+    {
+      "url": "https://github.com/ibelick/ui-skills/blob/49289efa4ce27c3c174f9c90731c6ce4013830eb/skills/improve-ui/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "ibelick/ui-skills: skills/improve-ui/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "49289efa4ce27c3c174f9c90731c6ce4013830eb",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-e300a9c01def"
+    },
+    {
+      "url": "https://github.com/jakubkrehel/make-interfaces-feel-better",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "jakubkrehel/make-interfaces-feel-better",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Entry inspected; standalone root license not separately read.",
+      "source_type": "primary-code",
+      "commit": "6d9f2f1df10e8ce2ae1708598a73b0506fb98794",
+      "license_evidence": "MIT metadata",
+      "checked_at": "2026-11-27",
+      "id": "src-ca59418bdeb4"
+    },
+    {
+      "url": "https://github.com/jakubkrehel/skills",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "jakubkrehel/skills",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Root license read; selected entries/references inspected, not every leaf.",
+      "source_type": "primary-code",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-c7f7c21cf166"
+    },
+    {
+      "url": "https://github.com/jakubkrehel/skills/blob/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-interface/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "jakubkrehel/skills: skills/better-interface/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-49712d2da151"
+    },
+    {
+      "url": "https://github.com/jakubkrehel/skills/blob/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-ui/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "jakubkrehel/skills: skills/better-ui/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-8fab2a9c6499"
+    },
+    {
+      "url": "https://github.com/jakubkrehel/skills/blob/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/build-design/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "jakubkrehel/skills: skills/build-design/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-efa3ef8bf53b"
+    },
+    {
+      "url": "https://github.com/jamiemill/layers-skills",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "jamiemill/layers-skills",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "All nine SKILL.md entries, README, tree and root license reviewed.",
+      "source_type": "primary-code",
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-603596a9370f"
+    },
+    {
+      "url": "https://github.com/jamiemill/layers-skills/commit/a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "jamiemill/layers-skills commit a201dc8c2011",
+      "role": "version-record",
+      "review_status": "commit-verified",
+      "review_note": "Commit endpoint/tree inspected; commit existence is not output-quality evidence.",
+      "source_type": "primary-code",
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "checked_at": "2026-11-27",
+      "id": "src-eddc9cdf23e9"
+    },
+    {
+      "url": "https://github.com/juliusbrussee/skills/tree/main/skills/interface-kit",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-c7285952ee2c",
+      "title": "Interface Kit",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://github.com/lyndonkl/claude/tree/main/skills/cognitive-design",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-a8f62ddc0eb7",
+      "title": "Cognitive Design",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://github.com/olzn/ui-craft",
+      "mentioned_in": [
+        "NETWORK.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "olzn/ui-craft",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Coordinator, philosophy and selected leaves/validation reviewed; no output evaluation.",
+      "source_type": "primary-code",
+      "commit": "e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-4951279cb311"
+    },
+    {
+      "url": "https://github.com/olzn/ui-craft/blob/e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6/README.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "olzn/ui-craft: README.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-6ecce2acaf8a"
+    },
+    {
+      "url": "https://github.com/olzn/ui-craft/blob/e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6/surface/design-philosophy.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "olzn/ui-craft: surface/design-philosophy.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-f6d32ff6cc3c"
+    },
+    {
+      "url": "https://github.com/olzn/ui-craft/blob/e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6/ui-craft/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "olzn/ui-craft: ui-craft/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "e42434b0f3ad317363ad6e7b4d2b568a27cdcfa6",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-75f085b6e240"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Selected modes, rubric, platform behavior and tests documentation inspected; no execution.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-ec673bd7694d"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/NOTICE.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: NOTICE.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-9102d80da502"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: README.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-68704ebec3a9"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/plugin/skills/impeccable/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: plugin/skills/impeccable/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-009c72d44d4e"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/skill/reference/craft-floor.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: skill/reference/craft-floor.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-68b9c335b2a2"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/skill/reference/critique-rubric.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: skill/reference/critique-rubric.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-b91c9e4a4db3"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/skill/reference/operate.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: skill/reference/operate.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-5817659e9a69"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/tests/skill-behavior/README.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "pbakaus/impeccable: tests/skill-behavior/README.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-sampled",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license_evidence": "Apache-2.0 plus NOTICE exceptions",
+      "checked_at": "2026-11-27",
+      "id": "src-5d03f47f909e"
+    },
+    {
+      "url": "https://github.com/raphaelsalaja/userinterface-wiki",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "raphaelsalaja/userinterface-wiki",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Entry, license, tree and sample rule inspected; use only selected leaves.",
+      "source_type": "primary-code",
+      "commit": "256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-ea017b8c1eb7"
+    },
+    {
+      "url": "https://github.com/raphaelsalaja/userinterface-wiki/commit/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "raphaelsalaja/userinterface-wiki commit 256a954080c8",
+      "role": "version-record",
+      "review_status": "commit-verified",
+      "review_note": "Commit endpoint/tree inspected; commit existence is not output-quality evidence.",
+      "source_type": "primary-code",
+      "commit": "256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "checked_at": "2026-11-27",
+      "id": "src-f2836d1816d1"
+    },
+    {
+      "url": "https://github.com/remvze/desengs",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "remvze/desengs",
+      "role": "discovery-data",
+      "review_status": "repository-sampled",
+      "review_note": "Tree, resources/designers data and license inspected; linked assets retain their own rights.",
+      "source_type": "primary-code",
+      "commit": "728b601d874e2474a587ac970330894869695a0a",
+      "license_evidence": "MIT source/data",
+      "checked_at": "2026-11-27",
+      "id": "src-09e6619fd7e7"
+    },
+    {
+      "url": "https://github.com/remvze/desengs/commit/728b601d874e2474a587ac970330894869695a0a",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "remvze/desengs commit 728b601d874e",
+      "role": "version-record",
+      "review_status": "commit-verified",
+      "review_note": "Commit endpoint/tree inspected; commit existence is not output-quality evidence.",
+      "source_type": "primary-code",
+      "commit": "728b601d874e2474a587ac970330894869695a0a",
+      "checked_at": "2026-11-27",
+      "id": "src-d53f2ffb5d08"
+    },
+    {
+      "url": "https://github.com/segunadebayo/design-eng-skills",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "REUSE_AUDIT.md"
+      ],
+      "title": "segunadebayo/design-eng-skills",
+      "role": "reuse-candidate",
+      "review_status": "repository-sampled",
+      "review_note": "Two entries, both source maps and root license reviewed; no simulator execution.",
+      "source_type": "primary-code",
+      "commit": "a1d19df6535f5454a132013ef28d67cc34ad7b5d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-e327ab560ab2"
+    },
+    {
+      "url": "https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/component-api-design/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "segunadebayo/design-eng-skills: skills/component-api-design/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a1d19df6535f5454a132013ef28d67cc34ad7b5d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-38775e0b44c9"
+    },
+    {
+      "url": "https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/component-api-design/references/SOURCES.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "segunadebayo/design-eng-skills: skills/component-api-design/references/SOURCES.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a1d19df6535f5454a132013ef28d67cc34ad7b5d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-07a1e6e31159"
+    },
+    {
+      "url": "https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/state-machine-design/SKILL.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "segunadebayo/design-eng-skills: skills/state-machine-design/SKILL.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a1d19df6535f5454a132013ef28d67cc34ad7b5d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-88988fd807bb"
+    },
+    {
+      "url": "https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/state-machine-design/references/SOURCES.md",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "segunadebayo/design-eng-skills: skills/state-machine-design/references/SOURCES.md",
+      "role": "reuse-evidence",
+      "review_status": "file-content-reviewed",
+      "review_note": "Exact pinned path confirmed. Read-depth details and limitations are in the linked audit.",
+      "source_type": "primary-code",
+      "commit": "a1d19df6535f5454a132013ef28d67cc34ad7b5d",
+      "license_evidence": "MIT",
+      "checked_at": "2026-11-27",
+      "id": "src-17fa2b5360e6"
+    },
+    {
+      "url": "https://github.com/thedotmack/claude-mem/tree/main/plugin/skills/design-is",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-a1cb48086454",
+      "title": "Design Is",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-7341adec3047",
+      "title": "Vercel agent skills",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://guidebookgallery.org/books/designingvisualinterfaces/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "Designing Visual Interfaces — contents",
+      "role": "book-core",
+      "review_status": "contents-reviewed",
+      "review_note": "Bibliographic/contents reference; not full-book access.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-ccfbc803b8fb"
+    },
+    {
+      "url": "https://hfg-archiv.museumulm.de/en/archival-research-and-service/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-2724d8fac538",
+      "title": "HfG Ulm Archive — research access",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://hfg-archiv.museumulm.de/en/the-hfg-archive/history/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "PRACTICUM.md"
+      ],
+      "title": "HfG Ulm official history",
+      "role": "historical-lineage",
+      "review_status": "content-reviewed",
+      "review_note": "Official historical account inspected; not evidence of a unanimous current software movement.",
+      "source_type": "primary-institutional",
+      "checked_at": "2026-11-27",
+      "id": "src-61f1e9841319"
+    },
+    {
+      "url": "https://i-n-t-e-r-f-a-c-e.org/about",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "INTERFACE",
+      "role": "studio-practicum",
+      "review_status": "access-limited",
+      "review_note": "Main/about pages failed direct retrieval; accessible Watch assignment separately recorded.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-1c8e096c51dc"
+    },
+    {
+      "url": "https://i-n-t-e-r-f-a-c-e.org/january-24/assignment-1",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "Interface — Apple Watch project",
+      "role": "studio-exercise",
+      "review_status": "content-reviewed",
+      "review_note": "Direct assignment retrieved; historical Spring 2022 course, not current platform implementation guidance.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-aba282d29572"
+    },
+    {
+      "url": "https://interfaces.dev/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Interfaces — Jakub Krehel",
+      "role": "contemporary-practice",
+      "review_status": "public-preview-reviewed",
+      "review_note": "Public description/outline inspected; full paid material and its reuse terms not accessed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-8edcfc33d058"
+    },
+    {
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-8cecbbc1e5f7",
+      "title": "Jakub's essay",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://jamiemill.com/blog/2021-07-10-elements-of-product-design/",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Jamie Mill — original layers model",
+      "role": "framework-provenance",
+      "review_status": "content-reviewed",
+      "review_note": "Original account inspected; influence from Garrett and non-waterfall interpretation recorded.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-663e50277084"
+    },
+    {
+      "url": "https://karrisaarinen.com/posts/how-we-redesigned-the-linear-ui/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "How we redesigned the Linear UI",
+      "role": "contemporary-practicum",
+      "review_status": "content-reviewed-earlier-pass",
+      "review_note": "Retained initial research inspection; not a current live-product test.",
+      "source_type": "primary-case",
+      "checked_at": "2026-11-27",
+      "id": "src-43f5d95bb64e"
+    },
+    {
+      "url": "https://kombai.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Kombai",
+      "role": "execution-tool-lead",
+      "review_status": "public-product-description-reviewed",
+      "review_note": "Official product claims inspected; no independent quality or integration test.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-80b18cca46f7"
+    },
+    {
+      "url": "https://layers.jamiemill.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "HANDOFF.md",
+        "NETWORK.md"
+      ],
+      "title": "Layers",
+      "role": "product-decision-framework",
+      "review_status": "content-reviewed",
+      "review_note": "Official model and skill catalog inspected; methods are not an output benchmark.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-526cf9815339"
+    },
+    {
+      "url": "https://layers.jamiemill.com/skills/conceptual-model",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "Layers — conceptual model",
+      "role": "product-model-method",
+      "review_status": "content-reviewed",
+      "review_note": "Actual skill body inspected; objects, relationships, actions and states.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-6c72ee3229fc"
+    },
+    {
+      "url": "https://layers.jamiemill.com/skills/user-needs",
+      "mentioned_in": [],
+      "title": "Layers — user needs",
+      "role": "research-method",
+      "review_status": "content-reviewed",
+      "review_note": "Actual method inspected; numeric research shortcuts should remain contextual.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-76fb675d960d"
+    },
+    {
+      "url": "https://linear.app/method",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-d44e43346f67",
+      "title": "Linear Method",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://maggieappleton.com/design-engineers",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Maggie Appleton — A Collection of Design Engineers",
+      "role": "practitioner-map",
+      "review_status": "content-reviewed",
+      "review_note": "Authored practitioner selection and work examples inspected; not an X List.",
+      "source_type": "primary-curation",
+      "checked_at": "2026-11-27",
+      "id": "src-feb8762c616c"
+    },
+    {
+      "url": "https://manual.compoundplanning.com/chapters/interview-with-thiago-costa-product-designer-and-founder-of-fey-and-narative",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Thiago Costa — Compound interview",
+      "role": "practitioner-process",
+      "review_status": "content-reviewed",
+      "review_note": "First-person interview inspected, including Wollner study and process differences.",
+      "source_type": "primary-interview",
+      "checked_at": "2026-11-27",
+      "id": "src-c00eae246bf9"
+    },
+    {
+      "url": "https://mobbin.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-09e440f57396",
+      "title": "Mobbin",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://nicelydone.club/examples/apps/fey",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Fey archived product-screen index",
+      "role": "locked-example-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Screen/state listings observed; comprehensive historical product flows not inspected.",
+      "source_type": "third-party-archive",
+      "checked_at": "2026-11-27",
+      "id": "src-474dc36da66d"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/generating-designs/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "MIT-GENERATE",
+      "role": "interface-practicum",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Lecture index and cited classroom activity inspected. OCW 2011 terms differ from 2017 lecture site: CC BY-NC-SA 4.0.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-d26b561e91d2"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/lecture-notes/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT OCW lecture notes",
+      "role": "interface-practicum",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Lecture index and cited classroom activity inspected. OCW 2011 terms differ from 2017 lecture site: CC BY-NC-SA 4.0.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-5fd9a784d89b"
+    },
+    {
+      "url": "https://openlab.citytech.cuny.edu/langecomd3504fa2020-wednesday/files/2018/10/Gerstner_DesigningProgrammes-1.pdf",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Karl Gerstner — Designing Programmes excerpt",
+      "role": "systems-practicum",
+      "review_status": "excerpt-reviewed",
+      "review_note": "Primary text reproduced in a reader; excerpt inspected, whole book not read.",
+      "source_type": "primary-excerpt",
+      "checked_at": "2026-11-27",
+      "id": "src-a5f9fa64cadf"
+    },
+    {
+      "url": "https://playwright.dev/docs/accessibility-testing",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-ecffdf342716",
+      "title": "Playwright + axe",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://podcasts.apple.com/us/podcast/81-the-layers-model-of-product-design-with-jamie-mill/id1671376839?i=1000772653732",
+      "mentioned_in": [
+        "HANDOFF.md",
+        "NETWORK.md"
+      ],
+      "title": "Complementary 81 — Layers with Jamie Mill",
+      "role": "professional-connection",
+      "review_status": "episode-description-reviewed",
+      "review_note": "Episode metadata/description establish interview; recording not fully listened to.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-311ab7818d39"
+    },
+    {
+      "url": "https://rauno.me/craft",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-0f57646167ed",
+      "title": "Rauno — craft",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://rauno.me/craft/interaction-design",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "Invisible Details of Interaction Design",
+      "role": "interaction-practicum",
+      "review_status": "content-reviewed-earlier-pass",
+      "review_note": "Essay inspected in initial pass; all moving demonstrations not individually benchmarked.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-303ffee79bc5"
+    },
+    {
+      "url": "https://readings.design/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Readings.design",
+      "role": "reading-discovery",
+      "review_status": "index-reviewed",
+      "review_note": "Categorized index inspected; linked works not all read.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-28885ce7941f"
+    },
+    {
+      "url": "https://skills.sh/flowcopilot/skills/design-engineering",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "flowcopilot design-engineering",
+      "role": "skill-discovery",
+      "review_status": "indexed-listing-only",
+      "review_note": "Search-indexed listing inspected; original repository not fully audited unless separately recorded.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-fbcb88b792ae"
+    },
+    {
+      "url": "https://skills.sh/mblode/agent-skills/product-design",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "mblode product-design",
+      "role": "skill-discovery",
+      "review_status": "indexed-listing-only",
+      "review_note": "Search-indexed listing inspected; original repository not fully audited unless separately recorded.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-78ff19b8799b"
+    },
+    {
+      "url": "https://skills.sh/podo/design-agent-skills/design-engineering-catalogue",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "podo catalogue",
+      "role": "skill-discovery",
+      "review_status": "indexed-listing-only",
+      "review_note": "Search-indexed listing inspected; original repository not fully audited unless separately recorded.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-1278cf15a2a0"
+    },
+    {
+      "url": "https://skills.sh/refoundai/lenny-skills/design-engineering",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "Refound Lenny design-engineering",
+      "role": "skill-discovery",
+      "review_status": "indexed-listing-only",
+      "review_note": "Search-indexed listing inspected; original repository not fully audited unless separately recorded.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-14a2f8330a95"
+    },
+    {
+      "url": "https://skills.sh/vercel-labs/open-agents/emil-design-eng",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "Vercel open-agents Emil copy",
+      "role": "skill-discovery",
+      "review_status": "indexed-listing-only",
+      "review_note": "Search-indexed listing inspected; original repository not fully audited unless separately recorded.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-c6d9a26255bd"
+    },
+    {
+      "url": "https://t-y-p-o-g-r-a-p-h-y.org/about",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "TYPE",
+      "role": "studio-practicum",
+      "review_status": "access-limited",
+      "review_note": "Main/about pages failed direct retrieval; accessible Watch assignment separately recorded.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-8bcd7b79cda0"
+    },
+    {
+      "url": "https://teaching.scss.tcd.ie/module/cs7029-visual-computing-and-design/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "TCD CS7029",
+      "role": "bibliography",
+      "review_status": "module-description-reviewed",
+      "review_note": "Official description and bibliography only; detailed teaching material not retrieved.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-03f0270eebf3"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/project/1/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-1",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-cf3ede94640d"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/project/2/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-2",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-4fe2b738cf4e"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/project/3/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-3",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-7810598a0eaa"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/project/4/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-4",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-4aab4fcf86f3"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/project/5/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-5",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-9e5c32b0c8c8"
+    },
+    {
+      "url": "https://typography-interaction-2425.github.io/syllabus/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Parsons — Typography & Interaction 2024–25",
+      "role": "studio-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Complete historical syllabus and projects 1–5 inspected. Adapt exercises; no claim of course endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-b3a581b4ed48"
+    },
+    {
+      "url": "https://typography-interaction-2627.github.io/syllabus/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "PARSONS-26",
+      "role": "current-course",
+      "review_status": "syllabus-reviewed",
+      "review_note": "Current fall materials inspected; some later navigation unpopulated at review.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-734f35427964"
+    },
+    {
+      "url": "https://vercel.com/design",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-1619f640a3f8",
+      "title": "Vercel — design",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://vercel.com/design/guidelines",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-d8fc83419547",
+      "title": "Vercel — Web Interface Guidelines",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://wasmuth-verlag.de/shop/architektur-stadtplanung/design/alex-wollner-brasil-design-visual/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "Alex Wollner Brasil: Design Visual",
+      "role": "historical-book",
+      "review_status": "publisher-record-reviewed",
+      "review_note": "Publisher listing inspected; book not read.",
+      "source_type": "publisher-record",
+      "checked_at": "2026-11-27",
+      "id": "src-6dbd8c92339b"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT 6.813 course",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a55c9e412e61"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/assignments/gr2-designs/",
+      "mentioned_in": [
+        "AGENT_BRIEF.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT designs",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-28bed895f795"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/assignments/gr6-user-testing/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "GR6",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a9de984fd41c"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/assignments/hw1-hall-of-fame-and-shame/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT — Hall of Fame and Shame",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a1bde260c6cf"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/assignments/hw2-heuristic-evaluation/",
+      "mentioned_in": [
+        "PRACTICUM.md"
+      ],
+      "title": "MIT-HW2",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-371d6b1265e3"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/classes/13-graphic-design/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT 6.813 — Graphic Design",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-f75715e8fc9f"
+    },
+    {
+      "url": "https://web.mit.edu/6.813/www/sp17/classes/18-heuristic-evaluation/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "MIT — Heuristic Evaluation",
+      "role": "interface-practicum",
+      "review_status": "content-reviewed",
+      "review_note": "Inspected 2017 course pages/assignments named in PRACTICUM.md. Lecture footers state CC BY-SA 4.0; third-party material may differ.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-621cf283135a"
+    },
+    {
+      "url": "https://work.metalab.com/images/60b49cdc9e49f4c20637ec53_feels-different-section.gif",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Metalab Slack marketing animation",
+      "role": "motion-exemplar",
+      "review_status": "six-frames-reviewed",
+      "review_note": "Six frames sampled from 70-frame GIF. Marketing montage; timing is not live UI latency.",
+      "source_type": "primary-visual",
+      "checked_at": "2026-11-27",
+      "id": "src-c3e14602011e"
+    },
+    {
+      "url": "https://work.metalab.com/images/60c0f575fd3e942e023e732b_screen-center%404x.png",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Metalab early Slack mobile image",
+      "role": "visual-exemplar",
+      "review_status": "visual-reviewed",
+      "review_note": "Complete static phone mockup viewed; historical artifact, not proof of current/shipped behavior.",
+      "source_type": "primary-visual",
+      "checked_at": "2026-11-27",
+      "id": "src-72faf5601c5b"
+    },
+    {
+      "url": "https://work.metalab.com/projects/slack",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Metalab — archival Slack case",
+      "role": "locked-product-exemplar",
+      "review_status": "case-and-selected-assets-reviewed",
+      "review_note": "Case text, phone image and six GIF sample frames inspected. Historical marketing material, not current live UI testing.",
+      "source_type": "primary-case",
+      "checked_at": "2026-11-27",
+      "id": "src-da71eac44ec6"
+    },
+    {
+      "url": "https://worrydream.com/MagicInk/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Bret Victor — Magic Ink",
+      "role": "information-design",
+      "review_status": "selected-content-reviewed",
+      "review_note": "Scope, central argument and examples inspected; distinguish information from manipulation software.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-455e1c141faf"
+    },
+    {
+      "url": "https://www.agentation.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Agentation",
+      "role": "human-feedback-tool",
+      "review_status": "documentation-reviewed",
+      "review_note": "Official annotation/MCP docs inspected; not installed or run. Desktop-only status observed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a34e1efd2b6d"
+    },
+    {
+      "url": "https://www.agentation.com/mcp",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Agentation — MCP",
+      "role": "human-feedback-tool",
+      "review_status": "documentation-reviewed",
+      "review_note": "Official annotation/MCP docs inspected; not installed or run. Desktop-only status observed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-e5e0869e4afb"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~jeffreyn/controller/mullet_notes.html",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "HOBDAY_CORPUS.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Jeffrey Nichols — notes on Mullet and Sano",
+      "role": "partial-book-notes",
+      "review_status": "content-reviewed",
+      "review_note": "Signed notes inspected; controller-specific selection excludes imagery/style. Original book not read in full.",
+      "source_type": "secondary",
+      "checked_at": "2026-11-27",
+      "id": "src-5b559f4a190d"
+    },
+    {
+      "url": "https://www.dasprogramm.co.uk/learn/writings/view/2",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Peter Kapos — The Idea of a Programm",
+      "role": "historical-interpretation",
+      "review_status": "content-reviewed",
+      "review_note": "Essay examined for coherent product programmes and judgment.",
+      "source_type": "scholarly-interpretation",
+      "checked_at": "2026-11-27",
+      "id": "src-7420b9edefe9"
+    },
+    {
+      "url": "https://www.dasprogramm.co.uk/learn/writings/view/4",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Peter Kapos — The Ulm Model",
+      "role": "historical-interpretation",
+      "review_status": "content-reviewed",
+      "review_note": "Essay examined; distinguish scholarly interpretation from original institutional records.",
+      "source_type": "scholarly-interpretation",
+      "checked_at": "2026-11-27",
+      "id": "src-42a580610a5a"
+    },
+    {
+      "url": "https://www.details.so/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-1ddc266a55a0",
+      "title": "Details",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://www.interfacecraft.dev/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Interface Craft",
+      "role": "contemporary-practice",
+      "review_status": "public-preview-reviewed",
+      "review_note": "Public description/outline inspected; full paid material and its reuse terms not accessed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-a9ccd37fe38d"
+    },
+    {
+      "url": "https://www.metalab.com/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "id": "src-bb7ef6afd872",
+      "title": "Metalab — work",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://www.metalab.com/work/pitch",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "NETWORK.md"
+      ],
+      "title": "Metalab — Pitch",
+      "role": "locked-product-exemplar",
+      "review_status": "case-and-selected-image-reviewed",
+      "review_note": "Case account and primary hero montage inspected; no full editor task tested.",
+      "source_type": "primary-case",
+      "checked_at": "2026-11-27",
+      "id": "src-f86636960bb4"
+    },
+    {
+      "url": "https://www.oli.cmu.edu/courses/visual-design/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "PRACTICUM.md"
+      ],
+      "title": "CMU OLI Visual Design",
+      "role": "supplementary-course",
+      "review_status": "public-outline-reviewed",
+      "review_note": "Public outline only, principally printed technical documents. Registered lessons not accessed.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-938e45569674"
+    },
+    {
+      "url": "https://www.producthunt.com/products/agentation",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Agentation",
+      "role": "tool-discovery",
+      "review_status": "listing-reviewed",
+      "review_note": "Discovery lead; claims checked against official pages where available. No hands-on quality test.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-e66dc6333bdb"
+    },
+    {
+      "url": "https://www.producthunt.com/products/designeer?launch=designeer",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Designeer",
+      "role": "tool-discovery",
+      "review_status": "listing-reviewed",
+      "review_note": "Discovery lead; claims checked against official pages where available. No hands-on quality test.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-60bbbac504b2"
+    },
+    {
+      "url": "https://www.producthunt.com/products/flowstep",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Flowstep",
+      "role": "tool-discovery",
+      "review_status": "listing-reviewed",
+      "review_note": "Discovery lead; claims checked against official pages where available. No hands-on quality test.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-5e36a2844abd"
+    },
+    {
+      "url": "https://www.producthunt.com/products/kombai",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "title": "Kombai",
+      "role": "tool-discovery",
+      "review_status": "listing-reviewed",
+      "review_note": "Discovery lead; claims checked against official pages where available. No hands-on quality test.",
+      "source_type": "secondary-index",
+      "checked_at": "2026-11-27",
+      "id": "src-8e9748a8efa3"
+    },
+    {
+      "url": "https://www.userinterface.wiki/skill",
+      "mentioned_in": [
+        "NETWORK.md"
+      ],
+      "id": "src-49168bd42ad1",
+      "title": "User Interface Wiki",
+      "role": "retained-reference",
+      "source_type": "unclassified-lead",
+      "review_status": "retained-earlier-lead",
+      "review_note": "Retained link. Do not infer full-content inspection from inclusion; retrieve and verify before reliance."
+    },
+    {
+      "url": "https://www.vitsoe.com/us/about/good-design",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "AGENT_BRIEF.md",
+        "PRACTICUM.md"
+      ],
+      "title": "Dieter Rams — ten principles",
+      "role": "philosophy",
+      "review_status": "content-reviewed",
+      "review_note": "Primary presentation of principles; our agent rules are an application, not an endorsement.",
+      "source_type": "primary",
+      "checked_at": "2026-11-27",
+      "id": "src-91a11caffee8"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "mentioned_in": [
+        "../rational-functionalism.md",
+        "HOBDAY_CORPUS.md"
+      ],
+      "title": "current WCAG",
+      "role": "accessibility-standard",
+      "review_status": "criterion-checked",
+      "review_note": "Named relevant criterion checked, not the entire standard or a conformance audit.",
+      "source_type": "normative-or-official-explanation",
+      "checked_at": "2026-11-27",
+      "id": "src-a3b0aa493d7c"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "mentioned_in": [
+        "../rational-functionalism.md"
+      ],
+      "title": "ARIA Authoring Practices",
+      "role": "accessibility-standard",
+      "review_status": "criterion-checked",
+      "review_note": "Named relevant criterion checked, not the entire standard or a conformance audit.",
+      "source_type": "normative-or-official-explanation",
+      "checked_at": "2026-11-27",
+      "id": "src-dfe32d5b710a"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "mentioned_in": [
+        "AGENT_BRIEF.md"
+      ],
+      "title": "WCAG criterion",
+      "role": "accessibility-standard",
+      "review_status": "criterion-checked",
+      "review_note": "Named relevant criterion checked, not the entire standard or a conformance audit.",
+      "source_type": "normative-or-official-explanation",
+      "checked_at": "2026-11-27",
+      "id": "src-542fdaa365c1"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "2.5.5 enhanced",
+      "role": "accessibility-standard",
+      "review_status": "criterion-checked",
+      "review_note": "Named relevant criterion checked, not the entire standard or a conformance audit.",
+      "source_type": "normative-or-official-explanation",
+      "checked_at": "2026-11-27",
+      "id": "src-4b832cd9e38b"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "mentioned_in": [
+        "REUSE_AUDIT.md"
+      ],
+      "title": "2.5.8 minimum target criterion",
+      "role": "accessibility-standard",
+      "review_status": "criterion-checked",
+      "review_note": "Named relevant criterion checked, not the entire standard or a conformance audit.",
+      "source_type": "normative-or-official-explanation",
+      "checked_at": "2026-11-27",
+      "id": "src-0bc2230aa569"
+    }
+  ]
+}
