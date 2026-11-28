@@ -23,6 +23,8 @@ Read when a rule record needs a source, or once a month for new rules. Each cand
 - **userinterface-wiki** (`raphaelsalaja/userinterface-wiki`, MIT). One rule per file. The `appropriate-*` set (no punishing, no decorative, confirmations only when they matter) matches `SOUL.md`.
 - **Apple Human Interface Guidelines**, with the WWDC26 talk "Principles of great design". Apple's copyright: rules in our own words, each linking its HIG page. Only rules that carry to Windows desktop and the web: feedback, hierarchy, consistency, accessibility, writing, privacy prompts. Skip platform chrome.
 
+- **Anthropic, "Improving frontend design through skills"** (claude.com/resources, 2025-11-12). A method source, not a style source. What transfers: name the defaults a model converges on, give concrete alternatives, and keep each skill small and loaded only when needed. Proposed as R-118 in `kb/proposed/2026-11-28.json`.
+
 A source is added only if it teaches a new decision, exposes a failure, shows better execution or improves a check.
 
 ## The weekly pass
@@ -41,6 +43,12 @@ The house wins, and the disagreement is recorded. Examples from the cheat sheet:
 - It gives a press scale range and durations. The project's motion values decide.
 - It recommends an em dash for asides. Our copy rules use few of them.
 
+From Anthropic's frontend skills article, whose scope is one-off landing pages that must look distinctive:
+
+- It says to avoid Inter. `STACK.md` uses Inter on purpose: a tool opened all day by people who will not read a manual gains from familiarity, not novelty. `SOUL.md` refuses "novelty where a known pattern does the job".
+- It favours atmospheric backgrounds and an orchestrated page-load animation. `SOUL.md` refuses decoration without a job and motion the user must wait through.
+- It favours extreme weight contrast (100 against 900). The project's type scale decides.
+
 ## First batch from the cheat sheet
 
 Rules that code can check, so they belong in `checks/gates/` before any model sees them:
@@ -58,7 +66,7 @@ Rules that code can check, so they belong in `checks/gates/` before any model se
 - Button labels start with a verb.
 - Space between groups is at least twice the space within a group.
 
-Each still needs a written rule record and examples before it is live.
+Status 2026-11-28: most are live as R-020 to R-029, R-041, R-110 and R-111. The rest of the cheat sheet's gaps are proposed in `kb/proposed/2026-11-28.json` (R-045 to R-051 for code, R-113 to R-118 for Jev). Not proposed, because the design file owns the value: nested radius, layered shadows, press scale, icon crossfade values, dark palette construction.
 
 ## What this is not
 

@@ -1,0 +1,355 @@
+{
+ "schema_version": 1,
+ "note": "Proposed rule records, 2026-11-28. Not loaded by the sidecar. Sebastian accepts each one; accepted code rules need a gate line before going live, accepted jev rules move to rules.json as 'calibrating'. Wording is ours; each source is linked.",
+ "rules": [
+  {
+   "id": "R-045",
+   "title": "Hover styles only where hover exists",
+   "rule": "Hover-only styles sit inside @media (hover: hover), so touch screens never show a stuck hover.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:hover rule outside hover media query",
+   "severity": "minor",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "@media (hover:hover){.row:hover{background:var(--color-surface-hover)}}",
+     "a:focus-visible{outline:2px solid var(--color-focus)}"
+    ],
+    "fail": [
+     ".row:hover{background:var(--color-surface-hover)}",
+     "button:hover{color:var(--color-text)}"
+    ]
+   }
+  },
+  {
+   "id": "R-046",
+   "title": "Changing numbers use tabular figures",
+   "rule": "Amounts, counts, dates in tables and timers set font-variant-numeric: tabular-nums so columns line up and digits don't jump.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:numeric cell without tabular-nums",
+   "severity": "major",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "td.amount{font-variant-numeric:tabular-nums}",
+     "<span class='tabular-nums'>$12,480.00</span>"
+    ],
+    "fail": [
+     "td.amount{text-align:right} (proportional digits)",
+     "a countdown 0:09 to 0:10 that shifts width"
+    ]
+   },
+   "note": "Escrow screens are amount tables. Detecting 'numeric cell' needs a data attribute or class convention; propose data-numeric."
+  },
+  {
+   "id": "R-047",
+   "title": "Nothing focusable is hidden from assistive tech",
+   "rule": "aria-hidden='true' never sits on, or around, a focusable element.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:aria-hidden on focusable",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "<svg aria-hidden='true'> inside a labelled button",
+     "<div aria-hidden='true' class='glow'></div>"
+    ],
+    "fail": [
+     "<button aria-hidden='true'>Release</button>",
+     "<div aria-hidden='true'><a href='/file'>Open file</a></div>"
+    ]
+   }
+  },
+  {
+   "id": "R-048",
+   "title": "Paste is never blocked",
+   "rule": "No onpaste handler cancels paste in a field. Officers paste wire details, file numbers and amounts.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:paste prevented",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "<input name='routing' inputmode='numeric'>",
+     "<input onpaste='trimSpaces(event)'> (cleans, does not cancel)"
+    ],
+    "fail": [
+     "<input onpaste='return false'>",
+     "field.addEventListener('paste', e => e.preventDefault())"
+    ]
+   }
+  },
+  {
+   "id": "R-049",
+   "title": "Decoration never catches clicks",
+   "rule": "Purely decorative layers (glows, gradients, overlays) set pointer-events: none.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:decorative layer without pointer-events none",
+   "severity": "minor",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     ".hero-glow{pointer-events:none}",
+     "<div aria-hidden='true' class='fade' style='pointer-events:none'>"
+    ],
+    "fail": [
+     ".fade-overlay{position:absolute;inset:0} over a list",
+     "a gradient mask above the last row that eats its click"
+    ]
+   }
+  },
+  {
+   "id": "R-050",
+   "title": "Errors are wired to their fields",
+   "rule": "An invalid field sets aria-invalid='true' and points at its message with aria-describedby.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:invalid field without aria-invalid and describedby",
+   "severity": "major",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "<input aria-invalid='true' aria-describedby='amt-err'><p id='amt-err'>Enter an amount.</p>",
+     "the same, after submit, with focus moved to the field"
+    ],
+    "fail": [
+     "<input class='error'> with a red border only",
+     "<p class='error'>Enter an amount.</p> not linked to any field"
+    ]
+   }
+  },
+  {
+   "id": "R-051",
+   "title": "Urgent and routine updates are announced differently",
+   "rule": "role='alert' only for errors that need action now; routine updates use role='status'.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:role alert on non-error",
+   "severity": "minor",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "gate_candidate": true,
+   "examples": {
+    "pass": [
+     "<p role='status'>Saved 2:14 PM</p>",
+     "<p role='alert'>Upload failed. Try again.</p>"
+    ],
+    "fail": [
+     "<p role='alert'>Draft saved</p>",
+     "<div role='alert'>3 new emails</div>"
+    ]
+   }
+  },
+  {
+   "id": "R-113",
+   "title": "Confirm buttons name the action",
+   "rule": "A confirm button says what will happen; a bare Yes or OK is never the confirmation.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "In each confirmation, does the confirm button name the action it performs?",
+    "criteria": {
+     "true": "Every confirm button names its action, e.g. 'Delete draft' beside 'Cancel'",
+     "false": "A confirm button says only Yes, OK or Confirm"
+    }
+   },
+   "severity": "major",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "Dialog: 'Remove this contact?' with 'Remove contact' and 'Cancel'",
+     "Hold banner: 'Undo send' beside a sent note"
+    ],
+    "fail": [
+     "Dialog: 'Are you sure?' with 'Yes' and 'No'",
+     "'Proceed' as the only label on a destructive step"
+    ]
+   }
+  },
+  {
+   "id": "R-114",
+   "title": "One word for next",
+   "rule": "A flow uses one label for moving to the next step throughout.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Across the steps of this flow, is the same label used for moving forward?",
+    "criteria": {
+     "true": "One forward label throughout the flow",
+     "false": "Forward labels vary between steps (Next, Continue, Proceed)"
+    }
+   },
+   "severity": "minor",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "Three steps each ending 'Continue', last one 'Submit for review'",
+     "A two-step form with 'Next' on both"
+    ],
+    "fail": [
+     "'Next' then 'Continue' then 'Proceed'",
+     "'Go' on step one, 'Next' on step two"
+    ]
+   }
+  },
+  {
+   "id": "R-115",
+   "title": "Toggles name the on state",
+   "rule": "A switch's label describes what happens when it is on.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does every toggle's label describe its on state?",
+    "criteria": {
+     "true": "Labels like 'Email me when a file closes'",
+     "false": "Labels like 'Disable alerts' or a bare noun with unclear direction"
+    }
+   },
+   "severity": "minor",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "'Send me a daily summary'",
+     "'Show closed files'"
+    ],
+    "fail": [
+     "'Turn off notifications' (on means off)",
+     "'Alerts' with no verb"
+    ]
+   }
+  },
+  {
+   "id": "R-116",
+   "title": "Truncated text can be read in full",
+   "rule": "Any text cut with an ellipsis can be read in full on hover, focus or by opening it.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Can every ellipsis-truncated value be read in full without leaving the screen?",
+    "criteria": {
+     "true": "Full text via tooltip on hover and focus, or an expanded view",
+     "false": "Truncated text with no way to read the rest"
+    }
+   },
+   "severity": "major",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "Long property address truncated, full text in a tooltip on hover and focus",
+     "Subject line truncated in a list, full on the open item"
+    ],
+    "fail": [
+     "Party name cut to 'Hollis & Brandt Fam…' with no tooltip",
+     "A file number truncated in a fixed-width column"
+    ]
+   }
+  },
+  {
+   "id": "R-117",
+   "title": "Groups are spaced wider than their items",
+   "rule": "Space between groups is at least twice the space between items inside a group.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Is the space between groups clearly larger (about 2x or more) than within them?",
+    "criteria": {
+     "true": "Groups read as groups from spacing alone",
+     "false": "Items and groups are spaced alike, so grouping needs boxes or lines"
+    }
+   },
+   "severity": "minor",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "8px between fields, 24px between field groups",
+     "Rows 4px apart, sections 16px apart"
+    ],
+    "fail": [
+     "16px everywhere, with a card around each group to compensate",
+     "Group gap smaller than the gap between its rows"
+    ]
+   }
+  },
+  {
+   "id": "R-118",
+   "title": "No library defaults left standing",
+   "rule": "Visible components are restyled to the kit; nothing ships in the component library's or the model's default look.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does anything on screen look like an untouched default (stock shadcn card, slate palette, purple gradient, default radius, generic hero)?",
+    "criteria": {
+     "true": "Every surface uses kit tokens and a decided treatment",
+     "false": "A stock default is visible and undecided"
+    }
+   },
+   "severity": "major",
+   "threshold": 0.8,
+   "source": "SOUL.md refusals; Anthropic, 'Improving frontend design through skills' (2025-11-12)",
+   "status": "proposed",
+   "examples": {
+    "pass": [
+     "Table rows in kit tokens with hairline dividers decided in the design file",
+     "Buttons using the kit radius and accent, documented"
+    ],
+    "fail": [
+     "A dashboard of identical rounded cards with soft shadows and a purple-to-blue gradient header",
+     "shadcn default Card and Badge with slate colours on a Palomar screen"
+    ]
+   }
+  }
+ ]
+}
