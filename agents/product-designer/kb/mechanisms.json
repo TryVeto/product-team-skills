@@ -2,18 +2,99 @@
  "schema_version": 1,
  "note": "What makes the locked references good, one mechanism at a time. Each names the image it was seen in. Status is extracted, edited, locked or rejected. Only Sebastian locks. A maker may use an extracted mechanism; a critic may only fail work against a locked one. Reasons marked inferred are the extractor's reading, not the designer's stated intent.",
  "mechanisms": [
-  {"id": "M-01", "name": "Panels float on a darker frame", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "List and reading pane are separate rounded panels with a hairline edge, sitting on a frame one step darker. The rail has no panel at all.", "why_inferred": "Depth comes from two surface steps and a hairline, so nothing needs a shadow or a border colour."},
-  {"id": "M-02", "name": "Light falls from the top of the card being read", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "The open message card carries a faint lighter wash at its top edge. No other surface does.", "why_inferred": "One lit surface tells the eye where the work is."},
-  {"id": "M-03", "name": "One title is allowed to be large", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "The subject is set far larger and heavier than anything else, with a small grey date above it. Everything else is one of two body sizes.", "why_inferred": "Confidence reads as one big thing and many quiet things, not a ladder of five sizes."},
-  {"id": "M-04", "name": "Hierarchy by ink step before anything else", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "Sender near-white, subject near-white, preview grey, time grey. No bold-versus-regular games inside a row, no dividers between label and value.", "why_inferred": "Three greys do the work that boxes and labels did in the trial outputs."},
-  {"id": "M-05", "name": "One accent, one meaning", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "The only colour on the screen is the small dot on unread rows. The primary action is a white pill.", "why_inferred": "Colour stays rare enough to be noticed."},
-  {"id": "M-06", "name": "Room around the thing being read", "seen_in": "palomar-inbox", "status": "extracted",
-   "what": "The message sits in a narrow column with generous padding and half the pane left empty below it.", "why_inferred": "Calm comes from unused space, which a dense label-and-value layout never leaves."}
+  {
+   "id": "M-01",
+   "name": "Panels float on a darker frame",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "List and reading pane are separate rounded panels with a hairline edge, sitting on a frame one step darker. The rail has no panel at all.",
+   "why_inferred": "Depth comes from two surface steps and a hairline, so nothing needs a shadow or a border colour."
+  },
+  {
+   "id": "M-02",
+   "name": "Light falls from the top of the card being read",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "The open message card carries a faint lighter wash at its top edge. No other surface does.",
+   "why_inferred": "One lit surface tells the eye where the work is."
+  },
+  {
+   "id": "M-03",
+   "name": "One title is allowed to be large",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "The subject is set far larger and heavier than anything else, with a small grey date above it. Everything else is one of two body sizes.",
+   "why_inferred": "Confidence reads as one big thing and many quiet things, not a ladder of five sizes."
+  },
+  {
+   "id": "M-04",
+   "name": "Hierarchy by ink step before anything else",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "Sender near-white, subject near-white, preview grey, time grey. No bold-versus-regular games inside a row, no dividers between label and value.",
+   "why_inferred": "Three greys do the work that boxes and labels did in the trial outputs."
+  },
+  {
+   "id": "M-05",
+   "name": "One accent, one meaning",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "The only colour on the screen is the small dot on unread rows. The primary action is a white pill.",
+   "why_inferred": "Colour stays rare enough to be noticed."
+  },
+  {
+   "id": "M-06",
+   "name": "Room around the thing being read",
+   "seen_in": "palomar-inbox",
+   "status": "extracted",
+   "what": "The message sits in a narrow column with generous padding and half the pane left empty below it.",
+   "why_inferred": "Calm comes from unused space, which a dense label-and-value layout never leaves."
+  },
+  {
+   "id": "M-07",
+   "name": "One object carries the moment",
+   "seen_in": "gummble fey-web sc_5a83472f987f4bbca76d605c740336c8, sc_0916591ca36848a7b2cf1ba35b0a26aa",
+   "status": "extracted",
+   "what": "Signup opens on a single rendered access pass hanging in an empty dark page. Pricing is a single huge glass 30 under three words. Nothing else competes.",
+   "why_inferred": "A screen with one crafted object and almost no chrome is what people remember and screenshot."
+  },
+  {
+   "id": "M-08",
+   "name": "One question per screen, centered, with the answer to the worry beside it",
+   "seen_in": "gummble fey-web sc_761b7e2ffef849088756c5d6c5b4183d, sc_7c4f98def1094057a0dd915a5759880b",
+   "status": "extracted",
+   "what": "Plan choice and card entry are each one narrow centered column: a short title, two grey lines that answer the fear (no charge today; a reminder 24 hours before), the choice, one full-width button.",
+   "why_inferred": "The reassurance sits where the hesitation happens, not in a footnote."
+  },
+  {
+   "id": "M-09",
+   "name": "The button wakes up when the choice is made",
+   "seen_in": "gummble fey-web sc_761b7e2ffef849088756c5d6c5b4183d, sc_c7b7615bc2124c21a2dedc1487e0e409",
+   "status": "extracted",
+   "what": "Before a plan is picked both cards and the button are dim. Picking one gives it a white outline and turns the button solid white.",
+   "why_inferred": "State is shown by light, not by a label or a colour."
+  },
+  {
+   "id": "M-10",
+   "name": "Teach the one habit by making them do it",
+   "seen_in": "gummble fey-web sc_d1a5aeedb5954d4db906ab50a54ce691",
+   "status": "extracted",
+   "what": "Onboarding opens the command bar over a drawn keyboard and asks the person to type continue and press return to go on.",
+   "why_inferred": "The product's core gesture is learned by using it once, not by reading about it."
+  },
+  {
+   "id": "M-11",
+   "name": "A soft colour shift on one word of the title",
+   "seen_in": "gummble fey-web sc_01a85b10105d44888efd325a0baf1db5, sc_761b7e2ffef849088756c5d6c5b4183d",
+   "status": "extracted",
+   "what": "Titles are near-white with one or two words tinted lilac to peach. It appears only on onboarding and trial screens, never in the working product.",
+   "why_inferred": "Warmth is spent on arrival moments and withheld from the tool itself."
+  }
  ],
- "not_yet_captured": ["Fey product flows (onboarding, paywall, motion)", "Thiago Costa's work", "ego.ist"]
+ "not_yet_captured": [
+  "Fey motion (stills only so far)",
+  "Fey working product beyond the home and settings stills",
+  "Thiago Costa's work",
+  "ego.ist"
+ ]
 }
