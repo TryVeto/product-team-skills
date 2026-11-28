@@ -23,6 +23,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - 2026-11-27, Sebastian, craft, standing: makers start by duplicating the lock in Wonder and go up to five visual rounds, each compared beside it. Every screen names one signature detail or is not done. References are broken into mechanisms with an image each, and only accepted ones are locked (`kb/mechanisms.json`). His blind picks are the hill: weekly pairs, and each correction becomes a locked rule with a picture. Applies outside the frozen pilot. Source: this session.
 - 2026-11-27, Sebastian, organizing: one active lock per surface in `kb/locks.json`; no start without it. Source: this session.
 
+- 2026-11-27, Sebastian, direction, standing: lean Fey. The expressive branch of the same tradition is the direction for new work, not only the quality bar. Beauty may serve a purpose that is not information. The audience rules, the wording canon and honest states do not change. The signature-detail rule is now the care rule. Wording changes to `SOUL.md` and the Palomar design file wait in `FEY_FORWARD.proposed.md`. Source: this session.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
@@ -32,6 +34,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 5. **Token values.** Two house sources give different canvas colors, hit-area sizes and motion durations for Palomar.
 6. **Muted text contrast.** The House Style records a third ink step that computes under 4.5:1 on the dark canvas.
 7. **Rule check.** The loop calls model probabilities quantitative. Countable rules belong in `checks/gates/`.
+
+8. **Expression.** The Palomar design file bans gradients and says nothing but status is coloured. The Fey-forward decision allows light and atmosphere on arrival moments. Which lines of the design file change is in `FEY_FORWARD.proposed.md`.
 
 Recommended resolutions, not in force: `DECISIONS.proposed.md`.
 

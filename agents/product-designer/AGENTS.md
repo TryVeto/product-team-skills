@@ -58,7 +58,7 @@ A task failure, an unsupported claim, an unreachable control or a broken recover
 
 A reply that ends a round contains:
 
-0. The signature detail: the one thing on this screen worth noticing, in a sentence. If you cannot name one, the screen is not done.
+0. The care: the one thing on this screen done with unusual care, in a sentence. It may be the composition of a table. Decoration is never required. If you cannot name one, the screen is not done.
 
 1. The render, or the path to it.
 2. Gate results, pasted. Pass or the failing line.
