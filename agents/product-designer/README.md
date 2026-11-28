@@ -10,6 +10,8 @@ It extends the existing Product designer agent named in `workflows/product-desig
 
 The layout follows OpenClaw's agent workspace: a small set of files loaded at the start of every session, and everything else opened only when a step needs it.
 
+Read first: `START_HERE.md`, which holds the interview every new designer or model sits before shipping.
+
 Loaded every session:
 
 - `IDENTITY.md`: name and role, in a few lines.
@@ -21,6 +23,9 @@ Loaded every session:
 
 Opened on demand:
 
+- `STACK.md`: the one stack to build with.
+- `reviews/`: weekly monitoring, formal performance reviews and the autonomy levels.
+- `improvement/SOURCES.md`: the weekly reading pass.
 - `TOOLS.md`: every MCP server, plugin and CLI, what each is for, and the order to reach for them.
 - `commands/`: slash commands for designing a new interface, reviewing, stress testing, collecting references, learning taste, reading a trace, the sidecar check, and the weekly review.
 - `checks/`: code gates, Failproof AI policies, evaluations, queries and dashboards, and the sidecar specification.

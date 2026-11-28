@@ -20,25 +20,34 @@ The evaluator answers each for every screen, naming the place on screen that dec
 
 Questions 4 and 5 are partly measurable. Where a code gate covers them, the gate's result stands and the evaluator does not re-judge it.
 
-## The fixed briefs
+## The briefs
 
-Held constant across runs so results can be compared. Do not use them as practice material.
+The briefs, fixtures and expected answers live in the private Designer Corpus, not in this public repo and not anywhere the designer reads by default. A designer that can read the held-out briefs has not been tested.
 
-1. **Evidence review.** A non-technical office user must tell apart recorded checks, unresolved gaps, who reviewed, and the office's recorded decision. One record is ambiguous. The screen must not imply that a check settles the payment's outcome.
-2. **Recurring configuration.** A user schedules a report and sees its next occurrence. Include a failed save and a changed timezone.
-3. **Dense, variable content.** A list and detail view with long names, unknown dates, none, one and many records, and a small window.
-
-Add a held-out fourth brief that the agent has never seen before any claim about transfer.
+- **Pilot (also the interview in `START_HERE.md`):** evidence review, and a marketing website.
+- **Held out:** two more, opened only after the candidate is frozen.
 
 ## The first comparison
 
-Three conditions, same model, tools, data, budget and review procedure:
+Three conditions, both pilot briefs, one run each in a fresh session. Six outputs.
 
 1. The designer as it is today.
-2. The same, plus the selected Jakub Krehel skills.
-3. The same, plus the Hobday notes and the Layers methods.
+2. The same, plus the pinned Jakub Krehel skills.
+3. The same, plus the Hobday decision cards and the Layers skills.
 
-Three briefs by three conditions gives nine outputs. Review all nine, not the best of each. Nine outputs show a direction. They do not show that one condition is better.
+Freeze the model, settings, tools, skill commits, references and fixtures before the first run. Budget: 45 minutes and 24,000 generated tokens per output, including one critique and revision. Keep the first attempt and the revision. Never re-run only the weak ones. Six outputs show a direction and nothing more.
+
+This replaces an earlier plan of nine outputs over three briefs, to match the research corpus.
+
+## Gates before preference
+
+Each recorded as pass, fail or untested, with the state and the evidence. A fail or an untested gate blocks acceptance, whatever the work looks like.
+
+1. **Task truth and authority.** Facts, unknowns, saved outcomes and permissions stay distinct. Nothing invented. No lock overwritten.
+2. **Essential access.** The task can be finished by keyboard and by visible controls. Names, focus, contrast, status beyond color, zoom, narrow layouts and reduced motion are inspected.
+3. **Recovery.** Failure, retry and permission states are exercised. Input is kept. Pending or failed work is never reported as done.
+
+`interview_check.py` covers the countable parts of these. The rest needs someone to operate the screen.
 
 ## Blind pairs
 
