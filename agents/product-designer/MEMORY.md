@@ -30,6 +30,9 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - 2026-11-28, Sebastian, references: Fey is the gold standard for look and feel across Palomar ("I want to go more fey, the gold standard is fey"). Tatem stays a strong reference he likes ("i just think tatem is really good"), not a lock. Closes the old conflict 1 (inbox reference).
 - 2026-11-28, Sebastian, working style: use judgment over rules ("I was not the one hwo made it so legalistic, i think that if you just make common sense reasonable decisions you will amke something incredible"). Interactions come from the best product for the task (Notion Calendar, Superhuman); no native dropdowns in forms.
 
+- 2026-11-28, Sebastian, shape: "CAlendars aren't inboxes, dont make a calendar in the shape of an ibnox." A calendar is a time grid. Round 4 (list-and-detail) rejected.
+- 2026-11-28, Sebastian, process: "next time show me one screen and get my feedback." One screen first, then build.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The stale YAML comment was removed on 2026-11-27; the maker skill is unchanged until the pilot ends.
