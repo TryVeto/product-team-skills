@@ -1,0 +1,11 @@
+# Proposed resolutions to the seven open conflicts
+
+**Each conflict in `MEMORY.md` with one recommended resolution. Nothing here is in force. Sebastian accepts, changes or declines each line; accepted ones move to `MEMORY.md` with the date.**
+
+1. **Inbox reference.** Split the two jobs the references are doing. Tatem stays the rules gate for inbox layout and behavior, because `tatem-check` is the only reference with a calibrated check (17 of 17 past corrections). The taste gate sits beside the split-inbox screen Sebastian accepted, which is the floor. Fey's product is the craft anchor behind that floor. Kit Langton governs product UI outside the inbox.
+2. **Maker skill.** Follow the practitioner index: `product-design-kit-langton` is the maker skill for product UI, and `product-design-rauno-freiberg` is loaded for interaction detail only. Remove the stale "not yet on main" comment from the YAML. This needs an edit to `workflows/product-design.yaml`, which was not made.
+3. **Motion.** One owner: the project's design file sets the curve and durations, and `better-motion` decides whether and how a thing moves within them. Emil's `review-animations` and `remove-animations` stay as reviewers. `baseline-ui`'s ban on custom easing yields to the project's one curve.
+4. **Destructive actions.** Decide by consequence. If it can be undone, do it and offer undo, with no dialog. If it cannot be undone or it leaves the office, use a named confirmation. Nothing that touches money is confirmed by a hold gesture alone.
+5. **Token values.** The built design file wins, as disk does for implementation. Update the `taste-floor` skill to match it, so one set exists.
+6. **Muted text.** Raise the third ink step. `#71717a` measures 4.14:1 on `#080808` and 3.84:1 on `#131313`. `#808089` measures 5.12:1 and 4.75:1. On the `#1c1c1c` panel it measures 4.36:1, so body text on panels needs `#8a8f98` (5.24:1) or lighter. Measured with `checks/gates/contrast_gate.py`.
+7. **Rule check.** Move the countable questions (exclamation points, tokens, dark mode in every state) to `checks/gates/`. Route the rest through the sidecar. Rename the node from "quantitative" to "model judgment" until it reads the render instead of a description.
