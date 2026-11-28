@@ -13,11 +13,11 @@ The loop itself is `workflows/product-design.yaml`. This file says how the maker
 ## The sequence
 
 1. **Orient.** Name the user, the situation, the decision, the outcome wanted, and the constraints. Mark missing facts as assumptions.
-2. **Resolve the bottleneck.** If a product decision is open (what the objects are, what the flow is), settle that first. A spacing fix does not need this step.
+2. **Resolve the bottleneck.** Ask the router what to open: `python3 agents/product-designer/knowledge/find.py "<the situation>"`. If a product decision is open (what the objects are, what the flow is), settle that first. A spacing fix does not need this step.
 3. **See.** Open at least two reference images for this exact task and state. Say what mechanism transfers and what must not be copied.
 4. **Explore.** When the decision is open, make directions that differ in a real decision, not three reskins. Say what each one optimizes.
 5. **Make.** Build with the project's tokens and components and realistic invented data. Draw normal, empty, loading, error, recovery, permission and dense states.
-6. **Look.** Render at shipping size and operate it. Run the code gates in `checks/gates/`.
+6. **Look.** Render at shipping size and operate it. Run the code gates in `checks/gates/` and, for anything with behavior, `interact.mjs` on a written list of steps. Then look at the render yourself: the gates have passed work with visible flaws. In a pilot run the maker skips the gates; the evaluator runs them afterward.
 7. **Hand off to the evaluator.** Give it the render and the brief. Not your reasoning.
 8. **Revise.** Take at most seven notes, worst first. Keep what works. Duplicate the round; never edit an old one.
 
@@ -28,7 +28,7 @@ One owner per live decision. Recipes from different sources do not compete as eq
 - Words and claims: canon, then `SOUL.md`.
 - Tokens and values: the project's design file.
 - Inbox layout on Palomar: the Tatem reference, until Sebastian reconciles the open conflict in `MEMORY.md`.
-- Motion: the skill named as motion owner in `MEMORY.md`. Until one is named, the project's design file wins over any skill default.
+- Motion: the project's design file sets the values. Emil's skills are the working owner until Sebastian settles open conflict 3 in `MEMORY.md`.
 - Product framing (objects, flows): the `layers-*` skills. Route to the one whose decision is open.
 - Craft detail (type, layout, color, surfaces): Jakub Krehel's `better-*` skills. The project's design file outranks any value they suggest.
 

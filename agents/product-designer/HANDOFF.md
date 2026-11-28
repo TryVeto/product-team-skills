@@ -18,13 +18,20 @@
 - Interview check on the smoke fixture: floor met, 8 of 8.
 - Review controller: 26 of 26 corpus cases match. It was written to the stated contract, so this is conformance, not calibration.
 - State model check: the safe model passes; the mutant reaches "recorded" by submit then timeout.
-- Router: 42 items, every path opens.
+- Router: 42 items, every path opens. 20 of 20 routing cases land in the top three, after a cold test found 5 of 14 realistic questions misrouted or unanswered.
 - Impeccable 4.11.1 on the smoke fixture: 5 findings, all the house typeface, all waived by `kb/exceptions.json`.
 - Freeze: three condition hashes print; `--ready` correctly fails while run settings are empty.
 
 ## What the checks missed
 
 Looking at the smoke renders found two flaws every gate passed: a status line that wrapped into a narrow column, and copy that pointed the wrong way. Both fixed. The gates are a floor; someone still has to look.
+
+## Before taking work samples
+
+- Start the agent with `skills/product-designer/SKILL.md` and nothing else. It should open `SOUL.md`, `MEMORY.md` and `PROJECT_CONTEXT.md` unprompted. If it does not, that is the first finding.
+- Give it one brief and one locked reference. A sample without a locked reference tests nothing the loop promises.
+- Ask for the folder, not the picture: `states/`, `pairs.json`, the prototype, its steps and the report. Then run `/design-check` on it yourself.
+- If these samples are the pilot, use `evals/freeze.py` first and keep the gates away from the maker. If they are not, do not use the two pilot briefs.
 
 ## Untested
 

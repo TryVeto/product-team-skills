@@ -51,7 +51,19 @@
     "unknown",
     "truth",
     "status",
-    "timeout"
+    "timeout",
+    "save",
+    "saved",
+    "fail",
+    "error",
+    "network",
+    "offline",
+    "dropped",
+    "lost",
+    "retry",
+    "loading",
+    "draft",
+    "unsaved"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D03"
@@ -69,7 +81,12 @@
     "undo",
     "reversible",
     "protection",
-    "permission"
+    "permission",
+    "remove",
+    "irreversible",
+    "wipe",
+    "discard",
+    "warning"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D04"
@@ -88,7 +105,15 @@
     "remove",
     "hide",
     "disclosure",
-    "density"
+    "density",
+    "dense",
+    "table",
+    "rows",
+    "columns",
+    "compact",
+    "clutter",
+    "many",
+    "controls"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D05"
@@ -106,7 +131,15 @@
     "grouping",
     "alignment",
     "spacing",
-    "decoration"
+    "decoration",
+    "primary",
+    "button",
+    "emphasis",
+    "prominent",
+    "weight",
+    "secondary",
+    "focal",
+    "attention"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D06"
@@ -125,7 +158,10 @@
     "length",
     "numbers",
     "tabular",
-    "reading"
+    "reading",
+    "legible",
+    "headline",
+    "heading"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D07"
@@ -142,7 +178,13 @@
     "muted",
     "meaning",
     "redundant",
-    "cue"
+    "cue",
+    "held",
+    "sent",
+    "red",
+    "green",
+    "amber",
+    "badge"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D08"
@@ -159,7 +201,14 @@
     "hundredth",
     "novelty",
     "delight",
-    "routine"
+    "routine",
+    "first",
+    "visit",
+    "onboarding",
+    "shortcut",
+    "power",
+    "expert",
+    "speed"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D09"
@@ -176,7 +225,12 @@
     "gesture",
     "interrupt",
     "easing",
-    "duration"
+    "duration",
+    "animate",
+    "move",
+    "hover",
+    "spring",
+    "reveal"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D10"
@@ -212,7 +266,11 @@
     "many",
     "data",
     "extremes",
-    "fixtures"
+    "fixtures",
+    "truncate",
+    "overflow",
+    "name",
+    "zero"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D12"
@@ -228,7 +286,10 @@
     "token",
     "repeated",
     "defect",
-    "abstraction"
+    "abstraction",
+    "inconsistent",
+    "everywhere",
+    "duplicate"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D13"
@@ -293,7 +354,11 @@
     "directions",
     "explore",
     "compare",
-    "options"
+    "options",
+    "three",
+    "two",
+    "versions",
+    "concept"
    ],
    "open": [
     "agents/product-designer/knowledge/DECISION_CARDS.md#D17"
@@ -358,7 +423,13 @@
     "navigation",
     "failure",
     "recovery",
-    "sequence"
+    "sequence",
+    "network",
+    "dropped",
+    "retry",
+    "offline",
+    "wizard",
+    "step"
    ],
    "open": [
     "skills/layers-interaction-flow/SKILL.md"
@@ -373,7 +444,15 @@
     "screen",
     "layout",
     "content",
-    "placement"
+    "placement",
+    "hero",
+    "section",
+    "landing",
+    "page",
+    "above",
+    "fold",
+    "dense",
+    "table"
    ],
    "open": [
     "skills/layers-surface/SKILL.md"
@@ -406,7 +485,9 @@
     "alignment",
     "icon",
     "polish",
-    "surface"
+    "surface",
+    "button",
+    "primary"
    ],
    "open": [
     "skills/better-ui/SKILL.md"
@@ -452,7 +533,16 @@
     "grouping",
     "alignment",
     "responsive",
-    "resize"
+    "resize",
+    "mobile",
+    "narrow",
+    "breakpoint",
+    "width",
+    "columns",
+    "grid",
+    "dense",
+    "table",
+    "spacing"
    ],
    "open": [
     "skills/better-layout/SKILL.md"
@@ -469,7 +559,15 @@
     "empty",
     "confirmation",
     "writing",
-    "words"
+    "words",
+    "message",
+    "wording",
+    "label",
+    "name",
+    "button",
+    "text",
+    "microcopy",
+    "headline"
    ],
    "open": [
     "skills/better-writing/SKILL.md",
@@ -501,7 +599,12 @@
     "animation",
     "easing",
     "duration",
-    "transition"
+    "transition",
+    "animate",
+    "move",
+    "hover",
+    "spring",
+    "reveal"
    ],
    "open": [
     "skills/emil-design-eng/SKILL.md",
@@ -534,7 +637,11 @@
     "switcher",
     "loading",
     "error",
-    "empty"
+    "empty",
+    "fail",
+    "save",
+    "retry",
+    "network"
    ],
    "open": [
     "skills/state-machine/SKILL.md"
@@ -578,7 +685,11 @@
     "tatem",
     "palomar",
     "list",
-    "thread"
+    "thread",
+    "split",
+    "pane",
+    "mail",
+    "message"
    ],
    "open": [
     "skills/tatem-check/SKILL.md"
@@ -611,7 +722,12 @@
     "area",
     "overflow",
     "render",
-    "measure"
+    "measure",
+    "mobile",
+    "zoom",
+    "width",
+    "overlap",
+    "clipped"
    ],
    "open": [
     "agents/product-designer/checks/gates/render_gate.mjs"
@@ -678,7 +794,12 @@
     "ego",
     "website",
     "inbox",
-    "lock"
+    "lock",
+    "marketing",
+    "hero",
+    "landing",
+    "homepage",
+    "site"
    ],
    "open": [
     "agents/product-designer/PROJECT_CONTEXT.md",

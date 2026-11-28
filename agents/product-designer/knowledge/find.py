@@ -4,7 +4,7 @@
 Usage:
   find.py "the save can time out and I don't know what to show"
   find.py --check        confirm every path and card in the catalog exists
-  find.py --selftest
+  find.py --selftest     also replays router-cases.json
 
 Prints the three best matches with the files to open. Plain keyword
 matching: it routes, it does not judge. If nothing fits, say so in
@@ -24,17 +24,23 @@ def load():
     return json.load(open(os.path.join(HERE, "CATALOG.json"), encoding="utf-8"))["items"]
 
 
+def stem(w):
+    for end in ("ing", "ed", "es", "s"):
+        if w.endswith(end) and len(w) - len(end) >= 4:
+            return w[: -len(end)]
+    return w
+
+
 def words(text):
-    return {w for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP}
+    return {stem(w) for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP}
 
 
 def search(query, items=None, top=3):
     q = words(query)
     scored = []
     for it in items or load():
-        keys = set(it["keywords"])
+        keys = {stem(k) for k in it["keywords"]}
         score = 2 * len(q & keys) + len(q & words(it["need"]))
-        score += sum(1 for w in q for k in keys if len(w) > 4 and (w.startswith(k[:5]) or k.startswith(w[:5])) and w != k)
         if score:
             scored.append((score, it))
     scored.sort(key=lambda x: (-x[0], x[1]["id"]))
@@ -67,6 +73,13 @@ def main(argv):
         assert "D04" in ids("should deleting need a confirmation dialog or undo")
         assert "S-inbox" in ids("check this inbox list against tatem")
         assert ids("zzzz qqqq") == []
+        assert "D07" not in ids("the user typed something and the network dropped")
+        cases = json.load(open(os.path.join(HERE, "router-cases.json")))["cases"]
+        wrong = [(q, want, ids(q)) for q, want in cases if want not in ids(q)]
+        for w in wrong:
+            print("misrouted:", w)
+        assert not wrong
+        print(f"{len(cases)} routing cases ok")
         print("selftest ok")
         return 0
     if not argv:
