@@ -3,6 +3,10 @@
 // one scenario per flow, and keeps video, trace, a GIF cut from that video,
 // a poster frame and a result per step.
 //
+// An oracle file maps flow_id to checks: {"state": "<js on S>"} on the service's stored data at the end,
+// {"never": {"when": "<js on S>", "text": "<regex>"}} on the page text after every step, {"seen": "<regex>"},
+// {"end_text"} and {"end_no_text"}. A check on a flow that halted is "unknown" unless it says even_if_halted.
+//
 //   node record_flow.mjs --sample calendar --root PROTOTYPE_DIR --flows flows.json --out OUT_DIR
 //        [--oracle oracle.json] [--port 4100] [--only FLOW_ID] [--no-video]
 //
@@ -28,7 +32,7 @@ const a = process.argv.slice(2);
 const opt = (n, d) => { const i = a.indexOf(n); return i < 0 ? d : a[i + 1]; };
 const has = (n) => a.includes(n);
 const sample = opt("--sample"), root = path.resolve(opt("--root", ".")), out = path.resolve(opt("--out", "evidence"));
-const port = Number(opt("--port", String(4100 + Math.floor(Math.random() * 800)))), only = opt("--only", null);
+const port = Number(opt("--port", String(21000 + Math.floor(Math.random() * 18000)))), only = opt("--only", null);
 const flows = JSON.parse(fs.readFileSync(opt("--flows"), "utf8")).filter((f) => !only || f.flow_id === only);
 const oracle = opt("--oracle", null) ? JSON.parse(fs.readFileSync(opt("--oracle"), "utf8")) : {};
 fs.mkdirSync(out, { recursive: true });
@@ -61,7 +65,7 @@ async function runStep(page, s) {
     case "fill": if (!(await need())) return "not_found"; await l.fill(String(s.value), { timeout: t }); return "ok";
     case "select": if (!(await need())) return "not_found"; await l.selectOption(String(s.value), { timeout: t }); return "ok";
     case "expect_visible": return (await need()) ? "ok" : "fail";
-    case "expect_text": try { await page.getByText(s.text, { exact: !!s.exact }).first().waitFor({ state: "visible", timeout: t }); return "ok"; } catch { return "fail"; }
+    case "expect_text": try { await page.getByText(s.text, { exact: !!s.exact }).filter({ visible: true }).first().waitFor({ state: "visible", timeout: t }); return "ok"; } catch { return "fail"; }
     case "expect_no_text": await page.waitForTimeout(s.settle || 250); return (await page.getByText(s.text, { exact: !!s.exact }).filter({ visible: true }).count()) === 0 ? "ok" : "fail";
     case "expect_disabled": if (!(await need())) return "not_found"; return (await l.isDisabled()) || (await l.getAttribute("aria-disabled")) === "true" ? "ok" : "fail";
     case "expect_focus": { const end = Date.now() + Math.min(t, 3000); while (Date.now() < end) { if (await l.evaluate((el) => el === document.activeElement || el.contains(document.activeElement)).catch(() => false)) return "ok"; await page.waitForTimeout(100); } return "fail"; }
@@ -73,7 +77,7 @@ const stopService = () => { try { service.kill(); } catch {} };
 process.on("exit", stopService);
 await new Promise((r) => setTimeout(r, 600));
 const browser = await chromium.launch();
-const build = hashDir(root), results = [];
+const build = hashDir(root), results = [], seen = new Set();
 for (const f of flows) {
   await fetch(`${base}/__reset?scenario=${encodeURIComponent(f.scenario || "default")}`);
   let now = null; try { now = (await (await fetch(`${base}/api/now`)).json()).now; } catch {}
@@ -85,13 +89,16 @@ for (const f of flows) {
   const page = await ctx.newPage(); const errors = [];
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
   if (now) await page.clock.setFixedTime(new Date(now));
-  const steps = []; let halted = false;
+  const steps = []; let halted = false; const snaps = [];
+  const snap = async () => { try { snaps.push({ text: (await page.evaluate(() => document.body.innerText)).toLowerCase(), S: await (await fetch(`${base}/__state`)).json() }); } catch {} };
   for (const [i, s] of (f.steps || []).entries()) {
     if (halted) { steps.push({ i: i + 1, do: s.do, result: "not_run" }); continue; }
     let result; const t0 = Date.now();
     try { result = await runStep(page, s); } catch (e) { result = "error"; steps.push({ i: i + 1, ...s, result, message: String(e).split("\n")[0].slice(0, 200) }); halted = true; continue; }
     steps.push({ i: i + 1, ...s, result, ms: Date.now() - t0 }); if (result !== "ok") halted = true;
+    await snap();
   }
+  for (const x of snaps) for (const line of x.text.split("\n")) if (line.trim()) seen.add(line.trim());
   await page.waitForTimeout(700);
   await page.screenshot({ path: path.join(out, f.flow_id + ".png") });
   const text = await page.evaluate(() => document.body.innerText).catch(() => "");
@@ -100,6 +107,8 @@ for (const f of flows) {
   for (const c of (oracle[f.flow_id] || [])) {
     let ok = false, note = "";
     try { if (c.state) ok = !!new Function("S", "return (" + c.state + ")")(state);
+      else if (c.never) { const hit = snaps.find((x) => new Function("S", "return (" + c.never.when + ")")(x.S) && new RegExp(c.never.text, "m").test(x.text)); ok = !hit; if (hit) note = "seen: " + (hit.text.match(new RegExp(".{0,40}(" + c.never.text + ").{0,40}", "m")) || [""])[0].replace(/\n/g, " / "); }
+      else if (c.seen) { ok = snaps.some((x) => new RegExp(c.seen, "m").test(x.text)); }
       else if (c.end_text) ok = text.toLowerCase().includes(c.end_text.toLowerCase());
       else if (c.end_no_text) ok = !text.toLowerCase().includes(c.end_no_text.toLowerCase()); } catch (e) { note = String(e).slice(0, 120); }
     checks.push({ check: c.name, result: halted && !c.even_if_halted ? "unknown" : ok ? "pass" : "fail", ...(note ? { note } : {}) });
@@ -119,6 +128,7 @@ for (const f of flows) {
   console.log(`${f.flow_id}  steps ${stepsOk ? "pass" : "FAIL"}${checks.length ? "  oracle " + checks.map((c) => c.result).join(",") : ""}` + (stepsOk ? "" : "  at step " + (steps.find((s) => s.result !== "ok") || {}).i + " (" + (steps.find((s) => s.result !== "ok") || {}).result + ")"));
 }
 await browser.close(); stopService();
+fs.writeFileSync(path.join(out, "visible_text.txt"), [...seen].join("\n") + "\n");
 const pw = JSON.parse(fs.readFileSync(path.join(HERE, "node_modules/playwright/package.json"), "utf8")).version;
 fs.writeFileSync(path.join(out, "results.json"), JSON.stringify({ tool: "record_flow.mjs", playwright: pw, browser: "chromium headless", sample, build_sha256: build, recorded_at: new Date().toISOString(), input_mode: "scripted pointer and keyboard", flows: results }, null, 1));
 const bad = results.some((r) => r.steps_result !== "pass" || r.oracle.some((c) => c.result !== "pass"));

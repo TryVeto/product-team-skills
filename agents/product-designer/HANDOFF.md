@@ -26,6 +26,12 @@
 
 Looking at the smoke renders found two flaws every gate passed: a status line that wrapped into a narrow column, and copy that pointed the wrong way. Both fixed. The gates are a floor; someone still has to look.
 
+## Trial run, 2026-11-27 (evening)
+
+- Added: `END_TO_END.md`, `checks/gates/record_flow.mjs`, `checks/gates/probe.mjs`, `checks/package_check.py`, and a fifth FailProof policy that refuses a ready status past the evidence (20 of 20 local backtest cases).
+- Ran twelve maker sessions (six pilot outputs, three interview pairs). Results, deviations and the unrun list are in Shape at `/Product/Designer Corpus/results/2026-11-27/RESULTS.md`. The calendar package is at `/Product/Design Work/calendar-v1/`.
+- Trial packets, the test service's sample data and the answer keys are in Shape only, not in this repo.
+
 ## Before taking work samples
 
 - Start the agent with `skills/product-designer/SKILL.md` and nothing else. It should open `SOUL.md`, `MEMORY.md` and `PROJECT_CONTEXT.md` unprompted. If it does not, that is the first finding.

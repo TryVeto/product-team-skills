@@ -6,7 +6,7 @@
 // It is a targeted check, not an accessibility audit.
 import { chromium } from "playwright"; import { spawn } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)); const a = process.argv.slice(2); const opt = (n, d) => { const i = a.indexOf(n); return i < 0 ? d : a[i + 1]; };
-const sample = opt("--sample"), root = path.resolve(opt("--root")), out = path.resolve(opt("--out")), port = Number(opt("--port", String(5000 + Math.floor(Math.random() * 800))));
+const sample = opt("--sample"), root = path.resolve(opt("--root")), out = path.resolve(opt("--out")), port = Number(opt("--port", String(41000 + Math.floor(Math.random() * 9000))));
 const widths = opt("--widths", "1280,640,390").split(",").map(Number), pth = opt("--path", "/"), as = opt("--as", null);
 fs.mkdirSync(out, { recursive: true });
 const svc = spawn("node", [path.join(HERE, "serve.mjs"), "--sample", sample, "--root", root, "--port", String(port)], { stdio: "ignore" }); process.on("exit", () => { try { svc.kill(); } catch {} });

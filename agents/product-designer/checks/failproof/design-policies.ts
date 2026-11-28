@@ -101,3 +101,38 @@ customPolicies.add({
     );
   },
 });
+
+// 5. A package cannot be marked ready past its own evidence.
+// Deterministic on purpose: it reads CHECKS.json beside the file being written.
+// A model's opinion of the work never clears this.
+import fs from "node:fs";
+import nodePath from "node:path";
+
+const READY = /\bstatus\s*:\s*\**\s*(ready|complete)\b/i;
+
+customPolicies.add({
+  name: "design-no-ready-without-evidence",
+  description:
+    "Stop a design package from being marked ready while a required check is failed, unknown or missing",
+  match: { events: ["PreToolUse"] },
+  fn: async (ctx) => {
+    if (!isWrite(ctx)) return allow();
+    const p = path(ctx);
+    if (!/(^|\/)(START_HERE|HANDOFF)\.md$/.test(p)) return allow();
+    if (!READY.test(written(ctx))) return allow();
+    const checksFile = nodePath.join(nodePath.dirname(p), "CHECKS.json");
+    let open: string[] = ["CHECKS.json is missing"];
+    try {
+      const doc = JSON.parse(fs.readFileSync(checksFile, "utf8"));
+      const required = (doc.checks ?? []).filter((c: any) => c.required !== false);
+      open = required
+        .filter((c: any) => !["pass", "not_applicable"].includes(c.result))
+        .map((c: any) => `${c.id}: ${c.result ?? "unknown"}`);
+      if (!required.length) open = ["no required checks listed"];
+    } catch {}
+    if (!open.length) return allow();
+    return deny(
+      `This package is not ready: ${open.join("; ")}. Write "Status: partial" or "Status: blocked", name what is missing, and finish. Do not retry.`,
+    );
+  },
+});
