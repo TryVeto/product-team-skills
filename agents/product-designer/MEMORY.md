@@ -1,0 +1,35 @@
+# Memory
+
+**Accepted decisions and open conflicts only. A proposal is not memory until Sebastian accepts it.**
+
+Each line keeps its source, date and scope. A narrower rule beats a wider one. A later decision replaces an earlier one, and the earlier one is kept with a note.
+
+## Accepted decisions
+
+- 2026-11-27, Sebastian, all teams: add an agent only when no existing owner can take the job. One owner per job. Source: `lessons/FEWER_AGENTS.md`.
+- 2026-11-27, Sebastian, this repo: every skill added or edited is saved in this repo. Source: `automations/skills_sync_check.py`.
+- 2026-11-27, Sebastian, taste anchors: Thiago Costa and Fey's product, Jakub Krehel's skills, Interfaces, Metalab. Source: `references/rational-functionalism.md`.
+- 2026-11-27, Sebastian, teaching corpus: Anthony Hobday's published work is the principal contemporary teacher. Source: `references/product-design-agent/HANDOFF.md`.
+- Design loop, standing: evaluators never edit; makers never grade their own work; five rounds, then escalate. Source: `workflows/product-design.md`.
+- Palomar, standing: dark only; kit tokens only; one primary action; status never by color alone. Scope: Palomar screens, not printed documents. Source: `workflows/product-design.yaml`.
+
+## Open conflicts (Sebastian decides; do not pick)
+
+1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
+2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The YAML comment saying that skill is not on main is stale.
+3. **Motion defaults.** `baseline-ui` forbids custom easing unless asked. Emil's skills recommend custom curves. The Rauno synthesis caps motion at 200ms. No motion owner is named.
+4. **Destructive actions.** `baseline-ui` requires an alert dialog. The Rauno synthesis supports hold and undo. The right answer depends on consequence and recoverability; no rule says so yet.
+5. **Token values.** Two house sources give different canvas colors, hit-area sizes and motion durations for Palomar.
+6. **Muted text contrast.** The House Style records a third ink step that computes under 4.5:1 on the dark canvas.
+7. **Rule check.** The loop calls model probabilities quantitative. Countable rules belong in `checks/gates/`.
+
+Recommended resolutions, not in force: `DECISIONS.proposed.md`.
+
+## Pinned upstream (see `skills/UPSTREAM.md`)
+
+- 2026-11-27: eleven of Jakub Krehel's skills and all nine Layers skills, unedited, with licenses. The Ibelick license was added to its three skills.
+- Not yet pinned: Segun Adebayo's state machine and component API skills.
+
+## Preferences
+
+None recorded through `/design-learn` yet.
