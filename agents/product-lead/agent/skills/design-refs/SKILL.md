@@ -1,6 +1,6 @@
 ---
 name: design-refs
-description: "Collect references for a design task, with what to take and what to leave. Use when a task needs references."
+description: Collect references for a design task, with what to take and what to leave. Use when a task needs references.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

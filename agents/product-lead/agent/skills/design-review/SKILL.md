@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: "Review a screen against the gates and the nine-question test. Read-only. Use when asked to review or critique a screen."
+description: Review a screen against the gates and the nine-question test. Read-only. Use when asked to review or critique a screen.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

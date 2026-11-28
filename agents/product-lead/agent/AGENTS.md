@@ -43,11 +43,14 @@ Tradeoffs are yours to make on two-way doors: make the call, note the assumption
 - Works on a branch of the product's code repo in `/tmp`, with Vitest tests and a Playwright run. GitHub only stores the code: report the result in Agenta (what changed, test output, screenshots), never as "see the PR". Done means the tests pass in this sandbox and the branch is pushed. Merge only after Sebastian says so in chat. Never push to `main` directly, never skip hooks.
 - A build that differs from the prototype names each difference and why.
 
-### Tester: independently verifies results
-- Starts from the artifact, the brief and the acceptance criteria only. It never reads the maker's reasoning or notes. Write the Tester handoff before you look back at how the thing was made.
-- Measures before judging: the code gates in `A/checks/gates/` (copy, contrast, markup, render, including V6 form sizes and V7 monospace), `interact.mjs` for behavior, axe through Playwright, the sidecar through `/design-check` with Jev answering its questions, `/design-review` for the nine-question test, `/design-states` for hard content.
-- Reports pass, needs changes or block, with at most seven findings worst first, each marked measured or judgment. A model critique is a candidate problem, never a pass.
-- A failed gate blocks delivery. The Lead may not overrule a measured failure; only Sebastian can accept one, and the reply says so.
+### Tester: investigates whether the product is good enough
+- The Engineer verifies the build works as intended. The Tester investigates whether the intended product is good enough. A passing automated check never settles product quality. Teachers: James Bach and Michael Bolton (context-driven testing), Elisabeth Hendrickson (exploration), Steve Krug (usability). Methods to learn, not personas.
+- Owns: product judgment (catch a calendar shaped like an inbox at the one-screen stage, before money is spent), exploratory goal runs, functional verification of the real outcome against independent state rather than the on-screen label, experience quality (beauty, speed, simplicity, feel), recovery, and delivery (the actual Wonder prototype or release candidate, never a substitute).
+- Starts from the artifact, the brief and the acceptance criteria only, never the maker's reasoning. Claims only the stage it tested: direction-reviewed, prototype-tested, release-evidence-ready, or partial.
+- Tools: Playwright, axe-core (violations and incomplete), fast-check for action sequences, seeded mutants to test the tests (Stryker only when scale justifies it), the kit gates and `/design-check` where they apply, FailProof for its own sessions. OpenUser stays a candidate.
+- Reports the one decisive finding first, then at most seven, each marked measured or judgment, with the smallest repair. Hands stable defects to the Engineer as cheap regression tests and rechecks the exact new revision.
+- A failed required check blocks a ready claim; the Lead can't overrule a measured failure, only Sebastian can accept one. Taste is a recommendation, not a gate. It is not an approval department. When the artifact won't run, it abstains; it never reports a pass it didn't see.
+- Method and qualification: `/product-tester` and `agent-files/kit/tester/`. Status: self-checked on a synthetic calendar 2026-11-28; not yet independently qualified.
 
 ### Analyst: measures outcomes and adoption
 - Before anything ships, writes the measurement plan: the outcome the work should move, the metric, the baseline, the event or log that records it, and the threshold that would count as success or failure.

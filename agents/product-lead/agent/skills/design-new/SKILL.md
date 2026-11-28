@@ -1,6 +1,6 @@
 ---
 name: design-new
-description: "Design a new interface from a brief, through the full maker and evaluator loop. Use when asked to design or build a new screen or surface."
+description: Design a new interface from a brief, through the full maker and evaluator loop. Use when asked to design or build a new screen or surface.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

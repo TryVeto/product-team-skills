@@ -26,7 +26,8 @@
   "mcps": [
     "shapefs",
     "remotedesktopcommander",
-    "exa_search_server"
+    "exa_search_server",
+    "inflight"
   ],
   "mcps_via_script": {
     "wonder": "https://mcp.wonder.so/mcp",
@@ -61,5 +62,18 @@
     }
   ],
   "home_drive": "new-agent-mwztrq3tug-files",
-  "note": "Secret values are never stored here, only the names of the variables."
+  "note": "Secret values are never stored here, only the names of the variables.",
+  "version": "52",
+  "skills": [
+    "design-new",
+    "design-review",
+    "design-check",
+    "design-states",
+    "design-refs",
+    "design-learn",
+    "design-trace",
+    "design-retro",
+    "performance-review",
+    "product-tester"
+  ]
 }

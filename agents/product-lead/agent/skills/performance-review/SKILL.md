@@ -1,6 +1,6 @@
 ---
 name: performance-review
-description: "Prepare the packet for a performance review of the designer. Use when a monthly review is due or requested."
+description: Prepare the packet for a performance review of the designer. Use when a monthly review is due or requested.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

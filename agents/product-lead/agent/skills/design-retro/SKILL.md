@@ -1,6 +1,6 @@
 ---
 name: design-retro
-description: "Weekly review. Read the week's design sessions and propose what to change. Use for the weekly brief."
+description: Weekly review. Read the week's design sessions and propose what to change. Use for the weekly brief.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

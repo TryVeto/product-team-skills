@@ -1,6 +1,6 @@
 ---
 name: design-learn
-description: "Turn this session's design corrections from Sebastian into proposed rules or checks. Use after he corrects the work."
+description: Turn this session's design corrections from Sebastian into proposed rules or checks. Use after he corrects the work.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

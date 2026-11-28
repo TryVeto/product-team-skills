@@ -1,6 +1,6 @@
 ---
 name: design-trace
-description: "Find why a design session went wrong, from its Failproof trace. Use when asked to investigate a failed session."
+description: Find why a design session went wrong, from its Failproof trace. Use when asked to investigate a failed session.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

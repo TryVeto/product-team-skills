@@ -1,6 +1,6 @@
 ---
 name: design-states
-description: "Render every state of a screen and stress it with hard content. Use when asked to stress-test a screen or component."
+description: Render every state of a screen and stress it with hard content. Use when asked to stress-test a screen or component.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.

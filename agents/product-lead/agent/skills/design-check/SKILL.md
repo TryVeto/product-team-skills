@@ -1,6 +1,6 @@
 ---
 name: design-check
-description: "Quality check with the design sidecar before presenting work. Read-only. Use before presenting any round."
+description: Quality check with the design sidecar before presenting work. Read-only. Use before presenting any round.
 ---
 
 The kit is at `agent-files/kit/` (see your instructions, "Session start"). All `/design-*` names below are your other skills.
