@@ -1,6 +1,17 @@
-# Fey-forward: proposed changes to the house style
+# Fey-forward: where it landed
 
-**Sebastian's decision, 2026-11-27: lean toward Fey. The expressive branch of the same tradition becomes the direction, not only the quality bar.** The decision is recorded in `MEMORY.md` and is in force for new work. The wording changes below touch the constitution and the Palomar design file, so they wait for his yes, line by line.
+**Status, 2026-11-27: narrowed by Sebastian. Familiar layout wins; Fey informs finish only.**
+
+He compared one Fey-forward page (Calendar Fey Forward Today, a Day view with a lit card and a large time) with the house baseline (Calendar R2, the Outlook-shaped week grid) and chose the baseline outright. His reason: the product fails on adoption before it fails on looks, and the Fey-forward page asked people who are not at ease with software to learn a new way of working.
+
+## The rule now
+
+- Keep the layouts, names and habits users already have. Outlook-shaped stays Outlook-shaped.
+- Fey's care applies to finish: type, spacing, contrast, light. Only where the user has nothing new to learn.
+- Expressive objects (a lit card, a large figure, a tint) are for first-run and empty screens, if anywhere. Not working screens.
+- The test: a 45-year veteran finishes the task on day one without being taught.
+
+Everything below is the earlier record, kept for history. Where it conflicts with the rule above, the rule above holds.
 
 ## What changes for a maker today
 

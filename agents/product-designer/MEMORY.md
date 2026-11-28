@@ -27,6 +27,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 
 - 2026-11-27, Sebastian, accepted wording: (1) `SOUL.md` now says making something feel real or worth returning to is a purpose. (2) Palomar mood: "an instrument, not a brochure" holds for working screens; arrival moments may be atmospheric. (3) Gradients are banned only as filler. (4) One title word may carry a tint on arrival screens; colour on working screens still means status only. (5) Mechanisms M-07 and M-11 are candidates for locking. The Palomar design file in the Project still carries the old lines until it is rewritten. Source: this session.
 
+- 2026-11-27, Sebastian, direction, standing, narrows the two entries above: adoption decides. He chose the house baseline (Outlook-shaped week grid) over the Fey-forward Today page, because the page made people who are not at ease with software learn a new layout. Keep the layouts and words users already know. Fey informs finish only (type, spacing, contrast, light), where it costs the user nothing to learn. "Good on Dribbble" is not the test; a first-day task finished without teaching is. The Today page stays in Wonder as a rejected exploration; no lock changed. Source: this session, `FEY_FORWARD.proposed.md`.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
