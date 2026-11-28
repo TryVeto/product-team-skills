@@ -2,7 +2,7 @@
 
 **Before the designer presents work, a fast assistant checks it against every rule in the knowledge base that applies, and returns a score with the rules that failed. The designer cannot make a thousand small decisions at once. A decision model can.**
 
-Status: specification, 2026-11-27. Nothing is built. Sebastian proposed the idea; this file says how to build it so the score means something.
+Status, 2026-11-27: the code half is built and tested on sample screens. `sidecar.py` runs 21 code rules and scores a folder. The 12 Jev questions are written but none is calibrated, so none can fail or block yet; an answer below threshold shows as "look at". The judge step and live supervision are not built. Sebastian proposed the idea; this file says how to build it so the score means something.
 
 ## What it is
 
@@ -23,7 +23,7 @@ A rule that code can decide is never sent to a model.
 
 ## A rule record
 
-One file per rule in `kb/rules/`. Fields:
+All rules are in `kb/rules.json` for now, one record each. Split it into files when it passes a few hundred. Fields:
 
 - `id` and `title`.
 - `rule`: one sentence, written as a requirement.
@@ -55,6 +55,17 @@ This decides whether the score is worth anything.
 - **Not the maker's description of the screen.** A model grading the maker's own account grades the account.
 - **Facts taken from the render:** the accessibility tree, computed styles, the visible text by region, the token list actually used, and measurements from the gates.
 - Whether Jev can read an image directly was not checked. Until it is, Jev gets extracted facts and the judge gets the image.
+
+## Running it
+
+```bash
+node checks/gates/render_gate.mjs <folder>            # measure the render, write render.json
+python3 checks/sidecar.py <folder> --questions q.json  # run code rules, write the Jev questions
+# the loop asks Jev each question in q.json and saves {rule id: probability} as a.json
+python3 checks/sidecar.py <folder> --answers a.json    # the full score
+```
+
+A rule with no evidence is untested, and an untested blocking rule blocks. Skipping the render gate therefore blocks.
 
 ## The score
 

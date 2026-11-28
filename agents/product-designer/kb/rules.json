@@ -1,0 +1,569 @@
+{
+ "schema_version": 1,
+ "note": "Rule records for the design sidecar. See checks/SIDECAR.md. Code rules are live. Jev rules stay 'calibrating' until each has two pass and two fail examples and has been run against them.",
+ "rules": [
+  {
+   "id": "R-001",
+   "title": "Claim words only in negative copy",
+   "rule": "Product copy never uses a claim word as a positive statement about what the product does.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "copy:claim word in positive copy",
+   "severity": "blocking",
+   "source": "owner's canon, via SOUL.md",
+   "status": "live"
+  },
+  {
+   "id": "R-002",
+   "title": "No retired artifact names",
+   "rule": "The record is called the Review Record, never by a retired name.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "copy:retired artifact name",
+   "severity": "blocking",
+   "source": "owner's canon, via SOUL.md",
+   "status": "live"
+  },
+  {
+   "id": "R-003",
+   "title": "No exclamation points",
+   "rule": "Visible copy has no exclamation points.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "copy:exclamation point",
+   "severity": "serious",
+   "source": "workflows/product-design.yaml",
+   "status": "live"
+  },
+  {
+   "id": "R-004",
+   "title": "No filler words",
+   "rule": "Copy is plain and specific, with no filler adjectives.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "copy:filler word",
+   "severity": "polish",
+   "source": "workflows/product-design.yaml",
+   "status": "live"
+  },
+  {
+   "id": "R-010",
+   "title": "Text meets contrast",
+   "rule": "Every text and background pair meets WCAG AA for its kind.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "contrast",
+   "severity": "blocking",
+   "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "status": "live"
+  },
+  {
+   "id": "R-020",
+   "title": "No transition: all",
+   "rule": "Transitions name the properties they animate.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M1",
+   "severity": "polish",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-021",
+   "title": "Fonts are woff2",
+   "rule": "Web fonts are served as .woff2.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M2",
+   "severity": "polish",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-022",
+   "title": "No positive tabindex",
+   "rule": "Tab order follows the document. No positive tabindex.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M3",
+   "severity": "serious",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-023",
+   "title": "Focus stays visible",
+   "rule": "An outline is never removed without a :focus-visible replacement.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M4",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-024",
+   "title": "Every button has a name",
+   "rule": "A button with no text has an accessible name.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M5",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-025",
+   "title": "Every image has alt",
+   "rule": "Every image has an alt attribute, empty when decorative.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M6",
+   "severity": "serious",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-026",
+   "title": "Every field has a label",
+   "rule": "Every form field has a label a screen reader can find.",
+   "applies_to": [
+    "form",
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M7",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-027",
+   "title": "Nothing under 13px",
+   "rule": "No text is set smaller than 13px.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M8",
+   "severity": "serious",
+   "source": "the project's design file",
+   "status": "live"
+  },
+  {
+   "id": "R-028",
+   "title": "Motion respects the user's setting",
+   "rule": "Animation is wrapped in a reduced-motion query.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M9",
+   "severity": "serious",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-029",
+   "title": "Native elements for actions",
+   "rule": "Clicks are handled by buttons and links, not bare containers.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M12",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-030",
+   "title": "Zoom is never disabled",
+   "rule": "The viewport allows the user to zoom.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:M13",
+   "severity": "blocking",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines",
+   "status": "live"
+  },
+  {
+   "id": "R-040",
+   "title": "Rendered text is at least 13px",
+   "rule": "No visible text renders smaller than the minimum size.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "render:V1",
+   "severity": "serious",
+   "source": "the project's design file",
+   "status": "live"
+  },
+  {
+   "id": "R-041",
+   "title": "Hit areas are large enough",
+   "rule": "Every control is at least 24 by 24 on screen.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "render:V2",
+   "severity": "blocking",
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "live"
+  },
+  {
+   "id": "R-042",
+   "title": "Rendered text meets contrast",
+   "rule": "Every visible text meets WCAG AA against the color actually behind it.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "render:V3",
+   "severity": "blocking",
+   "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "status": "live"
+  },
+  {
+   "id": "R-043",
+   "title": "No sideways scroll",
+   "rule": "The page does not scroll sideways at a supported width.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "render:V4",
+   "severity": "serious",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines",
+   "status": "live"
+  },
+  {
+   "id": "R-044",
+   "title": "No text cut off",
+   "rule": "No text is cut off by its container without an ellipsis.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "render:V5",
+   "severity": "serious",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines",
+   "status": "live"
+  },
+  {
+   "id": "R-101",
+   "title": "Exactly one primary action",
+   "rule": "One control is clearly the main action and all others are visually weaker",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does the screen have exactly one primary action, visually stronger than every other control?",
+    "criteria": {
+     "true": "One control is clearly the main action and all others are visually weaker",
+     "false": "No control stands out as the main action, or two or more compete"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-102",
+   "title": "Every gesture has a button",
+   "rule": "Each shortcut or gesture has a visible labelled control for the same action",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does every gesture or keyboard shortcut on the screen also have a visible button that does the same thing?",
+    "criteria": {
+     "true": "Each shortcut or gesture has a visible labelled control for the same action",
+     "false": "At least one action is reachable only by a shortcut or gesture"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-103",
+   "title": "Status has a shape and a word",
+   "rule": "Each status carries a word or a distinct shape in addition to its color",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Is every status shown with a label or icon as well as color?",
+    "criteria": {
+     "true": "Each status carries a word or a distinct shape in addition to its color",
+     "false": "At least one status is told apart by color alone"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-104",
+   "title": "Hard states are drawn",
+   "rule": "All four states are present for this surface",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Are the empty, loading, error and nothing-at-risk states each present?",
+    "criteria": {
+     "true": "All four states are present for this surface",
+     "false": "One or more of the four states is missing"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.75,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-105",
+   "title": "Kit tokens only",
+   "rule": "Every value comes from the kit tokens",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does the screen use only colors, type sizes, radii and spacing from the kit tokens?",
+    "criteria": {
+     "true": "Every value comes from the kit tokens",
+     "false": "At least one one-off value is used"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-106",
+   "title": "Realistic data in the app shell",
+   "rule": "The screen is in the shell and its data reads like real work",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does the screen sit inside the app shell with realistic invented data?",
+    "criteria": {
+     "true": "The screen is in the shell and its data reads like real work",
+     "false": "The screen floats outside the shell, or uses placeholder text"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "workflows/product-design.yaml",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-107",
+   "title": "Recorded, pending and done are distinct",
+   "rule": "Recorded facts, pending actions and finished outcomes are visibly distinct",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Can a reader tell apart what was recorded, what is pending and what is finished?",
+    "criteria": {
+     "true": "Recorded facts, pending actions and finished outcomes are visibly distinct",
+     "false": "Two or more of these are shown the same way or blurred together"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "SOUL.md, belief 3",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-108",
+   "title": "Open gaps are visible",
+   "rule": "Every unresolved item is visible on this screen",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "When something is unresolved, is the gap shown on this screen without visiting another?",
+    "criteria": {
+     "true": "Every unresolved item is visible on this screen",
+     "false": "An unresolved item is hidden, collapsed by default or on another screen"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "SOUL.md, belief 3",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-109",
+   "title": "Every claim names its source",
+   "rule": "Each stated check or fact shows its source",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does each statement about a check name where it came from?",
+    "criteria": {
+     "true": "Each stated check or fact shows its source",
+     "false": "At least one stated check or fact has no source shown"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "owner's canon, via SOUL.md",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-110",
+   "title": "Button labels start with a verb",
+   "rule": "Labels begin with a verb and name the outcome",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Do button labels start with a verb and say what will happen?",
+    "criteria": {
+     "true": "Labels begin with a verb and name the outcome",
+     "false": "One or more labels are bare words such as OK or Yes"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-111",
+   "title": "Empty state gives one next step",
+   "rule": "The empty view explains itself and offers one action",
+   "applies_to": [
+    "empty",
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "When a view is empty, does it explain what belongs there and offer one action?",
+    "criteria": {
+     "true": "The empty view explains itself and offers one action",
+     "false": "The empty view is blank, or offers nothing to do"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://interfaces.dev/cheat-sheet",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  },
+  {
+   "id": "R-112",
+   "title": "Failure never reads as done",
+   "rule": "Failed and pending states plainly say the action is not complete",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "In failure and pending states, is it clear the action did not complete?",
+    "criteria": {
+     "true": "Failed and pending states plainly say the action is not complete",
+     "false": "A failed or pending state could be read as finished"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "evals gate 3",
+   "status": "calibrating",
+   "examples": {
+    "pass": [],
+    "fail": []
+   }
+  }
+ ]
+}

@@ -2,13 +2,15 @@
 
 **This folder defines the Product designer agent: who it is, what it may do, which tools it uses, how its work is checked, and how it gets better.**
 
-Status: proposal, 2026-11-27. Nothing here has run on a real screen yet. The copy gate, the contrast gate and the policy file were tested against sample input only (see `checks/README.md`).
+Status: proposal, 2026-11-27. Nothing here has run on a real product screen yet. The gates, the sidecar and the policy file were tested against sample input only (see `checks/README.md`).
 
 It extends the existing Product designer agent named in `workflows/product-design.yaml`. It does not add a new agent (`lessons/FEWER_AGENTS.md`).
 
 ## The files
 
 The layout follows OpenClaw's agent workspace: a small set of files loaded at the start of every session, and everything else opened only when a step needs it.
+
+Read first: `START_HERE.md`, which holds the interview every new designer or model sits before shipping.
 
 Loaded every session:
 
@@ -21,9 +23,13 @@ Loaded every session:
 
 Opened on demand:
 
+- `STACK.md`: the one stack to build with.
+- `reviews/`: weekly monitoring, formal performance reviews and the autonomy levels.
+- `improvement/SOURCES.md`: the weekly reading pass.
 - `TOOLS.md`: every MCP server, plugin and CLI, what each is for, and the order to reach for them.
 - `commands/`: slash commands for designing a new interface, reviewing, stress testing, collecting references, learning taste, reading a trace, the sidecar check, and the weekly review.
-- `checks/`: code gates, Failproof AI policies, evaluations, queries and dashboards, and the sidecar specification.
+- `checks/`: four code gates, the sidecar, Failproof AI policies, evaluations, queries and dashboards.
+- `kb/rules.json`: the sidecar's rule base. 21 code rules, 12 Jev questions awaiting calibration.
 - `evals/`: the fixed briefs and the blind comparison procedure.
 - `improvement/LOOP.md`: how the agent gets better with use.
 - `memory/`: one dated note per working day.
