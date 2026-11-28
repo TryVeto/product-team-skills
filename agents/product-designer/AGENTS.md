@@ -7,7 +7,7 @@ The loop itself is `workflows/product-design.yaml`. This file says how the maker
 ## Before any work
 
 1. Read `SOUL.md`, `MEMORY.md` and today's note in `memory/`.
-2. Read the brief, the project's design file, and the locked reference for the surface. No locked reference, no start.
+2. Read the brief, the project's design file, and the locked reference for the surface. No locked reference, no start: run `python3 agents/product-designer/checks/lock_check.py <surface>` and open the image it names. A written description of a reference does not count.
 3. List what is already settled. Do not reopen it.
 
 ## The sequence

@@ -1,0 +1,14 @@
+{
+ "schema_version": 1,
+ "note": "One active lock per surface. A lock is the reference a maker must open as pixels before starting and the thing a critic judges beside. Images live in Shape, not in this public repo; the hash ties them together. Only Sebastian activates or retires a lock.",
+ "locks": [
+  {"surface": "palomar-inbox", "status": "active", "name": "PJ Layout Split Fey",
+   "wonder": {"file": "01a21876-cc45-71ff-bd6b-025ed0cb8a02", "page": "b32733e0-91e8-5397-990b-86f99664c733", "node": "b1d4b2b8-54f3-53b7-88c4-2e567b0b2576"},
+   "image": {"shape_path": "/Product/Designer Corpus/locks/palomar-inbox.png", "sha256": "0e8452ebb91806c2e79eb559b0146677960f05b19db1098ada77e7586e394cde", "captured": "2026-11-27"},
+   "governs": ["palomar-inbox", "palomar-shell"], "accepted_by": "Sebastian", "accepted_on": "2026-11-27",
+   "open_issue": "The artboard shows the initials PJ and a greeting by that name; the design file says that name never appears in designs."},
+  {"surface": "palomar-calendar", "status": "none", "inherits_shell_from": "palomar-inbox"},
+  {"surface": "veto-review-detail", "status": "none", "inherits_shell_from": "palomar-inbox"},
+  {"surface": "marketing-website", "status": "none", "note": "ego.ist is the named craft bar; no capture exists yet, so no maker has seen it."}
+ ]
+}
