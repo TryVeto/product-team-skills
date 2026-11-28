@@ -17,10 +17,10 @@ Each reference has one job. None overwrites another.
 
 - **Anthony Hobday:** principal teaching and judgment corpus. Published ideas, not a persona and not an all-purpose authority.
 - **Rational Functionalism:** the house label and doctrine. A working name, not a claim that every cited designer shares one creed.
-- **Thiago Costa and Fey:** the taste anchor for product work. The current farewell page is not the product.
+- **Thiago Costa and Fey:** Fey is the gold standard for Palomar look and feel (Sebastian, 2026-11-28). The current farewell page is not the product.
 - **Jakub Krehel and Interfaces:** craft and playbook anchors. Paid content has not been reviewed.
 - **Metalab:** the agency-quality anchor.
-- **Tatem:** the Palomar inbox layout lock. A website reference never replaces it.
+- **Tatem:** a strong inbox reference Sebastian likes; not a lock.
 - **ego.ist:** the quality bar for marketing websites only. It supplies a level of craft, not a layout or brand to copy.
 - **Kit Langton:** the locked product-design reference outside the inbox, per `references/practitioner-index.md`.
 - **Rauno Freiberg:** interaction detail. His skill is the loop's current maker skill.

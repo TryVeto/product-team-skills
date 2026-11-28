@@ -581,7 +581,7 @@
    "status": "live",
    "examples": {
     "pass": [
-     "New event panel: 15px labels, 44px selects, 48px title field",
+     "New event panel: 15px labels, 44px fields, 48px title field",
      "Reminder panel: 'Remind me to' label at 15px over a 48px field"
     ],
     "fail": [
@@ -611,12 +611,12 @@
    "status": "live",
    "examples": {
     "pass": [
-     "Date select, then Starts and Ends selects on one row",
-     "Reminder with Date and Time selects"
+     "Day and times shown as fields she clicks and changes in place, with a small picker anchored to the field (Notion Calendar, Superhuman Calendar)"
     ],
     "fail": [
      "'Wed, Dec 2 · 3:00 – 3:30 PM' with a Change link",
-     "Time only editable by dragging in the grid"
+     "Time only editable by dragging in the grid",
+     "A native dropdown for a date or time (Sebastian, 2026-11-28: \"I dont think anyone ever wanted to do a dropdown\")"
     ]
    }
   },
@@ -646,21 +646,21 @@
   {
    "id": "R-122",
    "title": "References start from what the audience already uses",
-   "rule": "For a surface that replaces a tool officers use today, the first reference is that tool's own screen for the same task.",
+   "rule": "For a surface that replaces a tool officers use today, take the layout and names from that tool, and take each interaction from the best product for the task. Fey is the gold standard for look and feel.",
    "applies_to": [
     "any"
    ],
    "checker": "judge",
    "severity": "serious",
-   "source": "Round 2 retro, 2026-11-28: power-user mail apps were used as references for an Outlook audience Accepted by Sebastian 2026-11-28 (\"approved\").",
+   "source": "Round 2 retro, 2026-11-28: power-user mail apps were used as references for an Outlook audience Accepted by Sebastian 2026-11-28 (\"approved\"). Revised 2026-11-28 after Sebastian: \"you could have used the gummble thing to look at notion calendar or superhuman calendar\"; \"the gold standard is fey\".",
    "status": "live",
    "examples": {
     "pass": [
-     "Microsoft's new-event form for the calendar's new-event panel",
-     "Outlook's week view for the calendar grid"
+     "Outlook's week layout, with Notion Calendar's and Superhuman Calendar's way of picking a time",
+     "Fey's finish on any Palomar screen"
     ],
     "fail": [
-     "Superhuman's quick-create popover as the main reference",
+     "Copying Microsoft's form controls because Outlook is the shape reference",
      "Missive's calendar for an Outlook audience"
     ]
    }

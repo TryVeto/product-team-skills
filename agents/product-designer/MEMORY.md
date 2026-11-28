@@ -27,9 +27,11 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - 2026-11-28, Sebastian, forms: rules R-119 to R-122 live (PR #7). R-119 is blocking through render gate V6.
 - 2026-11-28, Sebastian, designer build from the research corpus (PR #5) accepted: decision cards, knowledge router, interaction check, review controller, state model check, pilot freeze.
 
+- 2026-11-28, Sebastian, references: Fey is the gold standard for look and feel across Palomar ("I want to go more fey, the gold standard is fey"). Tatem stays a strong reference he likes ("i just think tatem is really good"), not a lock. Closes the old conflict 1 (inbox reference).
+- 2026-11-28, Sebastian, working style: use judgment over rules ("I was not the one hwo made it so legalistic, i think that if you just make common sense reasonable decisions you will amke something incredible"). Interactions come from the best product for the task (Notion Calendar, Superhuman); no native dropdowns in forms.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
-1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
 2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The stale YAML comment was removed on 2026-11-27; the maker skill is unchanged until the pilot ends.
 3. **Motion defaults.** `baseline-ui` forbids custom easing unless asked. Emil's skills recommend custom curves. The Rauno synthesis caps motion at 200ms. No motion owner is named.
 4. **Destructive actions.** `baseline-ui` requires an alert dialog. The Rauno synthesis supports hold and undo. The right answer depends on consequence and recoverability. `SOUL.md` belief 4 (2026-11-28) now gives the principle; `DECISIONS.proposed.md` item 4 is the concrete rule awaiting acceptance.

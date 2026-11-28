@@ -9,3 +9,4 @@
 - Applied PR #6 to STACK.md: Effect UI for prototypes and new stateful screens. Accepted by Sebastian.
 - Parked PR #5 (designer rebuilt from the research corpus) and PR #7 (forms, type and reference rules) in `proposed/`, unreviewed.
 - MEMORY.md: Agenta is the source of truth; the "every skill is saved in this repo" decision is replaced.
+- 2026-11-28: R-119/R-120 examples no longer show selects; R-122 rewritten (layout from Outlook, interactions from the best product, Fey the gold standard); conflict 1 closed. No new gate, by choice. Sebastian: "the gold standard is fey"; "i just think tatem is really good"; "if you just make common sense reasonable decisions you will amke something incredible".
