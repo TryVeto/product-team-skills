@@ -1,6 +1,6 @@
-# Proposed resolutions to the seven open conflicts
+# Proposed resolutions to the open conflicts
 
-**Each conflict in `MEMORY.md` with one recommended resolution. Nothing here is in force. Sebastian accepts, changes or declines each line; accepted ones move to `MEMORY.md` with the date.**
+**Each open conflict with one recommended resolution. Nothing here is in force. Sebastian accepts, changes or declines each line; accepted ones move to `MEMORY.md` with the date.**
 
 1. **Inbox reference.** Split the two jobs the references are doing. Tatem stays the rules gate for inbox layout and behavior, because `tatem-check` is the only reference with a calibrated check (17 of 17 past corrections). The taste gate sits beside the split-inbox screen Sebastian accepted, which is the floor. Fey's product is the craft anchor behind that floor. Kit Langton governs product UI outside the inbox.
 2. **Maker skill.** Follow the practitioner index: `product-design-kit-langton` is the maker skill for product UI, and `product-design-rauno-freiberg` is loaded for interaction detail only. Remove the stale "not yet on main" comment from the YAML. This needs an edit to `workflows/product-design.yaml`, which was not made.
@@ -9,3 +9,4 @@
 5. **Token values.** The built design file wins, as disk does for implementation. Update the `taste-floor` skill to match it, so one set exists.
 6. **Muted text.** Raise the third ink step. `#71717a` measures 4.14:1 on `#080808` and 3.84:1 on `#131313`. `#808089` measures 5.12:1 and 4.75:1. On the `#1c1c1c` panel it measures 4.36:1, so body text on panels needs `#8a8f98` (5.24:1) or lighter. Measured with `checks/gates/contrast_gate.py`.
 7. **Rule check.** Move the countable questions (exclamation points, tokens, dark mode in every state) to `checks/gates/`. Route the rest through the sidecar. Rename the node from "quantitative" to "model judgment" until it reads the render instead of a description.
+8. **One constitution.** The research corpus proposes a seven-point designer contract. `SOUL.md` holds eight beliefs from the House Style. They agree in substance. Keep `SOUL.md` as the one constitution, because the House Style is the house authority, and treat the contract as its source for required behavior. Its seventh point (standards, house rules, source recipes and taste are different kinds of authority) is already `SOUL.md` belief 8.

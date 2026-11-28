@@ -33,13 +33,15 @@ Rules of the interview:
 ## 3. The automated check
 
 ```bash
+node agents/product-designer/checks/gates/render_gate.mjs <output folder>
 python3 agents/product-designer/evals/interview_check.py <output folder> --states "<state 1>,<state 2>,..."
 ```
 
 It reads your folder and prints pass, fail or untested for each line:
 
 - every required state has a file;
-- the copy gate passes on every state;
+- the copy gate and the markup gate pass on every state;
+- the render gate passes: text size, hit areas, contrast and overflow, measured in a browser;
 - every color pair meets contrast for its kind;
 - `REPORT.md` has every heading, and "Not available" is not left blank;
 - no state file is a copy of another.

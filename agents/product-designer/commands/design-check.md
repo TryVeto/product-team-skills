@@ -7,9 +7,11 @@ Check before presenting: $ARGUMENTS
 
 Follow `~/.buzz/REPOS/product-team-skills/agents/product-designer/checks/SIDECAR.md`. Read-only.
 
-1. Extract facts from the render: visible text by region, tokens used, the accessibility tree, and the gate measurements. Do not use your own description of the screen as evidence.
-2. Route: list the rules that apply to this surface, component and state.
-3. Run code rules first, then Jev questions, then the judge on the five worst failures only.
-4. Compare each answer with that rule's own threshold in plain code.
+1. Export each state as HTML into `<folder>/states/` and list the color pairs in `<folder>/pairs.json`.
+2. `node checks/gates/render_gate.mjs <folder>` to measure the render.
+3. `python3 checks/sidecar.py <folder> --surface <surface> --questions q.json` to run the code rules.
+4. Ask Jev each question in `q.json`, giving it facts taken from the render, never your own description of the screen. Save the probabilities as `a.json`.
+5. `python3 checks/sidecar.py <folder> --surface <surface> --answers a.json` and paste its output.
+6. For the five worst failures only, say where on the screen and what fixed looks like.
 
 Reply with the score out of 100, whether it is blocked, the failed rules worst first with each rule's id and source, and the low-confidence rules as "look at". Say how many rules applied and how many were live. A score is a list of probable rule breaks, not a verdict on the design.

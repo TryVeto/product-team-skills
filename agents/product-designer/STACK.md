@@ -17,7 +17,7 @@ Proposal, 2026-11-27. The product choices match what the Palomar design file alr
 - **Runtime and packages:** Bun.
 - **Render and behavior checks:** Playwright with axe.
 - **Unit tests:** Vitest.
-- **Gates and small scripts:** Python, standard library only. Nothing to install, so a gate always runs.
+- **Gates and small scripts:** Python, standard library only. Nothing to install, so a gate always runs. The one exception is the render gate, which is plain JavaScript on Playwright because it must drive a browser.
 - **Failproof:** policies in TypeScript, hosted evaluations as Python expressions. Those are the tool's own formats.
 - **Design canvas:** Wonder for exploration. A design is not done until it exists as running code.
 

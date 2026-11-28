@@ -2,13 +2,16 @@
 
 **Three layers, cheapest first: code gates decide what can be counted, Failproof AI records and scores every session, and people decide taste.** A screen that fails a cheaper layer never reaches a dearer one.
 
-Status: the two gates pass their own self tests. The policy file was run against sample tool calls with the published `failproofai` package (version 1.0.17), not on a live agent. No evaluation, query or dashboard below has been created in Failproof AI Cloud.
+Status: the copy, contrast and markup gates, the sidecar and the interview check pass their own self tests. The render gate was run on two sample screens in headless Chromium and found the planted faults. The policy file was run against sample tool calls with the published `failproofai` package (version 1.0.17), not on a live agent. No evaluation, query or dashboard below has been created in Failproof AI Cloud.
 
 ## Layer 1: code gates (every edit, no model)
 
 - `gates/copy_gate.py`: claim words only in negative copy, no retired artifact names, no exclamation points, no filler words.
 - `gates/contrast_gate.py`: WCAG contrast for a text and background pair.
-- To add next, each replacing a probability check in the loop's rule gate: kit tokens only (a lint), minimum text size and hit area (measured on the render), alignment (the `gridlines` probe, after its code is read), every state rendered.
+- `gates/markup_gate.py`: eleven static checks on HTML and CSS, such as unnamed buttons, unlabelled fields, removed focus outlines and `transition: all`.
+- `gates/render_gate.mjs`: opens each state in a headless browser at each supported width and measures rendered text size, hit areas, contrast against the real background, sideways scroll and cut-off text. Saves a screenshot per state.
+- `sidecar.py`: runs all of the above against `kb/rules.json` and prints one score.
+- To add next: kit tokens only (a lint), and alignment (the `gridlines` probe, after its code is read).
 
 A gate shows the floor was met. It says nothing about whether the screen is good.
 

@@ -27,6 +27,8 @@ Nothing below spends money or publishes anything. Lines marked (one-way) need Se
 
 - `python3 agents/product-designer/checks/gates/copy_gate.py --selftest` prints `selftest ok`.
 - `python3 agents/product-designer/checks/gates/contrast_gate.py '#f4f4f5' '#080808'` prints a ratio and `pass`.
+- `python3 agents/product-designer/checks/gates/markup_gate.py --selftest` and `python3 agents/product-designer/checks/sidecar.py --selftest` each print `selftest ok`.
+- In `agents/product-designer/checks/gates/`: `npm install`, then `npx playwright install chromium`. Then run `render_gate.mjs` on any folder with a `states/` directory.
 
 ## 5. Tools
 
