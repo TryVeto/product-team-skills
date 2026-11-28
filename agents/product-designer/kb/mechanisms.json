@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "What makes the locked references good, one mechanism at a time. Each names the image it was seen in. Status is extracted, edited, locked or rejected. Only Sebastian locks. A maker may use an extracted mechanism; a critic may only fail work against a locked one. Reasons marked inferred are the extractor's reading, not the designer's stated intent.",
+ "note": "What makes the locked references good, one mechanism at a time. Each names the image it was seen in. Status is extracted, candidate, edited, locked or rejected. Only Sebastian locks. A maker may use an extracted mechanism; a critic may only fail work against a locked one. Reasons marked inferred are the extractor's reading, not the designer's stated intent.",
  "mechanisms": [
   {
    "id": "M-01",
@@ -54,7 +54,7 @@
    "id": "M-07",
    "name": "One object carries the moment",
    "seen_in": "gummble fey-web sc_5a83472f987f4bbca76d605c740336c8, sc_0916591ca36848a7b2cf1ba35b0a26aa",
-   "status": "extracted",
+   "status": "candidate",
    "what": "Signup opens on a single rendered access pass hanging in an empty dark page. Pricing is a single huge glass 30 under three words. Nothing else competes.",
    "why_inferred": "A screen with one crafted object and almost no chrome is what people remember and screenshot."
   },
@@ -86,7 +86,7 @@
    "id": "M-11",
    "name": "A soft colour shift on one word of the title",
    "seen_in": "gummble fey-web sc_01a85b10105d44888efd325a0baf1db5, sc_761b7e2ffef849088756c5d6c5b4183d",
-   "status": "extracted",
+   "status": "candidate",
    "what": "Titles are near-white with one or two words tinted lilac to peach. It appears only on onboarding and trial screens, never in the working product.",
    "why_inferred": "Warmth is spent on arrival moments and withheld from the tool itself."
   }

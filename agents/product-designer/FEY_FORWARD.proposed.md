@@ -16,7 +16,9 @@
 - Honest states, contrast, focus, targets, reduced motion. Expression never costs legibility.
 - The frozen pilot.
 
-## Wording changes waiting for a yes
+## Wording changes, accepted by Sebastian on 2026-11-27
+
+Item 4 was read as: allow the tint on arrival screens.
 
 1. `SOUL.md`, the belief that form follows purpose: add "Making something feel real, trustworthy or worth returning to is a purpose."
 2. Palomar design file, Mood: "An instrument, not a brochure" stays for working screens. Add: "Arrival moments (first run, a record completed, an empty day) may be atmospheric."

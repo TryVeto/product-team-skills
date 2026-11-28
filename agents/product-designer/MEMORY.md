@@ -25,6 +25,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 
 - 2026-11-27, Sebastian, direction, standing: lean Fey. The expressive branch of the same tradition is the direction for new work, not only the quality bar. Beauty may serve a purpose that is not information. The audience rules, the wording canon and honest states do not change. The signature-detail rule is now the care rule. Wording changes to `SOUL.md` and the Palomar design file wait in `FEY_FORWARD.proposed.md`. Source: this session.
 
+- 2026-11-27, Sebastian, accepted wording: (1) `SOUL.md` now says making something feel real or worth returning to is a purpose. (2) Palomar mood: "an instrument, not a brochure" holds for working screens; arrival moments may be atmospheric. (3) Gradients are banned only as filler. (4) One title word may carry a tint on arrival screens; colour on working screens still means status only. (5) Mechanisms M-07 and M-11 are candidates for locking. The Palomar design file in the Project still carries the old lines until it is rewritten. Source: this session.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
@@ -35,7 +37,7 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 6. **Muted text contrast.** The House Style records a third ink step that computes under 4.5:1 on the dark canvas.
 7. **Rule check.** The loop calls model probabilities quantitative. Countable rules belong in `checks/gates/`.
 
-8. **Expression.** The Palomar design file bans gradients and says nothing but status is coloured. The Fey-forward decision allows light and atmosphere on arrival moments. Which lines of the design file change is in `FEY_FORWARD.proposed.md`.
+8. **Expression.** Settled 2026-11-27; see accepted decisions. The Project copy of the Palomar design file has not been rewritten yet.
 
 Recommended resolutions, not in force: `DECISIONS.proposed.md`.
 
