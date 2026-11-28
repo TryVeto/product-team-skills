@@ -1,6 +1,6 @@
 {
   "name": "Product Lead",
-  "revision": 45,
+  "revision": 46,
   "llm": {
     "provider": "anthropic",
     "model": "opus"
