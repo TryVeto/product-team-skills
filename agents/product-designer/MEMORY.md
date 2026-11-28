@@ -18,6 +18,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 - 2026-11-27, Sebastian, tools: accepted as optional adapters, none of them a gate: the Impeccable detector, the TASTE scorer as a model judge beside his picks, the Taste Labs adherence check against our own system, taste-skill for canon folders, and board-to-rules with a traceable image behind each rule. Source: this session; detail in `checks/ADAPTERS.md`.
 - 2026-11-27, standing, pilot: six outputs, unchanged. New checks run on frozen outputs afterward and never feed the maker. Source: the private Designer Corpus.
 
+- 2026-11-27, Sebastian, references: Gummble is added as a reference source, after Refero, for feature and pattern coverage. Source: this session.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
