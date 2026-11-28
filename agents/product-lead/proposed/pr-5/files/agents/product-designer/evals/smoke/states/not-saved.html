@@ -1,0 +1,23 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
+:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
+--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:48px 20px}
+h1{font-size:16px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--ink-2);margin:0 0 24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.name{font-weight:600;overflow-wrap:anywhere}
+.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
+label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
+input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+button[disabled]{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
+.status.bad{color:var(--bad)}
+.mark{font-weight:600}
+</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off'><div class='actions'><button class='primary' type='submit'>Try again</button><button type='button'>Cancel</button></div><p class='status bad' role='status'><span class='mark'>&#215; Not saved.</span> The name is still &#8220;Wires awaiting callback&#8221;. What you typed is kept in the field.</p></form></section></main></body></html>

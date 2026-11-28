@@ -1,0 +1,85 @@
+{
+ "note": "Routing regression cases. Each decision must return the expected item in its top three. Add a case whenever the router sends someone to the wrong place.",
+ "cases": [
+  [
+   "the save failed, what do I show",
+   "D03"
+  ],
+  [
+   "how dense should this table be",
+   "D05"
+  ],
+  [
+   "which button is primary",
+   "D06"
+  ],
+  [
+   "empty inbox first visit",
+   "S-inbox"
+  ],
+  [
+   "should this animate",
+   "D10"
+  ],
+  [
+   "destructive action delete a record",
+   "D04"
+  ],
+  [
+   "hero section for the marketing website",
+   "P-context"
+  ],
+  [
+   "what do I name this object",
+   "D01"
+  ],
+  [
+   "status colors for held vs sent",
+   "D08"
+  ],
+  [
+   "the user typed something and the network dropped",
+   "D03"
+  ],
+  [
+   "three directions for the evidence review",
+   "D17"
+  ],
+  [
+   "error message wording",
+   "S-writing"
+  ],
+  [
+   "mobile layout at 390",
+   "S-layout"
+  ],
+  [
+   "keyboard focus order",
+   "D11"
+  ],
+  [
+   "this looks flat and busy",
+   "D06"
+  ],
+  [
+   "people will use this fifty times a day",
+   "D09"
+  ],
+  [
+   "the name is very long and wraps",
+   "D12"
+  ],
+  [
+   "Sebastian corrected the spacing, should I remember it",
+   "S-taste"
+  ],
+  [
+   "is 8px the right radius because a source said so",
+   "D18"
+  ],
+  [
+   "can I say the work is done",
+   "D16"
+  ]
+ ]
+}

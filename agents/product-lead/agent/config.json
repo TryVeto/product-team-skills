@@ -1,0 +1,65 @@
+{
+  "name": "Product Lead",
+  "revision": 43,
+  "llm": {
+    "provider": "anthropic",
+    "model": "opus"
+  },
+  "harness": "claude",
+  "sandbox": "daytona",
+  "runner_permissions": "allow",
+  "tools": [
+    {
+      "type": "agenta_tools",
+      "tools": [
+        "get_current_session",
+        "rename_session"
+      ]
+    },
+    {
+      "type": "gateway_connection",
+      "integration": "linear",
+      "slug": "linear-main-adt",
+      "default": "allow"
+    }
+  ],
+  "mcps": [
+    "shapefs",
+    "remotedesktopcommander",
+    "exa_search_server"
+  ],
+  "mcps_via_script": {
+    "wonder": "https://mcp.wonder.so/mcp",
+    "refero": "https://api.refero.design/mcp",
+    "better-design": "https://better-design.com/api/mcp",
+    "twentyfirst": "https://21st.dev/api/mcp"
+  },
+  "credential_names": [
+    "GITHUB_TOKEN",
+    "TASTE_ENGINE_API_KEY",
+    "BETTER_DESIGN_API_KEY_v2",
+    "TWENTYFIRST_API_KEY",
+    "REFERO_API_TOKEN_v2",
+    "FP_API_KEY",
+    "WONDER_ACCESS_KEY_v2",
+    "FP_API_KEY_v2",
+    "TYPESAFE_API_KEY",
+    "SHAPE_REFRESH_TOKEN_json"
+  ],
+  "schedules": [
+    {
+      "name": "Weekly design reading pass",
+      "cron_utc": "0 16 * * 1",
+      "pacific": "Mondays 08:00",
+      "id": "01a2207e-239f-7ec3-ac17-e99dc28bb967"
+    },
+    {
+      "name": "Daily GitHub mirror",
+      "cron_utc": "0 10 * * *",
+      "pacific": "daily 02:00",
+      "id": "01a22083-827d-7660-b173-81ecf187fa80"
+    }
+  ],
+  "home_drive": "new-agent-mwztrq3tug-files",
+  "note": "Secret values are never stored here, only the names of the variables."
+}

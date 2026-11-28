@@ -20,6 +20,8 @@ Pinned from upstream on 2026-11-27, unedited (see `skills/UPSTREAM.md`):
 - **Craft:** `better-ui`, `better-typography`, `better-colors`, `better-layout`, `better-writing`, `better-accessibility`, `better-motion`.
 - **Review:** `better-interface` (one ranked report), `interface-review` (what a change made worse).
 - **Explore:** `variant`, `state-machine`.
+
+Pinned 2026-11-28, unedited: `make-interfaces-feel-better` (polish pass) and `fixing-accessibility` (Ibelick). Present, not owners.
 - **Product decisions:** the nine `layers-*` skills, routed to only when that decision is open.
 
 Still to add: Segun Adebayo's state machine and component API skills, when a component is built.

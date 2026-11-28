@@ -1,0 +1,18 @@
+{
+ "states": [
+  "default.html",
+  "editing.html",
+  "not-saved.html",
+  "saved.html",
+  "saving.html"
+ ],
+ "widths": [
+  1280,
+  640,
+  390
+ ],
+ "minFont": 13,
+ "minHit": 24,
+ "findings": [],
+ "unmeasured": []
+}

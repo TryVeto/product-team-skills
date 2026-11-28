@@ -1,0 +1,338 @@
+# Product design loop
+#
+# Machine-readable source for the design step of ship-a-feature.
+# The Loops canvas app (~/.buzz/automations/loops, /Applications/Loops.app) draws this file as-is.
+# Human-readable version: product-design.md
+#
+# Each node's run block says where the step executes in Agent Loops:
+#   buzz (post to a channel), wonder (claude -p with the Wonder MCP),
+#   opencode (opencode run in a repo), claude (claude -p), shell.
+#   A node may also name a runner (e.g. runner: codex-pro, the profile in
+#   ~/.codex/codex-pro.config.toml) and be optional: true with a trigger block;
+#   optional nodes run only when their trigger fires.
+#   Nodes without run are plain-code control steps.
+#
+# Modes:
+#   maker     - makes or remakes the design
+#   evaluator - judges it; never edits it
+#   human     - Sebastian decides
+#   control   - plain code: counts rounds, routes, no judgment
+#
+# Gate pattern borrowed from Foreman (github.com/thruwire/foreman, docs/theory.md,
+# docs/routing.md): the model only estimates named probabilities or scores; plain
+# code compares them to each check's own min_threshold and picks the next step.
+
+id: product-design
+name: Product design loop
+version: 1
+summary: >
+  Make it, squint at it, make it again. A maker draws the screen, two evaluators
+  judge it (rules first, then taste), and specific notes go back to the maker
+  until both gates pass or the rounds run out.
+part_of: ship-a-feature            # replaces "3. Design" in ship-a-feature.md
+owner: Product designer agent
+
+loop:
+  max_rounds: 5                    # N. Round 1 is the first draft.
+  on_exhausted: escalate           # send Sebastian the best version so far
+  best_version: highest taste score among versions that passed the quantitative gate;
+    if none passed, highest share of passed rule checks
+  notes_rule: >
+    Every note names one thing, where it is, and what "fixed" looks like.
+    "Spacing feels off" is not a note. "Row gap in the queue is 12px, the
+    reference uses 8px; make it 8px" is.
+
+inputs:
+  brief: Spec and Goals pages for the feature (Wonder, Big Bear - Product)
+  reference: >
+    The locked reference for this surface, from the Taste gallery
+    (REFERENCES_INDEX.json / veto-refs). Inbox: Tatem. Landing page: Kit Langton.
+    Homepage: Duna. Product design craft: Rauno Freiberg.
+  design_system: Palomar kit tokens and components (Wonder file tokens)
+
+nodes:
+  - id: brief
+    at: { col: 0, row: 0 }        # canvas position
+    label: Brief and locked reference
+    mode: human
+    actor: Sebastian (already decided in Think and Research)
+    does: >
+      Hands over the spec, the one job of the screen, and the locked reference
+      for this surface. Nothing starts without a locked reference.
+    output: brief + reference screenshot
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] Product design loop is starting. Reply with the spec, the screen's one job and the locked reference."
+
+  - id: make
+    at: { col: 0, row: 1 }        # canvas position
+    label: Make the screen
+    mode: maker
+    actor: Product designer agent
+    skill: /product-design-rauno-freiberg
+    skill_path: skills/product-design-rauno-freiberg/SKILL.md
+    also_reads:
+      - the locked reference, open side by side
+      - Better Design get-ui-principle (before styling) and get-ux-principle (before behavior)
+      - revision notes from the last round, if any
+    prompt: >
+      Design {screen} for {job} in Wonder, inside the Palomar app shell, with
+      realistic sample data from 18 Alder Lane. Use only Palomar kit tokens and
+      components. Open {reference} beside your artboard and match its level of
+      craft, not its look. Duplicate the last version to a new artboard; never
+      edit an earlier round. Round {round} notes to fix: {notes}.
+    output: a new Wonder artboard + a 1440x900 screenshot + a one-paragraph description
+    run:
+      target: wonder
+      file: Agent Loops            # trial file in Operations. Never Big Bear.
+      page: Trials
+      prompt: >
+        Use the product-design-rauno-freiberg skill. Design the screen named in
+        the brief on this page, in dark mode, with realistic sample data.
+        Duplicate the last round to a new artboard; never edit an earlier one.
+        Fix these notes: {notes}
+
+  - id: rules_gate
+    at: { col: 0, row: 2 }        # canvas position
+    label: Rule check
+    mode: evaluator
+    layer: quantitative
+    actor: Jev via mcp__buzz__decisions_ask (TypeSafe System One)
+    speed: milliseconds per check
+    input: the screen description, its token list and its copy
+    pass_when: every check's probability of yes >= its min_threshold
+    checks:
+      kit_tokens_only:
+        instructions: Does the screen use only colors, type sizes, radii and spacing from the Palomar kit tokens, with no one-off values?
+        min_threshold: 0.80
+      dark_mode:
+        instructions: Is the whole screen in dark mode, including empty, loading and error states?
+        min_threshold: 0.90
+      gesture_has_button:
+        instructions: Does every gesture or keyboard shortcut on the screen also have a visible button that does the same thing?
+        min_threshold: 0.80
+      no_exclamation_points:
+        instructions: Is the visible copy free of exclamation points?
+        min_threshold: 0.95
+      one_primary_action:
+        instructions: Does the screen have exactly one primary action, visually stronger than every other control?
+        min_threshold: 0.80
+      hard_states_drawn:
+        instructions: Are the empty, loading, error and nothing-at-risk states each drawn or described?
+        min_threshold: 0.75
+      plain_words:
+        instructions: Is the copy plain and specific, free of AI flourish such as "seamless", "effortless", "unlock" or "elevate"?
+        min_threshold: 0.80
+      status_not_color_only:
+        instructions: Is every status shown with a label or icon as well as color?
+        min_threshold: 0.80
+      app_shell_and_real_data:
+        instructions: Does the screen sit inside the Palomar app shell with realistic escrow sample data rather than lorem ipsum or placeholders?
+        min_threshold: 0.80
+    run:
+      target: claude
+      prompt: >
+        Score the latest artboard description against each check in this node.
+        Answer each as a probability of yes from 0 to 1, then PASS if every
+        check meets its min_threshold, else FAIL with the misses.
+
+  - id: tatem_gate
+    at: { col: 2, row: 2 }        # canvas position
+    label: Tatem check (inbox screens)
+    mode: evaluator
+    layer: quantitative
+    optional: true                 # runs only for inbox screens
+    trigger:
+      after: rules_gate
+      when: the brief's surface is the inbox (list, thread, reply, compose, empty, command menu, menus, toasts); locked reference is Tatem
+    actor: tatem-check skill (deterministic OCR + pixel checks, Jev via mcp__buzz__decisions_ask, vision side by side)
+    skill: /tatem-check
+    skill_path: skills/tatem-check/SKILL.md
+    spec: skills/tatem-check/TATEM_SPEC.md
+    input: the round's 1440x900 screenshot and the matching Tatem reference state
+    does: >
+      Says "be more Tatem" so Sebastian doesn't have to. Compares the screen with
+      the real Tatem screen for the same state and returns P1/P2/P3 fixes, each
+      naming the Tatem rule, what is on screen and the exact change. Read-only.
+    pass_when: verdict is "on Tatem" (no P1 and at most one P2)
+    calibration: >
+      2026-11-26 on Big Bear: caught 17 of 17 testable past "be more Tatem"
+      corrections (16 with the deterministic layer alone). See
+      skills/tatem-check/calibration/CALIBRATION.md.
+    output: verdict + fix list; P1 and P2 fixes go to notes
+    run:
+      target: claude
+      prompt: >
+        Use the tatem-check skill on the latest artboard (read-only). Take the
+        screenshot, run det, the Jev questions and the side-by-side vision pass
+        against the matching Tatem reference, then report. PASS only if the
+        verdict is "on Tatem"; otherwise FAIL with the P1 and P2 fixes.
+
+  - id: better_design_gate
+    at: { col: 0, row: 3 }        # canvas position
+    label: Better Design review
+    mode: evaluator
+    layer: quantitative
+    actor: Better Design MCP
+    input: the rendered build or exported HTML of the artboard
+    pass_when: all three tools report zero critical and zero serious findings
+    checks:
+      get_review_rules:
+        tool: mcp__better-design__get-review-rules
+        threshold: 0 critical, 0 serious
+      check_comprehension:
+        tool: mcp__better-design__check-comprehension
+        args: { surface: workspace }
+        threshold: 0 critical, 0 serious
+      inspect_spacing:
+        tool: mcp__better-design__inspect-spacing
+        args: { newScreen: true }
+        threshold: 0 serious
+    run:
+      target: claude
+      prompt: >
+        Run Better Design get-review-rules, check-comprehension (surface
+        workspace) and inspect-spacing (newScreen true) on the latest build.
+        PASS only with zero critical and zero serious findings.
+
+  - id: taste_gate
+    at: { col: 0, row: 4 }        # canvas position
+    label: Chills check
+    mode: evaluator
+    layer: qualitative
+    actor: strongest available vision model (Claude Opus), or Sebastian
+    input: our screenshot and the locked reference screenshot, same size, side by side
+    prompt: >
+      You are a design director. Left: the locked reference ({reference}).
+      Right: our screen. Step back. Score ours 1 to 10 for craft against the
+      reference: hierarchy, type, spacing, restraint, and whether it feels made
+      by someone who cares. 9 means you would put it next to the reference
+      without apology. Give the score, then at most five notes, each naming one
+      fix and where it is.
+    pass_when: score >= 9
+    threshold: 9                   # the "chills" bar
+    run:
+      target: claude
+      prompt: "{prompt}"
+
+  - id: final_mile
+    at: { col: 2, row: 4 }        # canvas position
+    label: Final mile (Codex Pro)
+    mode: maker
+    optional: true                 # skipped unless the trigger fires
+    runner: codex-pro              # codex exec -p codex-pro: ~/.codex/codex-pro.config.toml
+    actor: Strongest long-reasoning model in Codex (gpt-6.2-astra at max effort; GPT Pro is refused for Codex on a ChatGPT account)
+    trigger:
+      after: taste_gate
+      when: the chills check has plateaued for 3 rounds (below pass, no gain of 0.3 or more over the best of the 3)
+    does: >
+      One deep pass instead of another small fix round. The maker gets
+      everything: the source, the rubric, the judges' notes from the last 5
+      rounds, the locked reference, Wonder and Better Design. It diagnoses what
+      has held the score flat and makes a few decisive changes. It never
+      deploys, commits or scores itself; the build goes back through the
+      gates and a fresh judge.
+    also_reads:
+      - the source of the current version
+      - the rubric and the judge prompt
+      - every judge's notes and scores from the last 5 rounds
+      - the locked reference, live and as screenshots
+    output: a changed build + a plateau diagnosis + a list of changes and the sub-score each targets
+    keep_if: the fresh judge's score is higher than the plateau score; otherwise keep the previous version
+    tested_on: >
+      Grande Armee landing page, 2026-11-26 (stuck at 8.8-9.2 against a 9.5 bar
+      for 5 rounds). One gpt-6.2-astra max pass rewrote the story and phone framing.
+      Fresh judges: old build re-judged 8.2, final-mile build 8.5 (round 14's own
+      judge had said 9.1), so it was not deployed. Both fresh judges failed the same
+      check (the stage does not read as a paper theatre). Judges vary by about 0.9 on
+      one build: compare against a fresh re-judge of the old build, not the old score.
+      Record: OUTBOX/landing-pages/grande-armee-final-mile (branch final-mile).
+    prompt_template: workflows/final-mile-prompt.md   # fill it into $FINAL_MILE_DIR/final-mile-prompt.md
+    run:
+      target: shell
+      cmd: >
+        D="${FINAL_MILE_DIR:?set FINAL_MILE_DIR to the build folder}";
+        codex exec -p codex-pro --skip-git-repo-check --sandbox danger-full-access
+        -C "$D" -o "$D/final-mile-report.md" - < "$D/final-mile-prompt.md"
+
+  - id: notes
+    at: { col: 1, row: 3 }        # canvas position
+    label: Write revision notes
+    mode: evaluator
+    actor: Product designer agent (evaluator hat)
+    does: >
+      Merges every failed check and taste note into one ranked list, worst first,
+      at most seven. Each note follows loop.notes_rule. Records the round's scores.
+    output: revision notes for the next make
+    run:
+      target: claude
+      prompt: >
+        Merge this round's failed checks and taste notes into at most seven
+        notes, worst first. Each names one thing, where it is, and what fixed
+        looks like.
+
+  - id: round_check
+    at: { col: 1, row: 4 }        # canvas position
+    label: Rounds left?
+    mode: control
+    actor: plain code
+    rule: round < loop.max_rounds
+
+  - id: escalate
+    at: { col: 1, row: 5 }        # canvas position
+    label: Escalate with the best version
+    mode: human
+    actor: Sebastian
+    does: >
+      Gets the best version, its scores, the last notes and one question:
+      keep going, accept, or change the brief. Sent once, through Linear To Review.
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] Product design loop ran out of rounds. Best version, scores and last notes are in Agent Loops. Keep going, accept, or change the brief?"
+
+  - id: sebastian_review
+    at: { col: 0, row: 5 }        # canvas position
+    label: Sebastian looks
+    mode: human
+    actor: Sebastian
+    does: >
+      Sees the passing version as a Wonder link and an HTML preview beside the
+      reference. Approves it or sends notes, which count as a new round.
+    run:
+      target: buzz
+      action: post
+      channel: 53e393fa-75d4-4ab8-b7a2-d9eaa4a18b31
+      text: "[Agent Loops] A design passed both gates and is ready for you to look at in Agent Loops."
+
+  - id: handoff
+    at: { col: 0, row: 6 }        # canvas position
+    label: On to micro-interactions
+    mode: control
+    actor: plain code
+    does: Marks the artboard approved and starts step 4 of ship-a-feature.
+
+edges:
+  - { from: brief, to: make }
+  - { from: make, to: rules_gate }
+  - { from: rules_gate, to: tatem_gate, when: "pass and inbox screen" }
+  - { from: rules_gate, to: better_design_gate, when: "pass and not an inbox screen" }
+  - { from: tatem_gate, to: better_design_gate, when: "verdict on Tatem" }
+  - { from: tatem_gate, to: notes, when: "verdict partly or off" }
+  - { from: rules_gate, to: notes, when: fail }
+  - { from: better_design_gate, to: taste_gate, when: pass }
+  - { from: better_design_gate, to: notes, when: fail }
+  - { from: taste_gate, to: sebastian_review, when: "score >= 9" }
+  - { from: taste_gate, to: notes, when: "score < 9" }
+  - { from: taste_gate, to: final_mile, when: "plateau: score < 9 for 3 rounds" }
+  - { from: final_mile, to: rules_gate, loop: true }
+  - { from: notes, to: round_check }
+  - { from: round_check, to: make, when: rounds left, loop: true }
+  - { from: round_check, to: escalate, when: out of rounds }
+  - { from: sebastian_review, to: handoff, when: approved }
+  - { from: sebastian_review, to: notes, when: has notes, loop: true }
+  - { from: escalate, to: make, when: keep going, loop: true }
+  - { from: escalate, to: handoff, when: accepted }

@@ -1,0 +1,827 @@
+{
+ "schema_version": 1,
+ "note": "Routing index for the designer. Open only what the current decision needs. Paths are from the repo root.",
+ "items": [
+  {
+   "id": "D01",
+   "need": "Establish the objects before arranging screens",
+   "keywords": [
+    "objects",
+    "nouns",
+    "model",
+    "relationships",
+    "states",
+    "naming",
+    "vocabulary",
+    "conceptual"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D01"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D02",
+   "need": "Make an action's consequence readable",
+   "keywords": [
+    "consequence",
+    "preview",
+    "predict",
+    "effect",
+    "schedule",
+    "next",
+    "occurrence",
+    "configuration"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D02"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D03",
+   "need": "Keep system states honest",
+   "keywords": [
+    "honest",
+    "states",
+    "pending",
+    "recorded",
+    "failed",
+    "completed",
+    "unknown",
+    "truth",
+    "status",
+    "timeout",
+    "save",
+    "saved",
+    "fail",
+    "error",
+    "network",
+    "offline",
+    "dropped",
+    "lost",
+    "retry",
+    "loading",
+    "draft",
+    "unsaved"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D03"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D04",
+   "need": "Match protection to consequence",
+   "keywords": [
+    "destructive",
+    "delete",
+    "confirm",
+    "confirmation",
+    "undo",
+    "reversible",
+    "protection",
+    "permission",
+    "remove",
+    "irreversible",
+    "wipe",
+    "discard",
+    "warning"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D04"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D05",
+   "need": "Remove effort before removing controls",
+   "keywords": [
+    "crowded",
+    "complicated",
+    "simplify",
+    "reduce",
+    "effort",
+    "remove",
+    "hide",
+    "disclosure",
+    "density",
+    "dense",
+    "table",
+    "rows",
+    "columns",
+    "compact",
+    "clutter",
+    "many",
+    "controls"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D05"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D06",
+   "need": "Repair hierarchy before adding decoration",
+   "keywords": [
+    "hierarchy",
+    "flat",
+    "busy",
+    "scan",
+    "grouping",
+    "alignment",
+    "spacing",
+    "decoration",
+    "primary",
+    "button",
+    "emphasis",
+    "prominent",
+    "weight",
+    "secondary",
+    "focal",
+    "attention"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D06"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D07",
+   "need": "Choose type for its reading job",
+   "keywords": [
+    "typography",
+    "type",
+    "font",
+    "size",
+    "line",
+    "length",
+    "numbers",
+    "tabular",
+    "reading",
+    "legible",
+    "headline",
+    "heading"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D07"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D08",
+   "need": "Carry meaning beyond color",
+   "keywords": [
+    "color",
+    "status",
+    "contrast",
+    "muted",
+    "meaning",
+    "redundant",
+    "cue",
+    "held",
+    "sent",
+    "red",
+    "green",
+    "amber",
+    "badge"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D08"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D09",
+   "need": "Judge the hundredth use as well as the first",
+   "keywords": [
+    "frequency",
+    "repeated",
+    "daily",
+    "hundredth",
+    "novelty",
+    "delight",
+    "routine",
+    "first",
+    "visit",
+    "onboarding",
+    "shortcut",
+    "power",
+    "expert",
+    "speed"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D09"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D10",
+   "need": "Keep input in charge of motion",
+   "keywords": [
+    "motion",
+    "animation",
+    "transition",
+    "gesture",
+    "interrupt",
+    "easing",
+    "duration",
+    "animate",
+    "move",
+    "hover",
+    "spring",
+    "reveal"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D10"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D11",
+   "need": "Treat accessible operation as part of completion",
+   "keywords": [
+    "accessibility",
+    "keyboard",
+    "focus",
+    "names",
+    "semantics",
+    "screen",
+    "reader"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D11"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D12",
+   "need": "Test content that real users can produce",
+   "keywords": [
+    "content",
+    "stress",
+    "long",
+    "empty",
+    "one",
+    "many",
+    "data",
+    "extremes",
+    "fixtures",
+    "truncate",
+    "overflow",
+    "name",
+    "zero"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D12"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D13",
+   "need": "Repair the shared owner",
+   "keywords": [
+    "shared",
+    "component",
+    "token",
+    "repeated",
+    "defect",
+    "abstraction",
+    "inconsistent",
+    "everywhere",
+    "duplicate"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D13"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D14",
+   "need": "Keep taste attached to its scope",
+   "keywords": [
+    "taste",
+    "preference",
+    "reference",
+    "scope",
+    "correction",
+    "memory"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D14"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D15",
+   "need": "Transfer the mechanism from an example",
+   "keywords": [
+    "reference",
+    "example",
+    "transfer",
+    "mechanism",
+    "copy",
+    "study"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D15"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D16",
+   "need": "Match each verdict to evidence actually inspected",
+   "keywords": [
+    "verdict",
+    "evidence",
+    "review",
+    "claim",
+    "complete",
+    "done",
+    "inspected"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D16"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D17",
+   "need": "Compare alternatives that test a decision",
+   "keywords": [
+    "alternatives",
+    "variants",
+    "directions",
+    "explore",
+    "compare",
+    "options",
+    "three",
+    "two",
+    "versions",
+    "concept"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D17"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "D18",
+   "need": "Preserve the reason and limits of a borrowed rule",
+   "keywords": [
+    "rule",
+    "number",
+    "heuristic",
+    "law",
+    "source",
+    "borrowed",
+    "exception"
+   ],
+   "open": [
+    "agents/product-designer/knowledge/DECISION_CARDS.md#D18"
+   ],
+   "kind": "decision card"
+  },
+  {
+   "id": "S-orient",
+   "need": "Frame an open product question before designing",
+   "keywords": [
+    "orient",
+    "brief",
+    "problem",
+    "unknowns",
+    "framing",
+    "start"
+   ],
+   "open": [
+    "skills/layers-orient/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-model",
+   "need": "Define objects, actions and states",
+   "keywords": [
+    "objects",
+    "conceptual",
+    "model",
+    "nouns",
+    "states",
+    "lifecycle"
+   ],
+   "open": [
+    "skills/layers-conceptual-model/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-flow",
+   "need": "Shape the task flow and its failure paths",
+   "keywords": [
+    "flow",
+    "steps",
+    "navigation",
+    "failure",
+    "recovery",
+    "sequence",
+    "network",
+    "dropped",
+    "retry",
+    "offline",
+    "wizard",
+    "step"
+   ],
+   "open": [
+    "skills/layers-interaction-flow/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-surface",
+   "need": "Decide what goes on the surface",
+   "keywords": [
+    "surface",
+    "screen",
+    "layout",
+    "content",
+    "placement",
+    "hero",
+    "section",
+    "landing",
+    "page",
+    "above",
+    "fold",
+    "dense",
+    "table"
+   ],
+   "open": [
+    "skills/layers-surface/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-review",
+   "need": "Review a whole screen across domains",
+   "keywords": [
+    "review",
+    "audit",
+    "critique",
+    "screen",
+    "ranked",
+    "report"
+   ],
+   "open": [
+    "skills/better-interface/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-ui",
+   "need": "Polish surfaces, radius, alignment, shadows, icons",
+   "keywords": [
+    "radius",
+    "shadow",
+    "border",
+    "alignment",
+    "icon",
+    "polish",
+    "surface",
+    "button",
+    "primary"
+   ],
+   "open": [
+    "skills/better-ui/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-color",
+   "need": "Build or check a color system",
+   "keywords": [
+    "color",
+    "palette",
+    "tokens",
+    "contrast",
+    "oklch"
+   ],
+   "open": [
+    "skills/better-colors/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-type",
+   "need": "Set and review typography",
+   "keywords": [
+    "typography",
+    "type",
+    "scale",
+    "wrapping",
+    "truncation",
+    "numerals"
+   ],
+   "open": [
+    "skills/better-typography/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-layout",
+   "need": "Grouping, alignment and responsive structure",
+   "keywords": [
+    "layout",
+    "grouping",
+    "alignment",
+    "responsive",
+    "resize",
+    "mobile",
+    "narrow",
+    "breakpoint",
+    "width",
+    "columns",
+    "grid",
+    "dense",
+    "table",
+    "spacing"
+   ],
+   "open": [
+    "skills/better-layout/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-writing",
+   "need": "Interface copy: labels, errors, empty states",
+   "keywords": [
+    "copy",
+    "labels",
+    "errors",
+    "empty",
+    "confirmation",
+    "writing",
+    "words",
+    "message",
+    "wording",
+    "label",
+    "name",
+    "button",
+    "text",
+    "microcopy",
+    "headline"
+   ],
+   "open": [
+    "skills/better-writing/SKILL.md",
+    "agents/product-designer/SOUL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-a11y",
+   "need": "Keyboard, focus, names and announcements",
+   "keywords": [
+    "accessibility",
+    "keyboard",
+    "focus",
+    "aria",
+    "screen",
+    "reader"
+   ],
+   "open": [
+    "skills/better-accessibility/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-motion",
+   "need": "Decide whether and how something moves",
+   "keywords": [
+    "motion",
+    "animation",
+    "easing",
+    "duration",
+    "transition",
+    "animate",
+    "move",
+    "hover",
+    "spring",
+    "reveal"
+   ],
+   "open": [
+    "skills/emil-design-eng/SKILL.md",
+    "skills/review-animations/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-stress",
+   "need": "Stress a screen with hard content",
+   "keywords": [
+    "stress",
+    "break",
+    "long",
+    "empty",
+    "many",
+    "content",
+    "fixtures"
+   ],
+   "open": [
+    "skills/break-ui/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-states",
+   "need": "Render every state of a component",
+   "keywords": [
+    "states",
+    "switcher",
+    "loading",
+    "error",
+    "empty",
+    "fail",
+    "save",
+    "retry",
+    "network"
+   ],
+   "open": [
+    "skills/state-machine/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-variants",
+   "need": "Explore alternatives",
+   "keywords": [
+    "variants",
+    "alternatives",
+    "directions",
+    "explore"
+   ],
+   "open": [
+    "skills/variant/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-taste",
+   "need": "Record a correction from Sebastian",
+   "keywords": [
+    "taste",
+    "correction",
+    "preference",
+    "learn",
+    "memory"
+   ],
+   "open": [
+    "skills/learn-taste/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "S-inbox",
+   "need": "Check an inbox screen against Tatem",
+   "keywords": [
+    "inbox",
+    "tatem",
+    "palomar",
+    "list",
+    "thread",
+    "split",
+    "pane",
+    "mail",
+    "message"
+   ],
+   "open": [
+    "skills/tatem-check/SKILL.md"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "C-copy",
+   "need": "Check product copy for claims and tone",
+   "keywords": [
+    "claim",
+    "words",
+    "copy",
+    "banned",
+    "exclamation"
+   ],
+   "open": [
+    "agents/product-designer/checks/gates/copy_gate.py"
+   ],
+   "kind": "check"
+  },
+  {
+   "id": "C-render",
+   "need": "Measure the render",
+   "keywords": [
+    "contrast",
+    "text",
+    "size",
+    "hit",
+    "area",
+    "overflow",
+    "render",
+    "measure",
+    "mobile",
+    "zoom",
+    "width",
+    "overlap",
+    "clipped"
+   ],
+   "open": [
+    "agents/product-designer/checks/gates/render_gate.mjs"
+   ],
+   "kind": "check"
+  },
+  {
+   "id": "C-interact",
+   "need": "Operate a flow and record what changed",
+   "keywords": [
+    "interaction",
+    "operate",
+    "click",
+    "keyboard",
+    "focus",
+    "observe"
+   ],
+   "open": [
+    "agents/product-designer/checks/gates/interact.mjs"
+   ],
+   "kind": "check"
+  },
+  {
+   "id": "C-model",
+   "need": "Check a flow's state model exhaustively",
+   "keywords": [
+    "state",
+    "machine",
+    "model",
+    "dead",
+    "end",
+    "unreachable",
+    "timeout"
+   ],
+   "open": [
+    "agents/product-designer/checks/state_model_check.py"
+   ],
+   "kind": "check"
+  },
+  {
+   "id": "C-sidecar",
+   "need": "Quality check before presenting",
+   "keywords": [
+    "sidecar",
+    "score",
+    "quality",
+    "check",
+    "present",
+    "rules"
+   ],
+   "open": [
+    "agents/product-designer/checks/sidecar.py",
+    "agents/product-designer/checks/SIDECAR.md"
+   ],
+   "kind": "check"
+  },
+  {
+   "id": "P-context",
+   "need": "Which reference governs this surface",
+   "keywords": [
+    "reference",
+    "authority",
+    "tatem",
+    "ego",
+    "website",
+    "inbox",
+    "lock",
+    "marketing",
+    "hero",
+    "landing",
+    "homepage",
+    "site"
+   ],
+   "open": [
+    "agents/product-designer/PROJECT_CONTEXT.md",
+    "agents/product-designer/MEMORY.md"
+   ],
+   "kind": "project"
+  },
+  {
+   "id": "P-stack",
+   "need": "What to build with",
+   "keywords": [
+    "stack",
+    "language",
+    "framework",
+    "library",
+    "react",
+    "tailwind"
+   ],
+   "open": [
+    "agents/product-designer/STACK.md"
+   ],
+   "kind": "project"
+  }
+ ]
+}

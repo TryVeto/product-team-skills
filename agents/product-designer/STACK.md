@@ -7,7 +7,7 @@ Proposal, 2026-11-27. The product choices match what the Palomar design file alr
 ## What to build with
 
 - **Language:** TypeScript, strict mode, for anything that renders or ships. Types are the cheapest check there is, and tokens become a closed type.
-- **Interface:** React.
+- **Interface:** React for the shipped product. Effect UI for interactive prototypes and for new stateful screens, starting with the Palomar calendar. Pin each Effect UI snapshot by commit, never `@main`, and record the commit beside the prototype. (Accepted by Sebastian 2026-11-28: "why not now? i want to use it as soon as we can.")
 - **Styling:** Tailwind v4, with tokens as CSS variables named by purpose. Colors written in OKLCH.
 - **Components:** shadcn components in the repo, restyled to the kit. Never used as shipped.
 - **Motion:** CSS transitions for interactions; the Motion library only for sequences CSS cannot do.
@@ -30,7 +30,6 @@ Proposal, 2026-11-27. The product choices match what the Palomar design file alr
 
 ## On the watch list, not adopted
 
-- **Effect UI.** Announced this week. The repo already uses Effect for logic, so it is a natural candidate for stateful screens, where explicit state transitions fit our rule that every state is designed. A library days old does not go under a product. Revisit after a release cycle, with a spike on one screen.
 
 ## Why being opinionated is free here
 

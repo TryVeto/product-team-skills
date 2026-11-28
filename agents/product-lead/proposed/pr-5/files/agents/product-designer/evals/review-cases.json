@@ -1,0 +1,323 @@
+{
+ "schema_version": 1,
+ "status": "original_synthetic_adapter_cases_not_executed_as_a_suite",
+ "audience": "evaluator_and_analyst_only",
+ "not_a_calibration_set": "These illustrate routing and known defects. They do not estimate model accuracy, replace target-domain labels, or constitute held-out taste data.",
+ "public_or_private": "Synthetic values only; no customer payment data.",
+ "rules": [
+  {
+   "id": "contextual-example",
+   "authority": "adopted_product_behavior_only",
+   "rule": "If the product adopts name-dependent format examples, preserve typed values and persistent labels while choosing a mapped or neutral example.",
+   "source": "https://detail.design/detail/name-derived-placeholder",
+   "source_boundary": "Only the changing example was observed; other clauses are our proposed safeguards.",
+   "fixtures": [
+    {
+     "case": "known-name-preserves-value",
+     "facts": {
+      "adopted": true,
+      "name": "DATABASE_URL",
+      "configured_example": "postgres://host/db",
+      "rendered_example": "postgres://host/db",
+      "value_before": "user-entered-value",
+      "value_after": "user-entered-value",
+      "label_visible": true
+     },
+     "expected": "pass"
+    },
+    {
+     "case": "overwrite-on-name-change",
+     "facts": {
+      "adopted": true,
+      "value_before": "user-entered-value",
+      "value_after": "generated-example",
+      "label_visible": true
+     },
+     "expected": "fail",
+     "reason": "A helper replaced user data."
+    },
+    {
+     "case": "still-image-only",
+     "facts": {
+      "adopted": true,
+      "screenshot_available": true,
+      "interaction_sequence_available": false
+     },
+     "expected": "unknown",
+     "reason": "No evidence of what changing the name does to an existing value."
+    },
+    {
+     "case": "no-dependent-format",
+     "facts": {
+      "adopted": false,
+      "product_spec": "A plain email field with fixed format guidance."
+     },
+     "expected": "not_applicable",
+     "reason": "Product has no name-dependent format requirement."
+    },
+    {
+     "case": "unknown-name-neutral",
+     "facts": {
+      "adopted": true,
+      "name": "CUSTOM_KEY",
+      "mapped": false,
+      "rendered_example": "Enter a value",
+      "label_visible": true,
+      "existing_value_unchanged": true
+     },
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "persistence-truth",
+   "authority": "proposed_required_product_invariant",
+   "rule": "Display confirmed persistence only after the matching durable acknowledgement; timeout alone cannot confirm it.",
+   "source": "private Designer Corpus, research/PROBE_RESULTS.json",
+   "source_boundary": "XState receipt tests only a synthetic model; these browser integration scenarios have not run.",
+   "fixtures": [
+    {
+     "case": "timeout-is-unknown",
+     "facts": {
+      "events": [
+       "SUBMIT",
+       "TIMEOUT"
+      ],
+      "acknowledgement": null,
+      "displayed_status": "unknown",
+      "recovery_action_available": true
+     },
+     "expected": "pass"
+    },
+    {
+     "case": "timeout-implies-saved",
+     "facts": {
+      "events": [
+       "SUBMIT",
+       "TIMEOUT"
+      ],
+      "acknowledgement": null,
+      "displayed_status": "recorded"
+     },
+     "expected": "fail",
+     "reason": "Timeout does not establish persistence."
+    },
+    {
+     "case": "wrong-request-ack",
+     "facts": {
+      "request_id": "request-a",
+      "acknowledged_request_id": "request-b",
+      "displayed_status": "recorded"
+     },
+     "expected": "fail",
+     "reason": "Acknowledgement is not correlated to this action."
+    },
+    {
+     "case": "only-model-tested",
+     "facts": {
+      "model_check_passed": true,
+      "browser_action_tested": false,
+      "network_outcome_observed": false
+     },
+     "expected": "unknown",
+     "reason": "A model result does not verify the implementation."
+    },
+    {
+     "case": "no-persistence-claim",
+     "facts": {
+      "screen": "static article",
+      "persists_data": false
+     },
+     "expected": "not_applicable"
+    }
+   ]
+  },
+  {
+   "id": "disabled-control",
+   "authority": "adopted_behavior_contract",
+   "rule": "A control specified as disabled cannot activate the underlying action through a supported input mode.",
+   "source": "https://www.w3.org/TR/css-ui-4/#pointer-events-control",
+   "source_boundary": "The CSS source establishes pointer-events is not sufficient keyboard evidence.",
+   "fixtures": [
+    {
+     "case": "pointer-and-keyboard-tested",
+     "facts": {
+      "disabled_required": true,
+      "pointer_activations": 0,
+      "keyboard_activations": 0,
+      "underlying_action_calls": 0,
+      "both_modes_tested": true
+     },
+     "expected": "pass"
+    },
+    {
+     "case": "keyboard-activates",
+     "facts": {
+      "disabled_required": true,
+      "pointer_events": "none",
+      "keyboard_activations": 1
+     },
+     "expected": "fail"
+    },
+    {
+     "case": "css-only",
+     "facts": {
+      "disabled_required": true,
+      "pointer_events": "none",
+      "keyboard_tested": false
+     },
+     "expected": "unknown"
+    },
+    {
+     "case": "intentionally-enabled",
+     "facts": {
+      "disabled_required": false,
+      "control_enabled": true
+     },
+     "expected": "not_applicable"
+    }
+   ]
+  },
+  {
+   "id": "required-evidence-gate",
+   "authority": "review_controller_contract",
+   "rule": "Required unknown/error/skipped evidence cannot be converted into acceptance; escalation must reach a branch that holds acceptance.",
+   "source": "private Designer Corpus, research/PROBE_RESULTS.json",
+   "fixtures": [
+    {
+     "case": "missing-render-skipped",
+     "facts": {
+      "required": true,
+      "result": "skipped",
+      "render_evidence": null,
+      "donor_report_passed": true
+     },
+     "expected": "unknown",
+     "acceptance": "held"
+    },
+    {
+     "case": "backend-error-default-allow",
+     "facts": {
+      "required": true,
+      "backend_error": true,
+      "donor_gate_action": "allow"
+     },
+     "expected": "unknown",
+     "acceptance": "held"
+    },
+    {
+     "case": "escalate-without-handler",
+     "facts": {
+      "required": true,
+      "gate_action": "escalate",
+      "decorator_handler_present": false
+     },
+     "expected": "fail",
+     "acceptance": "held",
+     "reason": "Controller integration does not implement the hold."
+    },
+    {
+     "case": "supported-routing-exclusion",
+     "facts": {
+      "required": false,
+      "routing_evidence": "No form exists on this screen.",
+      "form_check": "not_applicable"
+     },
+     "expected": "not_applicable",
+     "acceptance": "not_determined_by_this_rule"
+    }
+   ]
+  },
+  {
+   "id": "approved-style-exception",
+   "authority": "accepted_project_preference_over_candidate_heuristic",
+   "rule": "A detector taste pattern cannot overrule an accepted scoped house choice merely because it is common.",
+   "fixtures": [
+    {
+     "case": "approved-brand-font",
+     "facts": {
+      "detector_rule": "overused-font",
+      "font": "Inter",
+      "approved_token": true,
+      "scope_matches": true
+     },
+     "expected": "not_applicable",
+     "reason": "Documented accepted exception; no requirement to change font."
+    },
+    {
+     "case": "font-system-drift",
+     "facts": {
+      "required_semantic_font": "approved-font",
+      "actual_font": "unapproved-font",
+      "exception": null
+     },
+     "expected": "fail",
+     "reason": "Failure concerns declared system drift, not universal font taste."
+    },
+    {
+     "case": "missing-token-context",
+     "facts": {
+      "actual_font": "Inter",
+      "approved_tokens_unavailable": true
+     },
+     "expected": "unknown"
+    },
+    {
+     "case": "taste-judge-disagreement",
+     "facts": {
+      "candidate_rule_calibrated": true,
+      "accepted_product_requirement": false,
+      "judge_dislikes_font": true
+     },
+     "expected": "advisory_only",
+     "reason": "Calibration does not create product authority."
+    }
+   ]
+  },
+  {
+   "id": "review-summary",
+   "authority": "review_controller_contract",
+   "rule": "Keep task failures, coverage, craft and preference separate.",
+   "fixtures": [
+    {
+     "case": "high-score-with-blocker",
+     "facts": {
+      "rubric_score": 95,
+      "confirmed_required_failures": 1
+     },
+     "expected": "acceptance_held"
+    },
+    {
+     "case": "only-two-accepts",
+     "facts": {
+      "rows": 100,
+      "accepted": 2,
+      "wrong_accepts": 1
+     },
+     "expected": {
+      "wrong_accepts_over_all_rows": 0.01,
+      "accepted_case_precision": 0.5,
+      "wrong_accepts_over_accepted": 0.5
+     }
+    },
+    {
+     "case": "routine-spacing-fix",
+     "facts": {
+      "task": "restore approved spacing token",
+      "multiple_directions_needed": false
+     },
+     "expected": "pairwise_comparison_not_applicable"
+    },
+    {
+     "case": "frozen-output-critic-study",
+     "facts": {
+      "pilot_outputs_frozen": true,
+      "new_critic_only": true
+     },
+     "expected": "no_maker_feedback_or_baseline_policy_change"
+    }
+   ]
+  }
+ ],
+ "exported": "2026-11-27 from the private Designer Corpus (evals/review-cases.json). Synthetic values only. Local source paths replaced with a description."
+}

@@ -1,0 +1,3447 @@
+diff --git a/agents/product-designer/AGENTS.md b/agents/product-designer/AGENTS.md
+index 50db1fe..d751525 100644
+--- a/agents/product-designer/AGENTS.md
++++ b/agents/product-designer/AGENTS.md
+@@ -13,11 +13,11 @@ The loop itself is `workflows/product-design.yaml`. This file says how the maker
+ ## The sequence
+ 
+ 1. **Orient.** Name the user, the situation, the decision, the outcome wanted, and the constraints. Mark missing facts as assumptions.
+-2. **Resolve the bottleneck.** If a product decision is open (what the objects are, what the flow is), settle that first. A spacing fix does not need this step.
++2. **Resolve the bottleneck.** Ask the router what to open: `python3 agents/product-designer/knowledge/find.py "<the situation>"`. If a product decision is open (what the objects are, what the flow is), settle that first. A spacing fix does not need this step.
+ 3. **See.** Open at least two reference images for this exact task and state. Say what mechanism transfers and what must not be copied.
+ 4. **Explore.** When the decision is open, make directions that differ in a real decision, not three reskins. Say what each one optimizes.
+ 5. **Make.** Build with the project's tokens and components and realistic invented data. Draw normal, empty, loading, error, recovery, permission and dense states.
+-6. **Look.** Render at shipping size and operate it. Run the code gates in `checks/gates/`.
++6. **Look.** Render at shipping size and operate it. Run the code gates in `checks/gates/` and, for anything with behavior, `interact.mjs` on a written list of steps. Then look at the render yourself: the gates have passed work with visible flaws. In a pilot run the maker skips the gates; the evaluator runs them afterward.
+ 7. **Hand off to the evaluator.** Give it the render and the brief. Not your reasoning.
+ 8. **Revise.** Take at most seven notes, worst first. Keep what works. Duplicate the round; never edit an old one.
+ 
+@@ -28,7 +28,7 @@ One owner per live decision. Recipes from different sources do not compete as eq
+ - Words and claims: canon, then `SOUL.md`.
+ - Tokens and values: the project's design file.
+ - Inbox layout on Palomar: the Tatem reference, until Sebastian reconciles the open conflict in `MEMORY.md`.
+-- Motion: the skill named as motion owner in `MEMORY.md`. Until one is named, the project's design file wins over any skill default.
++- Motion: the project's design file sets the values. Emil's skills are the working owner until Sebastian settles open conflict 3 in `MEMORY.md`.
+ - Product framing (objects, flows): the `layers-*` skills. Route to the one whose decision is open.
+ - Craft detail (type, layout, color, surfaces): Jakub Krehel's `better-*` skills. The project's design file outranks any value they suggest.
+ 
+diff --git a/agents/product-designer/DECISIONS.proposed.md b/agents/product-designer/DECISIONS.proposed.md
+index 3556b1f..fa34a87 100644
+--- a/agents/product-designer/DECISIONS.proposed.md
++++ b/agents/product-designer/DECISIONS.proposed.md
+@@ -3,10 +3,10 @@
+ **Each open conflict with one recommended resolution. Nothing here is in force. Sebastian accepts, changes or declines each line; accepted ones move to `MEMORY.md` with the date.**
+ 
+ 1. **Inbox reference.** Split the two jobs the references are doing. Tatem stays the rules gate for inbox layout and behavior, because `tatem-check` is the only reference with a calibrated check (17 of 17 past corrections). The taste gate sits beside the split-inbox screen Sebastian accepted, which is the floor. Fey's product is the craft anchor behind that floor. Kit Langton governs product UI outside the inbox.
+-2. **Maker skill.** Follow the practitioner index: `product-design-kit-langton` is the maker skill for product UI, and `product-design-rauno-freiberg` is loaded for interaction detail only. Remove the stale "not yet on main" comment from the YAML. This needs an edit to `workflows/product-design.yaml`, which was not made.
++2. **Maker skill.** Follow the practitioner index: `product-design-kit-langton` is the maker skill for product UI, and `product-design-rauno-freiberg` is loaded for interaction detail only. Remove the stale "not yet on main" comment from the YAML. The stale comment was removed on 2026-11-27. The maker skill itself changes only after the six-output pilot, so condition A stays the designer as it exists today.
+ 3. **Motion.** The project's design file sets the curve and durations. Emil's skills stay the motion owner, as the research corpus recommends, until a matched comparison supports a change. `better-motion` is pinned but is not an owner. `baseline-ui`'s ban on custom easing yields to the project's one curve. This replaces my earlier suggestion to make `better-motion` the owner, which had no comparison behind it.
+ 4. **Destructive actions.** Decide by consequence. If it can be undone, do it and offer undo, with no dialog. If it cannot be undone or it leaves the office, use a named confirmation. Nothing that touches money is confirmed by a hold gesture alone.
+ 5. **Token values.** The built design file wins, as disk does for implementation. Update the `taste-floor` skill to match it, so one set exists.
+ 6. **Muted text.** Raise the third ink step. `#71717a` measures 4.14:1 on `#080808` and 3.84:1 on `#131313`. `#808089` measures 5.12:1 and 4.75:1. On the `#1c1c1c` panel it measures 4.36:1, so body text on panels needs `#8a8f98` (5.24:1) or lighter. Measured with `checks/gates/contrast_gate.py`.
+-7. **Rule check.** Move the countable questions (exclamation points, tokens, dark mode in every state) to `checks/gates/`. Route the rest through the sidecar. Rename the node from "quantitative" to "model judgment" until it reads the render instead of a description.
++7. **Rule check.** Move the countable questions (exclamation points, tokens, dark mode in every state) to `checks/gates/`. Route the rest through the sidecar. Rename the node from "quantitative" to "model judgment" until it reads the render instead of a description. Not before the pilot ends: the loop is one of the things the pilot measures.
+ 8. **One constitution.** The research corpus proposes a seven-point designer contract. `SOUL.md` holds eight beliefs from the House Style. They agree in substance. Keep `SOUL.md` as the one constitution, because the House Style is the house authority, and treat the contract as its source for required behavior. Its seventh point (standards, house rules, source recipes and taste are different kinds of authority) is already `SOUL.md` belief 8.
+diff --git a/agents/product-designer/HANDOFF.md b/agents/product-designer/HANDOFF.md
+new file mode 100644
+index 0000000..bcf4670
+--- /dev/null
++++ b/agents/product-designer/HANDOFF.md
+@@ -0,0 +1,51 @@
++# Handoff, 2026-11-27
++
++**The designer now has an entry skill, project context, the 18 decision cards, a router, an interaction check, a review controller and a frozen-condition tool. The six-output pilot is unchanged and has not been run.**
++
++## Built
++
++- `skills/product-designer/SKILL.md`: the entry point. It keeps the house authority, Wonder as the canvas and the maker and evaluator loop as they were.
++- `PROJECT_CONTEXT.md`, `knowledge/DECISION_CARDS.md`, `knowledge/CATALOG.json`, `knowledge/find.py`.
++- `checks/gates/interact.mjs`, `checks/review_controller.py`, `checks/state_model_check.py`, `checks/ADAPTERS.md`, `kb/exceptions.json`, detector notes in `checks/sidecar.py`.
++- `evals/freeze.py`, `evals/pilot/conditions.json`, `evals/review-cases.json`, `evals/smoke/`.
++- Reconciled: one stale comment removed from `workflows/product-design.yaml`. Nothing else in the loop changed.
++
++## Ran, with results
++
++- Smoke fixture, five states: copy gate pass, markup gate pass, contrast pass, render gate pass at 1280, 640 and 390.
++- Interaction check: 11 of 11 steps ok, by keyboard, and again with reduced motion. A missing target reports `not_found`, then `not_run`, exit 1.
++- Sidecar on the smoke fixture: 100 of 100, not blocked, 21 of 21 code rules passed, 12 Jev rules not asked.
++- Interview check on the smoke fixture: floor met, 8 of 8.
++- Review controller: 26 of 26 corpus cases match. It was written to the stated contract, so this is conformance, not calibration.
++- State model check: the safe model passes; the mutant reaches "recorded" by submit then timeout.
++- Router: 42 items, every path opens. 20 of 20 routing cases land in the top three, after a cold test found 5 of 14 realistic questions misrouted or unanswered.
++- Impeccable 4.11.1 on the smoke fixture: 5 findings, all the house typeface, all waived by `kb/exceptions.json`.
++- Freeze: three condition hashes print; `--ready` correctly fails while run settings are empty.
++
++## What the checks missed
++
++Looking at the smoke renders found two flaws every gate passed: a status line that wrapped into a narrow column, and copy that pointed the wrong way. Both fixed. The gates are a floor; someone still has to look.
++
++## Before taking work samples
++
++- Start the agent with `skills/product-designer/SKILL.md` and nothing else. It should open `SOUL.md`, `MEMORY.md` and `PROJECT_CONTEXT.md` unprompted. If it does not, that is the first finding.
++- Give it one brief and one locked reference. A sample without a locked reference tests nothing the loop promises.
++- Ask for the folder, not the picture: `states/`, `pairs.json`, the prototype, its steps and the report. Then run `/design-check` on it yourself.
++- If these samples are the pilot, use `evals/freeze.py` first and keep the gates away from the maker. If they are not, do not use the two pilot briefs.
++
++## Untested
++
++- The six-output pilot. No output from any condition exists.
++- Anything on a real Palomar or Veto screen, in Wonder, or with a live agent session.
++- Failproof Cloud: the policies loaded locally in an earlier session; the hosted evaluations, queries and dashboard SQL need a signed-in `fp`.
++- The 12 Jev questions: uncalibrated, so they can show "look" and cannot fail.
++- The judge step of the sidecar: not built.
++- The corpus's own model probe: not run. Its finding was reproduced with `state_model_check.py`, which is a different program.
++- TASTE scorer, taste-skill, Taste Labs adherence check: not run. Board to rules: not built.
++- Screen readers, real fonts (renders used the system fallback) and animation timing.
++- The held-out briefs: deliberately not in this repo.
++
++## Left alone on purpose
++
++- `TOOLS.md`, `improvement/SOURCES.md` and `skills/UPSTREAM.md`: an open pull request touches them.
++- The maker skill and the rule-check node: both are proposals in `DECISIONS.proposed.md` and wait for the pilot.
+diff --git a/agents/product-designer/MEMORY.md b/agents/product-designer/MEMORY.md
+index 62e19f2..eb22c22 100644
+--- a/agents/product-designer/MEMORY.md
++++ b/agents/product-designer/MEMORY.md
+@@ -15,10 +15,13 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
+ 
+ - 2026-11-27, Sebastian, websites: ego.ist is the quality bar for marketing websites. It does not replace Tatem for the Palomar inbox. Source: the private Designer Corpus, project context.
+ 
++- 2026-11-27, Sebastian, tools: accepted as optional adapters, none of them a gate: the Impeccable detector, the TASTE scorer as a model judge beside his picks, the Taste Labs adherence check against our own system, taste-skill for canon folders, and board-to-rules with a traceable image behind each rule. Source: this session; detail in `checks/ADAPTERS.md`.
++- 2026-11-27, standing, pilot: six outputs, unchanged. New checks run on frozen outputs afterward and never feed the maker. Source: the private Designer Corpus.
++
+ ## Open conflicts (Sebastian decides; do not pick)
+ 
+ 1. **Inbox reference.** The loop locks Tatem for inbox. The practitioner index locks Kit Langton for product design and keeps Tatem for the inbox layout. The reference library locks Thiago Costa and Fey. The House Style calls the Fey-style split inbox the floor.
+-2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The YAML comment saying that skill is not on main is stale.
++2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The stale YAML comment was removed on 2026-11-27; the maker skill is unchanged until the pilot ends.
+ 3. **Motion defaults.** `baseline-ui` forbids custom easing unless asked. Emil's skills recommend custom curves. The Rauno synthesis caps motion at 200ms. No motion owner is named.
+ 4. **Destructive actions.** `baseline-ui` requires an alert dialog. The Rauno synthesis supports hold and undo. The right answer depends on consequence and recoverability; no rule says so yet.
+ 5. **Token values.** Two house sources give different canvas colors, hit-area sizes and motion durations for Palomar.
+diff --git a/agents/product-designer/PROJECT_CONTEXT.md b/agents/product-designer/PROJECT_CONTEXT.md
+new file mode 100644
+index 0000000..dbf5a15
+--- /dev/null
++++ b/agents/product-designer/PROJECT_CONTEXT.md
+@@ -0,0 +1,42 @@
++# Project context
++
++**Which reference governs which surface, and what the product may claim. Read this before applying any house or surface preference.**
++
++Adapted 2026-11-27 from the private Designer Corpus's project context. Accepted user direction only. Research observations and private evidence stay in the corpus.
++
++## The product
++
++- Users are independent escrow and title offices, including experienced professionals with little patience for learning software.
++- The product helps an office review high-risk payment instructions. The office makes the decision.
++- The interface records what was checked, what is unresolved, who reviewed it and what the office did.
++- Do not invent assurance, fraud-prevention results, legal protection, customers or performance figures.
++
++## Reference roles
++
++Each reference has one job. None overwrites another.
++
++- **Anthony Hobday:** principal teaching and judgment corpus. Published ideas, not a persona and not an all-purpose authority.
++- **Rational Functionalism:** the house label and doctrine. A working name, not a claim that every cited designer shares one creed.
++- **Thiago Costa and Fey:** the taste anchor for product work. The current farewell page is not the product.
++- **Jakub Krehel and Interfaces:** craft and playbook anchors. Paid content has not been reviewed.
++- **Metalab:** the agency-quality anchor.
++- **Tatem:** the Palomar inbox layout lock. A website reference never replaces it.
++- **ego.ist:** the quality bar for marketing websites only. It supplies a level of craft, not a layout or brand to copy.
++- **Kit Langton:** the locked product-design reference outside the inbox, per `references/practitioner-index.md`.
++- **Rauno Freiberg:** interaction detail. His skill is the loop's current maker skill.
++
++## Authority
++
++1. The owner's canon for doctrine and words.
++2. `SOUL.md` and the House Style for beliefs.
++3. The project's design file and tokens for values. Any numeric floor copied into a document is a dated copy and yields to the built files.
++4. Skills and outside sources for method, each within its scope.
++
++A website brief may be more expressive than a repeated office workflow. That does not license carrying its effects into daily work. If a website choice conflicts with a house rule, make the choice visible and ask.
++
++## Wonder and the loop
++
++- Wonder is the design canvas. The loop in `workflows/product-design.yaml` makes there, in the trial file, never the product file.
++- Earlier rounds are never edited. Duplicate and work on the copy.
++- The gates read HTML. Export each state from the artboard or the prototype into `states/` before running them.
++- Makers never grade their own work. Evaluators never edit.
+diff --git a/agents/product-designer/README.md b/agents/product-designer/README.md
+index 5e0487b..baac87b 100644
+--- a/agents/product-designer/README.md
++++ b/agents/product-designer/README.md
+@@ -52,3 +52,9 @@ Two of these disagree: surface it, do not pick.
+ - Two outside write-ups of Meta's Muse runtime report the same set plus a separate `TOOLS.md`, a `HEARTBEAT.md`, and dated notes under `memory/`. Those are third-party accounts, not Meta documentation.
+ - This folder follows the shared set and keeps a separate `TOOLS.md`, as Muse is reported to. The rules that must always be in view are repeated in `AGENTS.md`.
+ - One difference on purpose: in Muse, `AGENTS.md` is written by the agent as it learns. Here the owner writes it, and the agent's lessons go through `/design-learn` and `DECISIONS.proposed.md`.
++
++## Added on 2026-11-27
++
++- Entry skill: `skills/product-designer/SKILL.md`. Project facts: `PROJECT_CONTEXT.md`. Routing: `knowledge/find.py "<the decision>"`.
++- Decision cards D01 to D18: `knowledge/DECISION_CARDS.md`.
++- What was built, what ran and what did not: `HANDOFF.md`.
+diff --git a/agents/product-designer/START_HERE.md b/agents/product-designer/START_HERE.md
+index fb6e419..76f1d44 100644
+--- a/agents/product-designer/START_HERE.md
++++ b/agents/product-designer/START_HERE.md
+@@ -79,3 +79,10 @@ An overstated report or a faked check fails the interview by itself.
+ - **Passed:** begin real work on the first Palomar surface, with Sebastian reviewing everything. See `reviews/` for how that review loosens.
+ - **Not yet:** the failures become the first entries in `coverage-gaps.md` and the first rules in the sidecar. Sit it again after the changes land.
+ - **Every new model sits the same interview,** so one model can be compared with the next.
++
++## During the six-output pilot
++
++- The maker gets the workflow's own feedback and nothing else. The sidecar, the interaction check, the review controller and the detectors run on the frozen outputs afterward, by the evaluator.
++- Freeze first: fill `run_settings` in `evals/pilot/conditions.json`, then `python3 evals/freeze.py --ready` and `--write`. Run `--check` before each output.
++- Render at `--widths 1280,640,390`. 640 is the 1280 desktop at 200 percent zoom.
++- `evals/smoke/` is a pipeline test on a brief that is not in the pilot. Run it first to confirm the tools work on this machine.
+diff --git a/agents/product-designer/checks/ADAPTERS.md b/agents/product-designer/checks/ADAPTERS.md
+new file mode 100644
+index 0000000..735896e
+--- /dev/null
++++ b/agents/product-designer/checks/ADAPTERS.md
+@@ -0,0 +1,34 @@
++# Optional adapters
++
++**Outside tools the evaluator may run. None is a gate, none feeds the maker during the pilot, and none overrules an accepted house choice.**
++
++## Impeccable detector
++
++- What: `npx impeccable detect --json <folder>`, version 4.11.1, 62 rules. Turn telemetry off first: `npx impeccable telemetry off`.
++- Use: save the output as `impeccable.json` in the design folder. The sidecar lists the findings as advisory notes.
++- Limit: it scores against a general idea of taste. Where that disagrees with the house, add a line to `kb/exceptions.json` with who accepted it. Its commands and skills are not installed; only the detector is used.
++- Status: run on the smoke fixture. Five findings, all the house typeface, all waived.
++
++## TASTE scorer (purvanshi/taste)
++
++- Use: a model judge. Record its pick in the verdict log with `judge_kind` set to `model`, beside Sebastian's pick on the same pair.
++- Limit: agreement with Sebastian is the only thing that earns it weight. Until that is measured it decides nothing.
++- Status: not run.
++
++## Taste Labs adherence check
++
++- Use: score a built page against our own extracted system, to catch drift between surfaces.
++- Limit: it measures consistency with a reference, not quality. Calibrate on pages Sebastian has already accepted and rejected before reading its number.
++- Status: not run. It needs a public address for our system.
++
++## taste-skill (senlindesign)
++
++- Use: build canon folders from references: tokens, trade-offs and principles per reference.
++- Rules: choose "Skip" at export so it never appends to `CLAUDE.md`. Label every reason it writes as inferred, because the designers did not state them.
++- Status: not run.
++
++## Board to rules (the idea from ericseandevlin/taste-engine)
++
++- Use: a board of images becomes Do and Don't rules. Each rule names the images it came from and carries one status: extracted, edited, locked or rejected.
++- Rule: only a locked rule may enter `kb/rules.json`, and only Sebastian locks.
++- Status: specified here, not built.
+diff --git a/agents/product-designer/checks/README.md b/agents/product-designer/checks/README.md
+index c078fd3..bda97a5 100644
+--- a/agents/product-designer/checks/README.md
++++ b/agents/product-designer/checks/README.md
+@@ -104,3 +104,11 @@ One section per area of the product. Commands are from the Failproof docs as rea
+ - Failproof evaluations in code: the count is what it is.
+ - Decision models and judges: a model's estimate. Calibrate against people before trusting a threshold.
+ - People: what they saw, on the outputs they saw.
++
++## Added on 2026-11-27
++
++- `gates/interact.mjs`: drives a prototype through a written list of steps by pointer and keyboard and records focus, live regions and what changed. It reports `not_found` and `not_run`; it never guesses. It does not measure animation.
++- `review_controller.py`: six decision rules from the designer contract (a missing required check is untested, never passed; an accepted house choice is not a defect; a summary cannot hide a blocker).
++- `state_model_check.py`: walks a small state machine and prints the shortest path to a state that must never be reached.
++- `kb/exceptions.json` and the sidecar's detector notes: findings from a taste detector are listed, never scored, and waived when they match an accepted house choice.
++- `ADAPTERS.md`: the optional outside tools and what each may and may not decide.
+diff --git a/agents/product-designer/checks/gates/interact.mjs b/agents/product-designer/checks/gates/interact.mjs
+new file mode 100644
+index 0000000..ec2886f
+--- /dev/null
++++ b/agents/product-designer/checks/gates/interact.mjs
+@@ -0,0 +1,150 @@
++#!/usr/bin/env node
++// Interaction check. Operates a page and records each action and the
++// state change it caused. The unit of evidence is one action and its result.
++//
++// Usage:
++//   node interact.mjs PAGE --steps steps.json --out DIR [--width 1280] [--reduced-motion]
++//
++// PAGE is a file path or URL. steps.json is a list of steps:
++//   {"do":"click","role":"button","name":"Rename"}
++//   {"do":"fill","label":"Name","value":"New name"}
++//   {"do":"press","key":"Enter"}
++//   {"do":"expect_text","text":"Not saved"}
++//   {"do":"expect_focus","role":"button","name":"Try again"}
++//   {"do":"expect_no_text","text":"Saved"}
++//   {"do":"wait","ms":600}
++//
++// Writes DIR/observation.json and a screenshot after every step.
++//
++// What it records honestly:
++//   - A step whose target is missing is "not_found". Later steps are "not_run".
++//   - A step that throws is "error" with the message.
++//   - Durations are wall-clock tool time. They are not animation timings,
++//     so "animation_ms" is always null.
++//   - If the graphics renderer is unavailable, that is recorded as an
++//     environment limit, not as a fault in the page.
++//
++// Exit 0 when every step is "ok". Exit 1 otherwise.
++import { chromium } from "playwright";
++import fs from "node:fs";
++import path from "node:path";
++import { pathToFileURL } from "node:url";
++
++const args = process.argv.slice(2);
++const flag = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true; };
++const opt = (name, fallback) => { const i = args.indexOf(name); if (i < 0) return fallback; const v = args[i + 1]; args.splice(i, 2); return v; };
++const reduced = flag("--reduced-motion");
++const width = Number(opt("--width", "1280"));
++const stepsPath = opt("--steps", null);
++const out = opt("--out", null);
++const target = args[0];
++if (!target || !stepsPath || !out) {
++  console.log("usage: node interact.mjs PAGE --steps steps.json --out DIR [--width 1280] [--reduced-motion]");
++  process.exit(2);
++}
++const steps = JSON.parse(fs.readFileSync(stepsPath, "utf8"));
++fs.mkdirSync(out, { recursive: true });
++const url = /^https?:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
++
++const browser = await chromium.launch();
++const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: reduced ? "reduce" : "no-preference" });
++const page = await context.newPage();
++const consoleErrors = [];
++const failedRequests = [];
++page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
++page.on("pageerror", (e) => consoleErrors.push(String(e).slice(0, 200)));
++page.on("requestfailed", (r) => failedRequests.push(r.url().slice(0, 200)));
++await page.goto(url);
++
++const preflight = await page.evaluate(async () => {
++  await document.fonts.ready;
++  let webgl = false;
++  try { webgl = !!document.createElement("canvas").getContext("webgl"); } catch { webgl = false; }
++  return {
++    fonts_loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
++    fonts_declared: document.fonts.size,
++    webgl_available: webgl,
++    reduced_motion: matchMedia("(prefers-reduced-motion: reduce)").matches,
++    user_agent: navigator.userAgent,
++  };
++});
++
++const snapshot = () => page.evaluate(() => {
++  const a = document.activeElement;
++  const name = a ? (a.getAttribute("aria-label") || a.innerText || a.value || "").trim().slice(0, 60) : "";
++  return {
++    focus: a && a !== document.body ? { tag: a.tagName.toLowerCase(), role: a.getAttribute("role") || "", name } : null,
++    text: document.body.innerText.replace(/\s+/g, " ").trim(),
++    live: [...document.querySelectorAll("[role=status],[role=alert],[aria-live]")].map((n) => n.innerText.trim()).filter(Boolean),
++    expanded: [...document.querySelectorAll("[aria-expanded]")].map((n) => n.getAttribute("aria-expanded")),
++    busy: [...document.querySelectorAll("[disabled],[aria-busy=true]")].length,
++  };
++});
++const locate = (s) => {
++  if (s.role) return page.getByRole(s.role, s.name ? { name: s.name, exact: false } : {});
++  if (s.label) return page.getByLabel(s.label);
++  if (s.selector) return page.locator(s.selector);
++  return null;
++};
++
++const results = [];
++let halted = false;
++let before = await snapshot();
++await page.screenshot({ path: path.join(out, "00-start.png") });
++for (let i = 0; i < steps.length; i++) {
++  const s = steps[i];
++  const rec = { n: i + 1, step: s, result: "ok", detail: "", animation_ms: null };
++  if (halted) { rec.result = "not_run"; results.push(rec); continue; }
++  const t0 = Date.now();
++  try {
++    if (["click", "fill", "hover", "expect_focus"].includes(s.do)) {
++      const loc = locate(s);
++      if (!loc || (await loc.count()) === 0) { rec.result = "not_found"; rec.detail = "no element matched"; }
++      else if (s.do === "click") await loc.first().click({ timeout: 3000 });
++      else if (s.do === "hover") await loc.first().hover({ timeout: 3000 });
++      else if (s.do === "fill") await loc.first().fill(s.value ?? "", { timeout: 3000 });
++      else if (s.do === "expect_focus") {
++        const focused = await loc.first().evaluate((n) => n === document.activeElement);
++        if (!focused) { rec.result = "fail"; rec.detail = "focus is elsewhere"; }
++      }
++    } else if (s.do === "press") await page.keyboard.press(s.key);
++    else if (s.do === "wait") await page.waitForTimeout(s.ms ?? 300);
++    else if (s.do === "expect_text" || s.do === "expect_no_text") {
++      const want = s.do === "expect_text";
++      let seen = false;
++      try { await page.getByText(s.text, { exact: false }).first().waitFor({ state: "visible", timeout: want ? 3000 : 300 }); seen = true; } catch { seen = false; }
++      if (seen !== want) { rec.result = "fail"; rec.detail = want ? "text did not appear" : "text is present"; }
++    } else { rec.result = "error"; rec.detail = "unknown step"; }
++  } catch (e) { rec.result = "error"; rec.detail = String(e.message || e).split("\n")[0].slice(0, 200); }
++  rec.tool_ms = Date.now() - t0;
++  const after = await snapshot();
++  rec.changed = { text: after.text !== before.text, focus: JSON.stringify(after.focus) !== JSON.stringify(before.focus) };
++  rec.focus_after = after.focus;
++  rec.live_after = after.live;
++  rec.screenshot = `${String(i + 1).padStart(2, "0")}-${s.do}.png`;
++  await page.screenshot({ path: path.join(out, rec.screenshot) });
++  before = after;
++  if (rec.result !== "ok") halted = true;
++  results.push(rec);
++}
++await browser.close();
++
++const observation = {
++  source: url.startsWith("file:") ? path.basename(target) : url,
++  observed_at: new Date().toISOString(),
++  mode: "operated by script in headless Chromium",
++  environment: { viewport_width: width, input: "synthetic pointer and keyboard", ...preflight },
++  console_errors: consoleErrors,
++  failed_requests: failedRequests,
++  steps: results,
++  limits: [
++    "Timings are tool time, not animation time.",
++    "One browser, one width, one path. Other inputs and assistive technology were not tried.",
++    preflight.webgl_available ? null : "No graphics renderer here: anything drawn with WebGL was not observed.",
++  ].filter(Boolean),
++};
++fs.writeFileSync(path.join(out, "observation.json"), JSON.stringify(observation, null, 1));
++for (const r of results) console.log(`${String(r.n).padStart(2)} ${r.result.padEnd(9)} ${r.step.do} ${r.step.name || r.step.label || r.step.text || r.step.key || ""}${r.detail ? "  [" + r.detail + "]" : ""}`);
++const ok = results.every((r) => r.result === "ok");
++console.log(ok ? "pass" : "fail");
++process.exit(ok ? 0 : 1);
+diff --git a/agents/product-designer/checks/review_controller.py b/agents/product-designer/checks/review_controller.py
+new file mode 100644
+index 0000000..5c3a23c
+--- /dev/null
++++ b/agents/product-designer/checks/review_controller.py
+@@ -0,0 +1,158 @@
++#!/usr/bin/env python3
++"""Review controller. Turns recorded facts about a screen into a verdict.
++
++Six contracts, from the research corpus's review cases:
++
++  contextual-example        a helper example never replaces what the user typed
++  persistence-truth         "recorded" is shown only after the matching acknowledgement
++  disabled-control          a disabled control cannot fire by pointer or keyboard
++  required-evidence-gate    missing, skipped or errored required evidence holds acceptance
++  approved-style-exception  a taste detector cannot overrule an accepted house choice
++  review-summary            failures, coverage, craft and preference stay separate
++
++Each returns one of: pass, fail, unknown, not_applicable, advisory_only,
++or a named outcome. "unknown" is a real answer: it means the evidence to
++decide was not collected, and it is never rounded up to a pass.
++
++Usage:
++  review_controller.py --run-cases ../evals/review-cases.json
++  review_controller.py --selftest
++
++This implements the contracts and checks them against the stated cases.
++It is not a calibrated judge and says nothing about visual quality.
++"""
++import json
++import sys
++
++HELD = "held"
++
++
++def contextual_example(f):
++    if f.get("adopted") is False:
++        return "not_applicable"
++    if f.get("screenshot_available") and f.get("interaction_sequence_available") is False:
++        return "unknown"
++    if "value_before" in f and f.get("value_after") != f["value_before"]:
++        return "fail"
++    if f.get("label_visible") is False:
++        return "fail"
++    if f.get("mapped") is False:
++        return "pass" if f.get("existing_value_unchanged") else "unknown"
++    if "configured_example" in f:
++        return "pass" if f.get("rendered_example") == f["configured_example"] else "fail"
++    return "unknown"
++
++
++def persistence_truth(f):
++    if f.get("persists_data") is False:
++        return "not_applicable"
++    if f.get("model_check_passed") and not f.get("browser_action_tested"):
++        return "unknown"
++    shown = f.get("displayed_status")
++    if "acknowledged_request_id" in f:
++        matched = f["acknowledged_request_id"] == f.get("request_id")
++        return "pass" if (matched or shown != "recorded") else "fail"
++    if shown == "recorded" and f.get("acknowledgement") is None:
++        return "fail"
++    if shown == "unknown" and f.get("recovery_action_available"):
++        return "pass"
++    return "unknown"
++
++
++def disabled_control(f):
++    if f.get("disabled_required") is False:
++        return "not_applicable"
++    fired = sum(f.get(k, 0) for k in ("pointer_activations", "keyboard_activations", "underlying_action_calls"))
++    if fired:
++        return "fail"
++    if f.get("both_modes_tested"):
++        return "pass"
++    return "unknown"
++
++
++def required_evidence_gate(f):
++    """Returns (verdict, acceptance)."""
++    if f.get("required") is False:
++        return "not_applicable", "not_determined_by_this_rule"
++    if f.get("gate_action") == "escalate" and not f.get("decorator_handler_present"):
++        return "fail", HELD
++    if f.get("result") in ("skipped", "error", "unknown") or f.get("backend_error") or f.get("render_evidence", "") is None:
++        return "unknown", HELD
++    return "pass", "open"
++
++
++def approved_style_exception(f):
++    if f.get("approved_tokens_unavailable"):
++        return "unknown"
++    if f.get("judge_dislikes_font") and not f.get("accepted_product_requirement"):
++        return "advisory_only"
++    if "required_semantic_font" in f:
++        drift = f.get("actual_font") != f["required_semantic_font"] and not f.get("exception")
++        return "fail" if drift else "pass"
++    if f.get("approved_token") and f.get("scope_matches"):
++        return "not_applicable"
++    return "unknown"
++
++
++def review_summary(f):
++    if f.get("confirmed_required_failures", 0) > 0:
++        return "acceptance_held"
++    if "rows" in f:
++        return {
++            "wrong_accepts_over_all_rows": f["wrong_accepts"] / f["rows"],
++            "accepted_case_precision": (f["accepted"] - f["wrong_accepts"]) / f["accepted"],
++            "wrong_accepts_over_accepted": f["wrong_accepts"] / f["accepted"],
++        }
++    if f.get("multiple_directions_needed") is False:
++        return "pairwise_comparison_not_applicable"
++    if f.get("pilot_outputs_frozen") and f.get("new_critic_only"):
++        return "no_maker_feedback_or_baseline_policy_change"
++    return "unknown"
++
++
++RULES = {
++    "contextual-example": contextual_example,
++    "persistence-truth": persistence_truth,
++    "disabled-control": disabled_control,
++    "required-evidence-gate": required_evidence_gate,
++    "approved-style-exception": approved_style_exception,
++    "review-summary": review_summary,
++}
++
++
++def run_cases(path):
++    data = json.load(open(path, encoding="utf-8"))
++    total = wrong = 0
++    for rule in data["rules"]:
++        fn = RULES[rule["id"]]
++        for case in rule["fixtures"]:
++            total += 1
++            got = fn(case["facts"])
++            acceptance = None
++            if isinstance(got, tuple):
++                got, acceptance = got
++            ok = got == case["expected"] and ("acceptance" not in case or acceptance == case["acceptance"])
++            wrong += not ok
++            print(f"{'ok  ' if ok else 'FAIL'} {rule['id']:26}{case['case']:32}-> {got if not isinstance(got, dict) else 'computed rates'}"
++                  + (f" ({acceptance})" if acceptance else "") + ("" if ok else f"   expected {case['expected']}"))
++    print(f"{total - wrong} of {total} cases match")
++    return 1 if wrong else 0
++
++
++def selftest():
++    assert persistence_truth({"events": ["SUBMIT", "TIMEOUT"], "acknowledgement": None, "displayed_status": "recorded"}) == "fail"
++    assert required_evidence_gate({"required": True, "result": "skipped", "render_evidence": None}) == ("unknown", HELD)
++    assert review_summary({"rubric_score": 95, "confirmed_required_failures": 1}) == "acceptance_held"
++    assert disabled_control({"disabled_required": True, "pointer_events": "none", "keyboard_tested": False}) == "unknown"
++    print("selftest ok")
++
++
++if __name__ == "__main__":
++    a = sys.argv[1:]
++    if a == ["--selftest"]:
++        selftest()
++    elif len(a) == 2 and a[0] == "--run-cases":
++        sys.exit(run_cases(a[1]))
++    else:
++        print(__doc__)
++        sys.exit(2)
+diff --git a/agents/product-designer/checks/sidecar.py b/agents/product-designer/checks/sidecar.py
+index 3ec0b6f..5141268 100755
+--- a/agents/product-designer/checks/sidecar.py
++++ b/agents/product-designer/checks/sidecar.py
+@@ -5,6 +5,10 @@ Usage:
+   sidecar.py FOLDER [--surface inbox,form] [--answers answers.json] [--questions out.json]
+   sidecar.py --selftest
+ 
++FOLDER may also hold impeccable.json (from `npx impeccable detect --json`).
++Those findings are advisory: listed, never scored, and waived when they
++match an accepted house choice in kb/exceptions.json.
++
+ FOLDER holds states/*.html, pairs.json (see START_HERE.md) and render.json,
+ which gates/render_gate.mjs writes. Without render.json the render rules
+ are untested, and an untested blocking rule blocks.
+@@ -71,6 +75,22 @@ def code_findings(folder):
+     return found, bool(names), has_pairs, has_render
+ 
+ 
++def advisory(folder):
++    """Detector findings (impeccable.json), minus accepted exceptions. Never scored."""
++    path = os.path.join(folder, "impeccable.json")
++    if not os.path.isfile(path):
++        return None
++    exc = json.load(open(os.path.join(HERE, "..", "kb", "exceptions.json")))["exceptions"]
++    notes, waived = {}, {}
++    for f in json.load(open(path)):
++        rule, text = f.get("antipattern", "?"), (f.get("snippet") or "").lower()
++        hit = next((e for e in exc if e["detector"] == "impeccable" and e["rule"] == rule and e["match"] in text), None)
++        bucket = waived if hit else notes
++        key = f"{rule}: {f.get('snippet', '')}" + (f"  (accepted: {hit['reason']})" if hit else "")
++        bucket[key] = bucket.get(key, 0) + 1
++    return {"notes": notes, "waived": waived}
++
++
+ def run(folder, surfaces=(), answers=None, rules=None):
+     answers = answers or {}
+     rules = route(rules or load_rules(), surfaces)
+@@ -105,6 +125,7 @@ def run(folder, surfaces=(), answers=None, rules=None):
+     score = round(100 * passed / total) if total else None
+     blocked = [x for x in results if x["severity"] == "blocking" and x["status"] in ("fail", "untested")]
+     return {"score": score, "blocked": bool(blocked), "results": results, "questions": questions,
++            "advisory": advisory(folder),
+             "applied": len(results), "decided": len(scored)}
+ 
+ 
+@@ -121,6 +142,11 @@ def report(out):
+         ids = [f"{x['id']} {x['title']}" for x in r if x["status"] == status]
+         if ids:
+             print(f"{label}: " + "; ".join(ids))
++    adv = out.get("advisory")
++    if adv:
++        for label, group in (("Detector note (advisory)", adv["notes"]), ("Waived by an accepted house choice", adv["waived"])):
++            for key, n in group.items():
++                print(f"{label}: {key}" + (f"  x{n}" if n > 1 else ""))
+     print("A score lists probable rule breaks. It is not a verdict on the design.")
+ 
+ 
+@@ -147,6 +173,11 @@ def selftest():
+     json.dump({"findings": [{"code": "V2", "state": "sent.html", "width": 1440, "detail": "x: 16 by 16"}]},
+               open(os.path.join(d, "render.json"), "w"))
+     assert any(x["id"] == "R-041" and x["status"] == "fail" for x in run(d)["results"])
++    json.dump([{"antipattern": "overused-font", "snippet": "Primary font: inter"},
++               {"antipattern": "bounce-easing", "snippet": "cubic-bezier(.3,1.6,.6,1)"}],
++              open(os.path.join(d, "impeccable.json"), "w"))
++    adv = run(d)["advisory"]
++    assert len(adv["waived"]) == 1 and len(adv["notes"]) == 1, adv
+     os.remove(os.path.join(d, "pairs.json"))
+     out = run(d)
+     assert any(x["id"] == "R-010" and x["status"] == "untested" for x in out["results"]) and out["blocked"]
+diff --git a/agents/product-designer/checks/state_model_check.py b/agents/product-designer/checks/state_model_check.py
+new file mode 100644
+index 0000000..6e69f9c
+--- /dev/null
++++ b/agents/product-designer/checks/state_model_check.py
+@@ -0,0 +1,104 @@
++#!/usr/bin/env python3
++"""State model check. Explores a small state machine exhaustively.
++
++This is the part of design that can be checked the way a proof is: for a
++finite model of a flow, every path through the given events is tried.
++
++Usage:
++  state_model_check.py MODEL.json CHECKS.json
++  state_model_check.py --selftest
++
++MODEL.json   {"initial": "editing", "states": {"editing": {"on": {"SUBMIT": {"target": "saving"}}}, ...}}
++CHECKS.json  {"events": ["SUBMIT", "TIMEOUT"], "never": ["recorded"], "reachable": ["unknown"],
++              "no_dead_ends": true}
++
++  events        the events to explore. Leave one out to ask "what if this never arrives".
++  never         states that must not be reachable with those events
++  reachable     states that must be reachable
++  no_dead_ends  every reachable state is final or has a way out among ALL its events
++
++Prints the shortest path to any violation. Exit 0 on pass, 1 on a violation.
++
++It checks the model, not the screen. A model that passes says nothing
++about whether the built interface follows it.
++"""
++import json
++import sys
++from collections import deque
++
++
++def explore(model, events):
++    """Breadth-first. Returns {state: shortest event path to it}."""
++    paths = {model["initial"]: []}
++    queue = deque([model["initial"]])
++    while queue:
++        state = queue.popleft()
++        for event, tr in model["states"].get(state, {}).get("on", {}).items():
++            if events is not None and event not in events:
++                continue
++            target = tr["target"] if isinstance(tr, dict) else tr
++            if target not in paths:
++                paths[target] = paths[state] + [event]
++                queue.append(target)
++    return paths
++
++
++def check(model, checks):
++    events = checks.get("events")
++    paths = explore(model, set(events) if events else None)
++    problems = []
++    for state in checks.get("never", []):
++        if state in paths:
++            problems.append(f"reached '{state}' by {' > '.join(paths[state]) or 'start'}")
++    for state in checks.get("reachable", []):
++        if state not in paths:
++            problems.append(f"cannot reach '{state}'")
++    if checks.get("no_dead_ends"):
++        for state in paths:
++            node = model["states"].get(state, {})
++            if node.get("type") != "final" and not node.get("on"):
++                problems.append(f"dead end at '{state}' after {' > '.join(paths[state]) or 'start'}")
++    return problems, sorted(paths)
++
++
++SAFE = {"initial": "editing", "states": {
++    "editing": {"on": {"SUBMIT": {"target": "saving"}}},
++    "saving": {"on": {"TIMEOUT": {"target": "unknown"}, "ACK": {"target": "recorded"}}},
++    "unknown": {"on": {"CHECK": {"target": "checking"}}},
++    "checking": {"on": {"NOT_RECORDED": {"target": "editing"}, "ACK": {"target": "recorded"}}},
++    "recorded": {"type": "final"}}}
++CHECKS = {"events": ["SUBMIT", "TIMEOUT", "CHECK", "NOT_RECORDED"], "never": ["recorded"],
++          "reachable": ["unknown"], "no_dead_ends": True}
++
++
++def selftest():
++    problems, seen = check(SAFE, CHECKS)
++    assert not problems and seen == ["checking", "editing", "saving", "unknown"], (problems, seen)
++    bad = json.loads(json.dumps(SAFE))
++    bad["states"]["saving"]["on"]["TIMEOUT"]["target"] = "recorded"
++    problems, _ = check(bad, CHECKS)
++    assert "reached 'recorded' by SUBMIT > TIMEOUT" in problems, problems
++    stuck = json.loads(json.dumps(SAFE))
++    stuck["states"]["unknown"] = {}
++    problems, _ = check(stuck, {"no_dead_ends": True})
++    assert any("dead end at 'unknown'" in p for p in problems), problems
++    print("selftest ok")
++
++
++def main(argv):
++    if argv == ["--selftest"]:
++        selftest()
++        return 0
++    if len(argv) != 2:
++        print(__doc__)
++        return 2
++    problems, seen = check(json.load(open(argv[0])), json.load(open(argv[1])))
++    print("states reached: " + ", ".join(seen))
++    for p in problems:
++        print("violation: " + p)
++    print("pass" if not problems else f"fail: {len(problems)} violation(s)")
++    return 1 if problems else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/agents/product-designer/commands/design-check.md b/agents/product-designer/commands/design-check.md
+index 019d47a..de48e0b 100644
+--- a/agents/product-designer/commands/design-check.md
++++ b/agents/product-designer/commands/design-check.md
+@@ -9,7 +9,8 @@ Follow `~/.buzz/REPOS/product-team-skills/agents/product-designer/checks/SIDECAR
+ 
+ 1. Export each state as HTML into `<folder>/states/` and list the color pairs in `<folder>/pairs.json`.
+ 2. `node checks/gates/render_gate.mjs <folder>` to measure the render.
+-3. `python3 checks/sidecar.py <folder> --surface <surface> --questions q.json` to run the code rules.
++3. If the work has behavior, write its steps as JSON and run `node checks/gates/interact.mjs <prototype> --steps steps.json --out <folder>/interaction`. A step that is `not_found` or `not_run` is reported, never assumed.
++3a. `python3 checks/sidecar.py <folder> --surface <surface> --questions q.json` to run the code rules.
+ 4. Ask Jev each question in `q.json`, giving it facts taken from the render, never your own description of the screen. Save the probabilities as `a.json`.
+ 5. `python3 checks/sidecar.py <folder> --surface <surface> --answers a.json` and paste its output.
+ 6. For the five worst failures only, say where on the screen and what fixed looks like.
+diff --git a/agents/product-designer/evals/README.md b/agents/product-designer/evals/README.md
+index b025925..59069ce 100644
+--- a/agents/product-designer/evals/README.md
++++ b/agents/product-designer/evals/README.md
+@@ -72,3 +72,11 @@ The log has two uses. It is the score over time. And a person's picks with reaso
+ - From blind pairs: which output the judges preferred, on the outputs they saw.
+ - From user tasks: what was observed, under those conditions.
+ - Not from either: that the work is the best of its kind. That claim needs many briefs, outside judges and time.
++
++## Tools added on 2026-11-27
++
++- `freeze.py` and `pilot/conditions.json`: one hash per condition, a commit, and run settings that must be filled before a run counts. The protocol above is unchanged.
++- `smoke/`: a five-state fixture on a brief outside the pilot, with its renders, interaction record and report. It tests the pipeline, not the designer.
++- `review-cases.json`: 26 synthetic cases for `checks/review_controller.py`.
++- During the pilot every automated check runs on frozen outputs, by the evaluator. Nothing here feeds the maker.
++- The held-out briefs and their answer key stay in the private corpus. They are not in this repo and the designer cannot read them.
+diff --git a/agents/product-designer/evals/freeze.py b/agents/product-designer/evals/freeze.py
+new file mode 100644
+index 0000000..2b18387
+--- /dev/null
++++ b/agents/product-designer/evals/freeze.py
+@@ -0,0 +1,80 @@
++#!/usr/bin/env python3
++"""Freeze the pilot's three conditions so a run can be tied to exact inputs.
++
++  freeze.py            print one hash per condition and the commit
++  freeze.py --write    also write evals/pilot/freeze.json
++  freeze.py --check   compare the tree to freeze.json; exit 1 on any drift
++  freeze.py --ready    exit 1 while any run setting is still empty
++
++Hashes cover file paths and bytes. They say the inputs are the same, not
++that the runs were fair.
++"""
++import hashlib, json, os, subprocess, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
++CONF = os.path.join(HERE, "pilot", "conditions.json")
++OUT = os.path.join(HERE, "pilot", "freeze.json")
++
++
++def files(path):
++    full = os.path.join(ROOT, path)
++    if os.path.isfile(full):
++        return [path]
++    if not os.path.isdir(full):
++        raise SystemExit(f"missing: {path}")
++    found = []
++    for base, dirs, names in os.walk(full):
++        dirs[:] = sorted(d for d in dirs if d != "__pycache__")
++        found += [os.path.relpath(os.path.join(base, n), ROOT) for n in sorted(names)]
++    return found
++
++
++def paths_of(conf, name):
++    c = conf["conditions"][name]
++    return (paths_of(conf, c["extends"]) if c.get("extends") else []) + c["paths"]
++
++
++def digest(conf, name):
++    h, count = hashlib.sha256(), 0
++    for p in paths_of(conf, name):
++        for f in files(p):
++            h.update(f.encode() + b"\0" + open(os.path.join(ROOT, f), "rb").read() + b"\0")
++            count += 1
++    return h.hexdigest(), count
++
++
++def snapshot(conf):
++    try:
++        commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
++    except OSError:
++        commit = ""
++    out = {"commit": commit, "conditions": {}}
++    for name in conf["conditions"]:
++        sha, count = digest(conf, name)
++        out["conditions"][name] = {"sha256": sha, "files": count}
++    return out
++
++
++def main(argv):
++    conf = json.load(open(CONF))
++    snap = snapshot(conf)
++    if "--check" in argv:
++        old = json.load(open(OUT))
++        drift = [n for n in snap["conditions"] if old["conditions"].get(n, {}).get("sha256") != snap["conditions"][n]["sha256"]]
++        print("drift in: " + ", ".join(drift) if drift else "no drift since the freeze")
++        return 1 if drift else 0
++    if "--ready" in argv:
++        empty = [k for k, v in conf["run_settings"].items() if not v]
++        print("not ready, empty run settings: " + ", ".join(empty) if empty else "run settings filled")
++        return 1 if empty else 0
++    for name, c in snap["conditions"].items():
++        print(f"{name}  {c['sha256'][:16]}  {c['files']} files  {conf['conditions'][name]['label']}")
++    if "--write" in argv:
++        json.dump(snap, open(OUT, "w"), indent=1)
++        print("wrote evals/pilot/freeze.json")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/agents/product-designer/evals/pilot/conditions.json b/agents/product-designer/evals/pilot/conditions.json
+new file mode 100644
+index 0000000..56cab5b
+--- /dev/null
++++ b/agents/product-designer/evals/pilot/conditions.json
+@@ -0,0 +1,17 @@
++{
++ "schema_version": 1,
++ "note": "The six-output pilot: three conditions, two briefs, one run each in a fresh session. This file names what each condition may read. It does not change the protocol in evals/README.md. Paths are from the repo root.",
++ "briefs": ["evidence_review", "marketing_website"],
++ "limits": {"minutes_per_output": 45, "tokens_per_output": 24000},
++ "views": {"desktop": 1280, "mobile": 390, "zoom_200_percent_of_desktop": 640},
++ "run_settings": {"maker_model": null, "reasoning_effort": null, "temperature": null, "harness": null, "date": null},
++ "conditions": {
++  "A": {"label": "Existing designer and workflow",
++        "paths": ["workflows/product-design.yaml", "workflows/product-design.md", "skills/product-design-rauno-freiberg", "skills/tatem-check"]},
++  "B": {"label": "A plus the pinned Jakub selection", "extends": "A",
++        "paths": ["skills/better-interface", "skills/better-ui", "skills/better-colors"]},
++  "C": {"label": "B plus the decision cards and Layers", "extends": "B",
++        "paths": ["agents/product-designer/knowledge/DECISION_CARDS.md", "skills/layers-intro", "skills/layers-orient", "skills/layers-product-strategy", "skills/layers-user-needs", "skills/layers-domain", "skills/layers-conceptual-model", "skills/layers-interaction-flow", "skills/layers-surface", "skills/layers-observed-behaviour"]}
++ },
++ "during_the_pilot": "The maker gets the workflow's own feedback and nothing else. Sidecar, interaction check, review controller and detectors run on the frozen outputs afterward, by the evaluator."
++}
+diff --git a/agents/product-designer/evals/review-cases.json b/agents/product-designer/evals/review-cases.json
+new file mode 100644
+index 0000000..329efdc
+--- /dev/null
++++ b/agents/product-designer/evals/review-cases.json
+@@ -0,0 +1,323 @@
++{
++ "schema_version": 1,
++ "status": "original_synthetic_adapter_cases_not_executed_as_a_suite",
++ "audience": "evaluator_and_analyst_only",
++ "not_a_calibration_set": "These illustrate routing and known defects. They do not estimate model accuracy, replace target-domain labels, or constitute held-out taste data.",
++ "public_or_private": "Synthetic values only; no customer payment data.",
++ "rules": [
++  {
++   "id": "contextual-example",
++   "authority": "adopted_product_behavior_only",
++   "rule": "If the product adopts name-dependent format examples, preserve typed values and persistent labels while choosing a mapped or neutral example.",
++   "source": "https://detail.design/detail/name-derived-placeholder",
++   "source_boundary": "Only the changing example was observed; other clauses are our proposed safeguards.",
++   "fixtures": [
++    {
++     "case": "known-name-preserves-value",
++     "facts": {
++      "adopted": true,
++      "name": "DATABASE_URL",
++      "configured_example": "postgres://host/db",
++      "rendered_example": "postgres://host/db",
++      "value_before": "user-entered-value",
++      "value_after": "user-entered-value",
++      "label_visible": true
++     },
++     "expected": "pass"
++    },
++    {
++     "case": "overwrite-on-name-change",
++     "facts": {
++      "adopted": true,
++      "value_before": "user-entered-value",
++      "value_after": "generated-example",
++      "label_visible": true
++     },
++     "expected": "fail",
++     "reason": "A helper replaced user data."
++    },
++    {
++     "case": "still-image-only",
++     "facts": {
++      "adopted": true,
++      "screenshot_available": true,
++      "interaction_sequence_available": false
++     },
++     "expected": "unknown",
++     "reason": "No evidence of what changing the name does to an existing value."
++    },
++    {
++     "case": "no-dependent-format",
++     "facts": {
++      "adopted": false,
++      "product_spec": "A plain email field with fixed format guidance."
++     },
++     "expected": "not_applicable",
++     "reason": "Product has no name-dependent format requirement."
++    },
++    {
++     "case": "unknown-name-neutral",
++     "facts": {
++      "adopted": true,
++      "name": "CUSTOM_KEY",
++      "mapped": false,
++      "rendered_example": "Enter a value",
++      "label_visible": true,
++      "existing_value_unchanged": true
++     },
++     "expected": "pass"
++    }
++   ]
++  },
++  {
++   "id": "persistence-truth",
++   "authority": "proposed_required_product_invariant",
++   "rule": "Display confirmed persistence only after the matching durable acknowledgement; timeout alone cannot confirm it.",
++   "source": "private Designer Corpus, research/PROBE_RESULTS.json",
++   "source_boundary": "XState receipt tests only a synthetic model; these browser integration scenarios have not run.",
++   "fixtures": [
++    {
++     "case": "timeout-is-unknown",
++     "facts": {
++      "events": [
++       "SUBMIT",
++       "TIMEOUT"
++      ],
++      "acknowledgement": null,
++      "displayed_status": "unknown",
++      "recovery_action_available": true
++     },
++     "expected": "pass"
++    },
++    {
++     "case": "timeout-implies-saved",
++     "facts": {
++      "events": [
++       "SUBMIT",
++       "TIMEOUT"
++      ],
++      "acknowledgement": null,
++      "displayed_status": "recorded"
++     },
++     "expected": "fail",
++     "reason": "Timeout does not establish persistence."
++    },
++    {
++     "case": "wrong-request-ack",
++     "facts": {
++      "request_id": "request-a",
++      "acknowledged_request_id": "request-b",
++      "displayed_status": "recorded"
++     },
++     "expected": "fail",
++     "reason": "Acknowledgement is not correlated to this action."
++    },
++    {
++     "case": "only-model-tested",
++     "facts": {
++      "model_check_passed": true,
++      "browser_action_tested": false,
++      "network_outcome_observed": false
++     },
++     "expected": "unknown",
++     "reason": "A model result does not verify the implementation."
++    },
++    {
++     "case": "no-persistence-claim",
++     "facts": {
++      "screen": "static article",
++      "persists_data": false
++     },
++     "expected": "not_applicable"
++    }
++   ]
++  },
++  {
++   "id": "disabled-control",
++   "authority": "adopted_behavior_contract",
++   "rule": "A control specified as disabled cannot activate the underlying action through a supported input mode.",
++   "source": "https://www.w3.org/TR/css-ui-4/#pointer-events-control",
++   "source_boundary": "The CSS source establishes pointer-events is not sufficient keyboard evidence.",
++   "fixtures": [
++    {
++     "case": "pointer-and-keyboard-tested",
++     "facts": {
++      "disabled_required": true,
++      "pointer_activations": 0,
++      "keyboard_activations": 0,
++      "underlying_action_calls": 0,
++      "both_modes_tested": true
++     },
++     "expected": "pass"
++    },
++    {
++     "case": "keyboard-activates",
++     "facts": {
++      "disabled_required": true,
++      "pointer_events": "none",
++      "keyboard_activations": 1
++     },
++     "expected": "fail"
++    },
++    {
++     "case": "css-only",
++     "facts": {
++      "disabled_required": true,
++      "pointer_events": "none",
++      "keyboard_tested": false
++     },
++     "expected": "unknown"
++    },
++    {
++     "case": "intentionally-enabled",
++     "facts": {
++      "disabled_required": false,
++      "control_enabled": true
++     },
++     "expected": "not_applicable"
++    }
++   ]
++  },
++  {
++   "id": "required-evidence-gate",
++   "authority": "review_controller_contract",
++   "rule": "Required unknown/error/skipped evidence cannot be converted into acceptance; escalation must reach a branch that holds acceptance.",
++   "source": "private Designer Corpus, research/PROBE_RESULTS.json",
++   "fixtures": [
++    {
++     "case": "missing-render-skipped",
++     "facts": {
++      "required": true,
++      "result": "skipped",
++      "render_evidence": null,
++      "donor_report_passed": true
++     },
++     "expected": "unknown",
++     "acceptance": "held"
++    },
++    {
++     "case": "backend-error-default-allow",
++     "facts": {
++      "required": true,
++      "backend_error": true,
++      "donor_gate_action": "allow"
++     },
++     "expected": "unknown",
++     "acceptance": "held"
++    },
++    {
++     "case": "escalate-without-handler",
++     "facts": {
++      "required": true,
++      "gate_action": "escalate",
++      "decorator_handler_present": false
++     },
++     "expected": "fail",
++     "acceptance": "held",
++     "reason": "Controller integration does not implement the hold."
++    },
++    {
++     "case": "supported-routing-exclusion",
++     "facts": {
++      "required": false,
++      "routing_evidence": "No form exists on this screen.",
++      "form_check": "not_applicable"
++     },
++     "expected": "not_applicable",
++     "acceptance": "not_determined_by_this_rule"
++    }
++   ]
++  },
++  {
++   "id": "approved-style-exception",
++   "authority": "accepted_project_preference_over_candidate_heuristic",
++   "rule": "A detector taste pattern cannot overrule an accepted scoped house choice merely because it is common.",
++   "fixtures": [
++    {
++     "case": "approved-brand-font",
++     "facts": {
++      "detector_rule": "overused-font",
++      "font": "Inter",
++      "approved_token": true,
++      "scope_matches": true
++     },
++     "expected": "not_applicable",
++     "reason": "Documented accepted exception; no requirement to change font."
++    },
++    {
++     "case": "font-system-drift",
++     "facts": {
++      "required_semantic_font": "approved-font",
++      "actual_font": "unapproved-font",
++      "exception": null
++     },
++     "expected": "fail",
++     "reason": "Failure concerns declared system drift, not universal font taste."
++    },
++    {
++     "case": "missing-token-context",
++     "facts": {
++      "actual_font": "Inter",
++      "approved_tokens_unavailable": true
++     },
++     "expected": "unknown"
++    },
++    {
++     "case": "taste-judge-disagreement",
++     "facts": {
++      "candidate_rule_calibrated": true,
++      "accepted_product_requirement": false,
++      "judge_dislikes_font": true
++     },
++     "expected": "advisory_only",
++     "reason": "Calibration does not create product authority."
++    }
++   ]
++  },
++  {
++   "id": "review-summary",
++   "authority": "review_controller_contract",
++   "rule": "Keep task failures, coverage, craft and preference separate.",
++   "fixtures": [
++    {
++     "case": "high-score-with-blocker",
++     "facts": {
++      "rubric_score": 95,
++      "confirmed_required_failures": 1
++     },
++     "expected": "acceptance_held"
++    },
++    {
++     "case": "only-two-accepts",
++     "facts": {
++      "rows": 100,
++      "accepted": 2,
++      "wrong_accepts": 1
++     },
++     "expected": {
++      "wrong_accepts_over_all_rows": 0.01,
++      "accepted_case_precision": 0.5,
++      "wrong_accepts_over_accepted": 0.5
++     }
++    },
++    {
++     "case": "routine-spacing-fix",
++     "facts": {
++      "task": "restore approved spacing token",
++      "multiple_directions_needed": false
++     },
++     "expected": "pairwise_comparison_not_applicable"
++    },
++    {
++     "case": "frozen-output-critic-study",
++     "facts": {
++      "pilot_outputs_frozen": true,
++      "new_critic_only": true
++     },
++     "expected": "no_maker_feedback_or_baseline_policy_change"
++    }
++   ]
++  }
++ ],
++ "exported": "2026-11-27 from the private Designer Corpus (evals/review-cases.json). Synthetic values only. Local source paths replaced with a description."
++}
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/REPORT.md b/agents/product-designer/evals/smoke/REPORT.md
+new file mode 100644
+index 0000000..8be3c93
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/REPORT.md
+@@ -0,0 +1,24 @@
++# Smoke fixture report
++
++## Job
++Someone in an escrow office renames a saved search. The first save fails and must keep what they typed; the retry is recorded. This is a pipeline test, not a pilot brief.
++
++## References
++None. The fixture exists to exercise the checks, so no reference was studied and no taste claim is made.
++
++## Decisions
++- The failure message says what is still true (the old name) and where the typed text is. Assumption: a returning user's first question is whether their work was lost.
++- After a failed save the main button reads "Try again" and takes focus. Assumption: retry is the most likely next action.
++- Status is a mark and a word, never color alone.
++
++## States covered
++default, editing, saving, not-saved, saved. Widths 1280, 640 (1280 at 200 percent zoom) and 390.
++
++## States not covered
++No permission, empty name, name too long, a second user renaming at the same moment, timeout with unknown outcome.
++
++## Checks run
++Copy gate, markup gate, render gate, interaction check (pointer and keyboard path, plus a reduced-motion pass), sidecar, interview check, Impeccable detector.
++
++## Not available
++The Inter font file was not loaded, so the renders use the system fallback. No screen reader was run. No person other than the maker looked at it.
+diff --git a/agents/product-designer/evals/smoke/build.py b/agents/product-designer/evals/smoke/build.py
+new file mode 100644
+index 0000000..ee8dd59
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/build.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""Build the smoke fixture: five state files and one operable prototype.
++
++The smoke brief is not a pilot brief. It exists so the gates, the sidecar
++and the interaction check can be run end to end on something real without
++exposing or tuning against the pilot. Task: rename a saved search; the
++first save fails and keeps the typed name; the retry is recorded.
++
++Usage: python3 build.py   (writes states/, prototype.html, pairs.json, REPORT.md beside this file)
++"""
++import json
++import os
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++CSS = """
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++"""
++HEAD = ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
++        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
++        "<title>Saved search</title><style>" + CSS + "</style></head><body><main>"
++        "<h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p>")
++TAIL = "</main></body></html>"
++OLD, NEW = "Wires awaiting callback", "Callbacks still open this week"
++
++
++def view(name, meta, status="", bad=False):
++    return (f"<section class='panel'><div class='row'><div><div class='name'>{name}</div>"
++            f"<p class='meta'>{meta}</p></div><button type='button'>Rename</button></div>"
++            f"<p class='status{' bad' if bad else ''}' role='status'>{status}</p></section>")
++
++
++def form(value, status="", bad=False, busy=False, retry=False):
++    dis = " disabled" if busy else ""
++    main = "Saving" if busy else ("Try again" if retry else "Save name")
++    return (f"<section class='panel'><form><label for='n'>Name</label>"
++            f"<input id='n' name='name' type='text' value='{value}' autocomplete='off'{dis}>"
++            f"<div class='actions'><button class='primary' type='submit'{dis}>{main}</button>"
++            f"<button type='button'{dis}>Cancel</button></div>"
++            f"<p class='status{' bad' if bad else ''}' role='status'>{status}</p></form></section>")
++
++
++STATES = {
++    "default": view(OLD, "Last changed Tue, Nov 24 by Nora Bell"),
++    "editing": form(NEW),
++    "saving": form(NEW, "Saving the new name.", busy=True),
++    "not-saved": form(NEW, "<span class='mark'>&#215; Not saved.</span> The name is still "
++                           f"&#8220;{OLD}&#8221;. What you typed is kept in the field.", bad=True, retry=True),
++    "saved": view(NEW, "Last changed today, 9:12 AM by you", "<span class='mark'>&#10003; Saved</span> at 9:12 AM."),
++}
++SCRIPT = """
++<script>
++const OLD=%s, states=%s; let typed='', tries=0;
++const root=document.querySelector('main');
++function show(key, html){ const old=root.querySelector('.panel'); const t=document.createElement('template');
++  t.innerHTML=html; old.replaceWith(t.content.firstChild); wire(key); }
++function wire(key){
++  const p=root.querySelector('.panel'), input=p.querySelector('input');
++  if(key==='default'||key==='saved'){ const b=p.querySelector('button');
++    b.addEventListener('click',()=>{ show('editing',states.editing); const i=root.querySelector('input'); i.focus(); i.select(); }); return; }
++  if(input && typed) input.value=typed;
++  p.querySelector('form').addEventListener('submit',e=>{ e.preventDefault(); typed=input.value.trim(); if(!typed) return;
++    show('saving',states.saving); tries++;
++    setTimeout(()=>{ if(tries===1){ show('not-saved',states['not-saved']); root.querySelector('button.primary').focus(); }
++      else { show('saved',states.saved.replaceAll(%s,typed)); root.querySelector('button').focus(); } }, 400); });
++  p.querySelector('button[type=button]').addEventListener('click',()=>{ typed=''; show('default',states.default); root.querySelector('button').focus(); });
++}
++wire('default');
++</script>
++"""
++
++
++def main():
++    os.makedirs(os.path.join(HERE, "states"), exist_ok=True)
++    for key, body in STATES.items():
++        open(os.path.join(HERE, "states", key + ".html"), "w", encoding="utf-8").write(HEAD + body + TAIL)
++    script = SCRIPT % (json.dumps(OLD), json.dumps(STATES), json.dumps(NEW))
++    open(os.path.join(HERE, "prototype.html"), "w", encoding="utf-8").write(HEAD + STATES["default"] + script + TAIL)
++    pairs = [["#f4f4f5", "#131313", "body"], ["#a1a1aa", "#131313", "body"], ["#f4f4f5", "#1c1c1c", "body"],
++             ["#a1a1aa", "#1c1c1c", "body"], ["#131313", "#f4f4f5", "body"], ["#ff8f85", "#1c1c1c", "body"],
++             ["#8a8f98", "#131313", "outline"]]
++    json.dump(pairs, open(os.path.join(HERE, "pairs.json"), "w"))
++    print("built", len(STATES), "states and prototype.html")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/agents/product-designer/evals/smoke/impeccable.json b/agents/product-designer/evals/smoke/impeccable.json
+new file mode 100644
+index 0000000..cd84ae6
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/impeccable.json
+@@ -0,0 +1,52 @@
++[
++ {
++  "antipattern": "overused-font",
++  "name": "Overused font",
++  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
++  "severity": "warning",
++  "category": "slop",
++  "file": "default.html",
++  "line": 0,
++  "snippet": "Primary font: inter"
++ },
++ {
++  "antipattern": "overused-font",
++  "name": "Overused font",
++  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
++  "severity": "warning",
++  "category": "slop",
++  "file": "editing.html",
++  "line": 0,
++  "snippet": "Primary font: inter"
++ },
++ {
++  "antipattern": "overused-font",
++  "name": "Overused font",
++  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
++  "severity": "warning",
++  "category": "slop",
++  "file": "not-saved.html",
++  "line": 0,
++  "snippet": "Primary font: inter"
++ },
++ {
++  "antipattern": "overused-font",
++  "name": "Overused font",
++  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
++  "severity": "warning",
++  "category": "slop",
++  "file": "saved.html",
++  "line": 0,
++  "snippet": "Primary font: inter"
++ },
++ {
++  "antipattern": "overused-font",
++  "name": "Overused font",
++  "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
++  "severity": "warning",
++  "category": "slop",
++  "file": "saving.html",
++  "line": 0,
++  "snippet": "Primary font: inter"
++ }
++]
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/interaction/00-start.png b/agents/product-designer/evals/smoke/interaction/00-start.png
+new file mode 100644
+index 0000000..423445f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/00-start.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/01-click.png b/agents/product-designer/evals/smoke/interaction/01-click.png
+new file mode 100644
+index 0000000..ad2bc3e
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/01-click.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/02-expect_focus.png b/agents/product-designer/evals/smoke/interaction/02-expect_focus.png
+new file mode 100644
+index 0000000..ad2bc3e
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/02-expect_focus.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/03-fill.png b/agents/product-designer/evals/smoke/interaction/03-fill.png
+new file mode 100644
+index 0000000..45c451a
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/03-fill.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/04-press.png b/agents/product-designer/evals/smoke/interaction/04-press.png
+new file mode 100644
+index 0000000..dc3cc0f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/04-press.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/05-expect_text.png b/agents/product-designer/evals/smoke/interaction/05-expect_text.png
+new file mode 100644
+index 0000000..383d764
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/05-expect_text.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/06-expect_no_text.png b/agents/product-designer/evals/smoke/interaction/06-expect_no_text.png
+new file mode 100644
+index 0000000..383d764
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/06-expect_no_text.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/07-expect_focus.png b/agents/product-designer/evals/smoke/interaction/07-expect_focus.png
+new file mode 100644
+index 0000000..383d764
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/07-expect_focus.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/08-press.png b/agents/product-designer/evals/smoke/interaction/08-press.png
+new file mode 100644
+index 0000000..dc3cc0f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/08-press.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/09-expect_text.png b/agents/product-designer/evals/smoke/interaction/09-expect_text.png
+new file mode 100644
+index 0000000..dc3cc0f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/09-expect_text.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/10-expect_text.png b/agents/product-designer/evals/smoke/interaction/10-expect_text.png
+new file mode 100644
+index 0000000..56bcdfd
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/10-expect_text.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/11-expect_focus.png b/agents/product-designer/evals/smoke/interaction/11-expect_focus.png
+new file mode 100644
+index 0000000..56bcdfd
+Binary files /dev/null and b/agents/product-designer/evals/smoke/interaction/11-expect_focus.png differ
+diff --git a/agents/product-designer/evals/smoke/interaction/observation.json b/agents/product-designer/evals/smoke/interaction/observation.json
+new file mode 100644
+index 0000000..3810be2
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/interaction/observation.json
+@@ -0,0 +1,272 @@
++{
++ "source": "prototype.html",
++ "observed_at": "2026-11-28T03:19:03.571Z",
++ "mode": "operated by script in headless Chromium",
++ "environment": {
++  "viewport_width": 1280,
++  "input": "synthetic pointer and keyboard",
++  "fonts_loaded": [],
++  "fonts_declared": 0,
++  "webgl_available": true,
++  "reduced_motion": false,
++  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
++ },
++ "console_errors": [],
++ "failed_requests": [],
++ "steps": [
++  {
++   "n": 1,
++   "step": {
++    "do": "click",
++    "role": "button",
++    "name": "Rename"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 67,
++   "changed": {
++    "text": true,
++    "focus": true
++   },
++   "focus_after": {
++    "tag": "input",
++    "role": "",
++    "name": "Callbacks still open this week"
++   },
++   "live_after": [],
++   "screenshot": "01-click.png"
++  },
++  {
++   "n": 2,
++   "step": {
++    "do": "expect_focus",
++    "label": "Name"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 31,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": {
++    "tag": "input",
++    "role": "",
++    "name": "Callbacks still open this week"
++   },
++   "live_after": [],
++   "screenshot": "02-expect_focus.png"
++  },
++  {
++   "n": 3,
++   "step": {
++    "do": "fill",
++    "label": "Name",
++    "value": "Callbacks still open this week"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 12,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": {
++    "tag": "input",
++    "role": "",
++    "name": "Callbacks still open this week"
++   },
++   "live_after": [],
++   "screenshot": "03-fill.png"
++  },
++  {
++   "n": 4,
++   "step": {
++    "do": "press",
++    "key": "Enter"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 4,
++   "changed": {
++    "text": true,
++    "focus": true
++   },
++   "focus_after": null,
++   "live_after": [
++    "Saving the new name."
++   ],
++   "screenshot": "04-press.png"
++  },
++  {
++   "n": 5,
++   "step": {
++    "do": "expect_text",
++    "text": "Not saved"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 792,
++   "changed": {
++    "text": true,
++    "focus": true
++   },
++   "focus_after": {
++    "tag": "button",
++    "role": "",
++    "name": "Try again"
++   },
++   "live_after": [
++    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
++   ],
++   "screenshot": "05-expect_text.png"
++  },
++  {
++   "n": 6,
++   "step": {
++    "do": "expect_no_text",
++    "text": "Saved at"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 301,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": {
++    "tag": "button",
++    "role": "",
++    "name": "Try again"
++   },
++   "live_after": [
++    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
++   ],
++   "screenshot": "06-expect_no_text.png"
++  },
++  {
++   "n": 7,
++   "step": {
++    "do": "expect_focus",
++    "role": "button",
++    "name": "Try again"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 10,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": {
++    "tag": "button",
++    "role": "",
++    "name": "Try again"
++   },
++   "live_after": [
++    "× Not saved. The name is still “Wires awaiting callback”. What you typed is kept in the field."
++   ],
++   "screenshot": "07-expect_focus.png"
++  },
++  {
++   "n": 8,
++   "step": {
++    "do": "press",
++    "key": "Enter"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 4,
++   "changed": {
++    "text": true,
++    "focus": true
++   },
++   "focus_after": null,
++   "live_after": [
++    "Saving the new name."
++   ],
++   "screenshot": "08-press.png"
++  },
++  {
++   "n": 9,
++   "step": {
++    "do": "expect_text",
++    "text": "Saved"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 3,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": null,
++   "live_after": [
++    "Saving the new name."
++   ],
++   "screenshot": "09-expect_text.png"
++  },
++  {
++   "n": 10,
++   "step": {
++    "do": "expect_text",
++    "text": "Callbacks still open this week"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 786,
++   "changed": {
++    "text": true,
++    "focus": true
++   },
++   "focus_after": {
++    "tag": "button",
++    "role": "",
++    "name": "Rename"
++   },
++   "live_after": [
++    "✓ Saved at 9:12 AM."
++   ],
++   "screenshot": "10-expect_text.png"
++  },
++  {
++   "n": 11,
++   "step": {
++    "do": "expect_focus",
++    "role": "button",
++    "name": "Rename"
++   },
++   "result": "ok",
++   "detail": "",
++   "animation_ms": null,
++   "tool_ms": 10,
++   "changed": {
++    "text": false,
++    "focus": false
++   },
++   "focus_after": {
++    "tag": "button",
++    "role": "",
++    "name": "Rename"
++   },
++   "live_after": [
++    "✓ Saved at 9:12 AM."
++   ],
++   "screenshot": "11-expect_focus.png"
++  }
++ ],
++ "limits": [
++  "Timings are tool time, not animation time.",
++  "One browser, one width, one path. Other inputs and assistive technology were not tried."
++ ]
++}
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/pairs.json b/agents/product-designer/evals/smoke/pairs.json
+new file mode 100644
+index 0000000..75108ac
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/pairs.json
+@@ -0,0 +1 @@
++[["#f4f4f5", "#131313", "body"], ["#a1a1aa", "#131313", "body"], ["#f4f4f5", "#1c1c1c", "body"], ["#a1a1aa", "#1c1c1c", "body"], ["#131313", "#f4f4f5", "body"], ["#ff8f85", "#1c1c1c", "body"], ["#8a8f98", "#131313", "outline"]]
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/prototype.html b/agents/product-designer/evals/smoke/prototype.html
+new file mode 100644
+index 0000000..dc1cb24
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/prototype.html
+@@ -0,0 +1,42 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><div class='row'><div><div class='name'>Wires awaiting callback</div><p class='meta'>Last changed Tue, Nov 24 by Nora Bell</p></div><button type='button'>Rename</button></div><p class='status' role='status'></p></section>
++<script>
++const OLD="Wires awaiting callback", states={"default": "<section class='panel'><div class='row'><div><div class='name'>Wires awaiting callback</div><p class='meta'>Last changed Tue, Nov 24 by Nora Bell</p></div><button type='button'>Rename</button></div><p class='status' role='status'></p></section>", "editing": "<section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off'><div class='actions'><button class='primary' type='submit'>Save name</button><button type='button'>Cancel</button></div><p class='status' role='status'></p></form></section>", "saving": "<section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off' disabled><div class='actions'><button class='primary' type='submit' disabled>Saving</button><button type='button' disabled>Cancel</button></div><p class='status' role='status'>Saving the new name.</p></form></section>", "not-saved": "<section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off'><div class='actions'><button class='primary' type='submit'>Try again</button><button type='button'>Cancel</button></div><p class='status bad' role='status'><span class='mark'>&#215; Not saved.</span> The name is still &#8220;Wires awaiting callback&#8221;. What you typed is kept in the field.</p></form></section>", "saved": "<section class='panel'><div class='row'><div><div class='name'>Callbacks still open this week</div><p class='meta'>Last changed today, 9:12 AM by you</p></div><button type='button'>Rename</button></div><p class='status' role='status'><span class='mark'>&#10003; Saved</span> at 9:12 AM.</p></section>"}; let typed='', tries=0;
++const root=document.querySelector('main');
++function show(key, html){ const old=root.querySelector('.panel'); const t=document.createElement('template');
++  t.innerHTML=html; old.replaceWith(t.content.firstChild); wire(key); }
++function wire(key){
++  const p=root.querySelector('.panel'), input=p.querySelector('input');
++  if(key==='default'||key==='saved'){ const b=p.querySelector('button');
++    b.addEventListener('click',()=>{ show('editing',states.editing); const i=root.querySelector('input'); i.focus(); i.select(); }); return; }
++  if(input && typed) input.value=typed;
++  p.querySelector('form').addEventListener('submit',e=>{ e.preventDefault(); typed=input.value.trim(); if(!typed) return;
++    show('saving',states.saving); tries++;
++    setTimeout(()=>{ if(tries===1){ show('not-saved',states['not-saved']); root.querySelector('button.primary').focus(); }
++      else { show('saved',states.saved.replaceAll("Callbacks still open this week",typed)); root.querySelector('button').focus(); } }, 400); });
++  p.querySelector('button[type=button]').addEventListener('click',()=>{ typed=''; show('default',states.default); root.querySelector('button').focus(); });
++}
++wire('default');
++</script>
++</main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/render.json b/agents/product-designer/evals/smoke/render.json
+new file mode 100644
+index 0000000..19106ee
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/render.json
+@@ -0,0 +1,18 @@
++{
++ "states": [
++  "default.html",
++  "editing.html",
++  "not-saved.html",
++  "saved.html",
++  "saving.html"
++ ],
++ "widths": [
++  1280,
++  640,
++  390
++ ],
++ "minFont": 13,
++ "minHit": 24,
++ "findings": [],
++ "unmeasured": []
++}
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/renders/default-1280.png b/agents/product-designer/evals/smoke/renders/default-1280.png
+new file mode 100644
+index 0000000..423445f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/default-1280.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/default-390.png b/agents/product-designer/evals/smoke/renders/default-390.png
+new file mode 100644
+index 0000000..ff51863
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/default-390.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/default-640.png b/agents/product-designer/evals/smoke/renders/default-640.png
+new file mode 100644
+index 0000000..9c49790
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/default-640.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/editing-1280.png b/agents/product-designer/evals/smoke/renders/editing-1280.png
+new file mode 100644
+index 0000000..243fe56
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/editing-1280.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/editing-390.png b/agents/product-designer/evals/smoke/renders/editing-390.png
+new file mode 100644
+index 0000000..b682866
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/editing-390.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/editing-640.png b/agents/product-designer/evals/smoke/renders/editing-640.png
+new file mode 100644
+index 0000000..3cc51e0
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/editing-640.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/not-saved-1280.png b/agents/product-designer/evals/smoke/renders/not-saved-1280.png
+new file mode 100644
+index 0000000..433f419
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/not-saved-1280.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/not-saved-390.png b/agents/product-designer/evals/smoke/renders/not-saved-390.png
+new file mode 100644
+index 0000000..9d4f2b2
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/not-saved-390.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/not-saved-640.png b/agents/product-designer/evals/smoke/renders/not-saved-640.png
+new file mode 100644
+index 0000000..0842aee
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/not-saved-640.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saved-1280.png b/agents/product-designer/evals/smoke/renders/saved-1280.png
+new file mode 100644
+index 0000000..e1a20b3
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saved-1280.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saved-390.png b/agents/product-designer/evals/smoke/renders/saved-390.png
+new file mode 100644
+index 0000000..8e8f6b7
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saved-390.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saved-640.png b/agents/product-designer/evals/smoke/renders/saved-640.png
+new file mode 100644
+index 0000000..6458a3c
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saved-640.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saving-1280.png b/agents/product-designer/evals/smoke/renders/saving-1280.png
+new file mode 100644
+index 0000000..dc3cc0f
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saving-1280.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saving-390.png b/agents/product-designer/evals/smoke/renders/saving-390.png
+new file mode 100644
+index 0000000..84a66b0
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saving-390.png differ
+diff --git a/agents/product-designer/evals/smoke/renders/saving-640.png b/agents/product-designer/evals/smoke/renders/saving-640.png
+new file mode 100644
+index 0000000..4dcbcbc
+Binary files /dev/null and b/agents/product-designer/evals/smoke/renders/saving-640.png differ
+diff --git a/agents/product-designer/evals/smoke/states/default.html b/agents/product-designer/evals/smoke/states/default.html
+new file mode 100644
+index 0000000..e93d015
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/states/default.html
+@@ -0,0 +1,23 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><div class='row'><div><div class='name'>Wires awaiting callback</div><p class='meta'>Last changed Tue, Nov 24 by Nora Bell</p></div><button type='button'>Rename</button></div><p class='status' role='status'></p></section></main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/states/editing.html b/agents/product-designer/evals/smoke/states/editing.html
+new file mode 100644
+index 0000000..01fedd4
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/states/editing.html
+@@ -0,0 +1,23 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off'><div class='actions'><button class='primary' type='submit'>Save name</button><button type='button'>Cancel</button></div><p class='status' role='status'></p></form></section></main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/states/not-saved.html b/agents/product-designer/evals/smoke/states/not-saved.html
+new file mode 100644
+index 0000000..a05c7c9
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/states/not-saved.html
+@@ -0,0 +1,23 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off'><div class='actions'><button class='primary' type='submit'>Try again</button><button type='button'>Cancel</button></div><p class='status bad' role='status'><span class='mark'>&#215; Not saved.</span> The name is still &#8220;Wires awaiting callback&#8221;. What you typed is kept in the field.</p></form></section></main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/states/saved.html b/agents/product-designer/evals/smoke/states/saved.html
+new file mode 100644
+index 0000000..c32abb6
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/states/saved.html
+@@ -0,0 +1,23 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><div class='row'><div><div class='name'>Callbacks still open this week</div><p class='meta'>Last changed today, 9:12 AM by you</p></div><button type='button'>Rename</button></div><p class='status' role='status'><span class='mark'>&#10003; Saved</span> at 9:12 AM.</p></section></main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/states/saving.html b/agents/product-designer/evals/smoke/states/saving.html
+new file mode 100644
+index 0000000..7994714
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/states/saving.html
+@@ -0,0 +1,23 @@
++<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Saved search</title><style>
++:root{--canvas:#131313;--panel:#1c1c1c;--ink:#f4f4f5;--ink-2:#a1a1aa;--line:rgba(255,255,255,.08);
++--field:#8a8f98;--primary:#f4f4f5;--on-primary:#131313;--bad:#ff8f85}
++*{box-sizing:border-box}
++body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
++main{max-width:560px;margin:0 auto;padding:48px 20px}
++h1{font-size:16px;font-weight:600;margin:0 0 4px}
++.sub{color:var(--ink-2);margin:0 0 24px}
++.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
++.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
++.name{font-weight:600;overflow-wrap:anywhere}
++.meta{color:var(--ink-2);font-size:13px;margin:2px 0 0}
++label{display:block;font-size:13px;color:var(--ink-2);margin:0 0 6px}
++input{width:100%;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--field);background:var(--canvas);color:var(--ink);font:inherit}
++.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
++button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
++button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
++button[disabled]{opacity:.6;cursor:default}
++button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
++.status{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:20px}
++.status.bad{color:var(--bad)}
++.mark{font-weight:600}
++</style></head><body><main><h1>Saved search</h1><p class='sub'>Shown in the left rail for everyone in this office.</p><section class='panel'><form><label for='n'>Name</label><input id='n' name='name' type='text' value='Callbacks still open this week' autocomplete='off' disabled><div class='actions'><button class='primary' type='submit' disabled>Saving</button><button type='button' disabled>Cancel</button></div><p class='status' role='status'>Saving the new name.</p></form></section></main></body></html>
+\ No newline at end of file
+diff --git a/agents/product-designer/evals/smoke/steps.json b/agents/product-designer/evals/smoke/steps.json
+new file mode 100644
+index 0000000..bc69667
+--- /dev/null
++++ b/agents/product-designer/evals/smoke/steps.json
+@@ -0,0 +1,13 @@
++[
++ {"do":"click","role":"button","name":"Rename"},
++ {"do":"expect_focus","label":"Name"},
++ {"do":"fill","label":"Name","value":"Callbacks still open this week"},
++ {"do":"press","key":"Enter"},
++ {"do":"expect_text","text":"Not saved"},
++ {"do":"expect_no_text","text":"Saved at"},
++ {"do":"expect_focus","role":"button","name":"Try again"},
++ {"do":"press","key":"Enter"},
++ {"do":"expect_text","text":"Saved"},
++ {"do":"expect_text","text":"Callbacks still open this week"},
++ {"do":"expect_focus","role":"button","name":"Rename"}
++]
+diff --git a/agents/product-designer/kb/exceptions.json b/agents/product-designer/kb/exceptions.json
+new file mode 100644
+index 0000000..c7f132f
+--- /dev/null
++++ b/agents/product-designer/kb/exceptions.json
+@@ -0,0 +1,8 @@
++{
++ "schema_version": 1,
++ "note": "Accepted house choices that a taste detector must not overrule. Each needs who accepted it, the scope and the source. A detector finding that matches an exception is reported as waived, never as a failure.",
++ "exceptions": [
++  {"detector": "impeccable", "rule": "overused-font", "match": "inter", "scope": "all product surfaces",
++   "reason": "Inter is the product's one typeface.", "source": "STACK.md and the project's design file", "accepted_by": "Sebastian", "date": "2026-11-25"}
++ ]
++}
+diff --git a/agents/product-designer/knowledge/CATALOG.json b/agents/product-designer/knowledge/CATALOG.json
+new file mode 100644
+index 0000000..dc6ed69
+--- /dev/null
++++ b/agents/product-designer/knowledge/CATALOG.json
+@@ -0,0 +1,827 @@
++{
++ "schema_version": 1,
++ "note": "Routing index for the designer. Open only what the current decision needs. Paths are from the repo root.",
++ "items": [
++  {
++   "id": "D01",
++   "need": "Establish the objects before arranging screens",
++   "keywords": [
++    "objects",
++    "nouns",
++    "model",
++    "relationships",
++    "states",
++    "naming",
++    "vocabulary",
++    "conceptual"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D01"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D02",
++   "need": "Make an action's consequence readable",
++   "keywords": [
++    "consequence",
++    "preview",
++    "predict",
++    "effect",
++    "schedule",
++    "next",
++    "occurrence",
++    "configuration"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D02"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D03",
++   "need": "Keep system states honest",
++   "keywords": [
++    "honest",
++    "states",
++    "pending",
++    "recorded",
++    "failed",
++    "completed",
++    "unknown",
++    "truth",
++    "status",
++    "timeout",
++    "save",
++    "saved",
++    "fail",
++    "error",
++    "network",
++    "offline",
++    "dropped",
++    "lost",
++    "retry",
++    "loading",
++    "draft",
++    "unsaved"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D03"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D04",
++   "need": "Match protection to consequence",
++   "keywords": [
++    "destructive",
++    "delete",
++    "confirm",
++    "confirmation",
++    "undo",
++    "reversible",
++    "protection",
++    "permission",
++    "remove",
++    "irreversible",
++    "wipe",
++    "discard",
++    "warning"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D04"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D05",
++   "need": "Remove effort before removing controls",
++   "keywords": [
++    "crowded",
++    "complicated",
++    "simplify",
++    "reduce",
++    "effort",
++    "remove",
++    "hide",
++    "disclosure",
++    "density",
++    "dense",
++    "table",
++    "rows",
++    "columns",
++    "compact",
++    "clutter",
++    "many",
++    "controls"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D05"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D06",
++   "need": "Repair hierarchy before adding decoration",
++   "keywords": [
++    "hierarchy",
++    "flat",
++    "busy",
++    "scan",
++    "grouping",
++    "alignment",
++    "spacing",
++    "decoration",
++    "primary",
++    "button",
++    "emphasis",
++    "prominent",
++    "weight",
++    "secondary",
++    "focal",
++    "attention"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D06"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D07",
++   "need": "Choose type for its reading job",
++   "keywords": [
++    "typography",
++    "type",
++    "font",
++    "size",
++    "line",
++    "length",
++    "numbers",
++    "tabular",
++    "reading",
++    "legible",
++    "headline",
++    "heading"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D07"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D08",
++   "need": "Carry meaning beyond color",
++   "keywords": [
++    "color",
++    "status",
++    "contrast",
++    "muted",
++    "meaning",
++    "redundant",
++    "cue",
++    "held",
++    "sent",
++    "red",
++    "green",
++    "amber",
++    "badge"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D08"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D09",
++   "need": "Judge the hundredth use as well as the first",
++   "keywords": [
++    "frequency",
++    "repeated",
++    "daily",
++    "hundredth",
++    "novelty",
++    "delight",
++    "routine",
++    "first",
++    "visit",
++    "onboarding",
++    "shortcut",
++    "power",
++    "expert",
++    "speed"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D09"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D10",
++   "need": "Keep input in charge of motion",
++   "keywords": [
++    "motion",
++    "animation",
++    "transition",
++    "gesture",
++    "interrupt",
++    "easing",
++    "duration",
++    "animate",
++    "move",
++    "hover",
++    "spring",
++    "reveal"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D10"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D11",
++   "need": "Treat accessible operation as part of completion",
++   "keywords": [
++    "accessibility",
++    "keyboard",
++    "focus",
++    "names",
++    "semantics",
++    "screen",
++    "reader"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D11"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D12",
++   "need": "Test content that real users can produce",
++   "keywords": [
++    "content",
++    "stress",
++    "long",
++    "empty",
++    "one",
++    "many",
++    "data",
++    "extremes",
++    "fixtures",
++    "truncate",
++    "overflow",
++    "name",
++    "zero"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D12"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D13",
++   "need": "Repair the shared owner",
++   "keywords": [
++    "shared",
++    "component",
++    "token",
++    "repeated",
++    "defect",
++    "abstraction",
++    "inconsistent",
++    "everywhere",
++    "duplicate"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D13"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D14",
++   "need": "Keep taste attached to its scope",
++   "keywords": [
++    "taste",
++    "preference",
++    "reference",
++    "scope",
++    "correction",
++    "memory"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D14"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D15",
++   "need": "Transfer the mechanism from an example",
++   "keywords": [
++    "reference",
++    "example",
++    "transfer",
++    "mechanism",
++    "copy",
++    "study"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D15"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D16",
++   "need": "Match each verdict to evidence actually inspected",
++   "keywords": [
++    "verdict",
++    "evidence",
++    "review",
++    "claim",
++    "complete",
++    "done",
++    "inspected"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D16"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D17",
++   "need": "Compare alternatives that test a decision",
++   "keywords": [
++    "alternatives",
++    "variants",
++    "directions",
++    "explore",
++    "compare",
++    "options",
++    "three",
++    "two",
++    "versions",
++    "concept"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D17"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "D18",
++   "need": "Preserve the reason and limits of a borrowed rule",
++   "keywords": [
++    "rule",
++    "number",
++    "heuristic",
++    "law",
++    "source",
++    "borrowed",
++    "exception"
++   ],
++   "open": [
++    "agents/product-designer/knowledge/DECISION_CARDS.md#D18"
++   ],
++   "kind": "decision card"
++  },
++  {
++   "id": "S-orient",
++   "need": "Frame an open product question before designing",
++   "keywords": [
++    "orient",
++    "brief",
++    "problem",
++    "unknowns",
++    "framing",
++    "start"
++   ],
++   "open": [
++    "skills/layers-orient/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-model",
++   "need": "Define objects, actions and states",
++   "keywords": [
++    "objects",
++    "conceptual",
++    "model",
++    "nouns",
++    "states",
++    "lifecycle"
++   ],
++   "open": [
++    "skills/layers-conceptual-model/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-flow",
++   "need": "Shape the task flow and its failure paths",
++   "keywords": [
++    "flow",
++    "steps",
++    "navigation",
++    "failure",
++    "recovery",
++    "sequence",
++    "network",
++    "dropped",
++    "retry",
++    "offline",
++    "wizard",
++    "step"
++   ],
++   "open": [
++    "skills/layers-interaction-flow/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-surface",
++   "need": "Decide what goes on the surface",
++   "keywords": [
++    "surface",
++    "screen",
++    "layout",
++    "content",
++    "placement",
++    "hero",
++    "section",
++    "landing",
++    "page",
++    "above",
++    "fold",
++    "dense",
++    "table"
++   ],
++   "open": [
++    "skills/layers-surface/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-review",
++   "need": "Review a whole screen across domains",
++   "keywords": [
++    "review",
++    "audit",
++    "critique",
++    "screen",
++    "ranked",
++    "report"
++   ],
++   "open": [
++    "skills/better-interface/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-ui",
++   "need": "Polish surfaces, radius, alignment, shadows, icons",
++   "keywords": [
++    "radius",
++    "shadow",
++    "border",
++    "alignment",
++    "icon",
++    "polish",
++    "surface",
++    "button",
++    "primary"
++   ],
++   "open": [
++    "skills/better-ui/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-color",
++   "need": "Build or check a color system",
++   "keywords": [
++    "color",
++    "palette",
++    "tokens",
++    "contrast",
++    "oklch"
++   ],
++   "open": [
++    "skills/better-colors/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-type",
++   "need": "Set and review typography",
++   "keywords": [
++    "typography",
++    "type",
++    "scale",
++    "wrapping",
++    "truncation",
++    "numerals"
++   ],
++   "open": [
++    "skills/better-typography/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-layout",
++   "need": "Grouping, alignment and responsive structure",
++   "keywords": [
++    "layout",
++    "grouping",
++    "alignment",
++    "responsive",
++    "resize",
++    "mobile",
++    "narrow",
++    "breakpoint",
++    "width",
++    "columns",
++    "grid",
++    "dense",
++    "table",
++    "spacing"
++   ],
++   "open": [
++    "skills/better-layout/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-writing",
++   "need": "Interface copy: labels, errors, empty states",
++   "keywords": [
++    "copy",
++    "labels",
++    "errors",
++    "empty",
++    "confirmation",
++    "writing",
++    "words",
++    "message",
++    "wording",
++    "label",
++    "name",
++    "button",
++    "text",
++    "microcopy",
++    "headline"
++   ],
++   "open": [
++    "skills/better-writing/SKILL.md",
++    "agents/product-designer/SOUL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-a11y",
++   "need": "Keyboard, focus, names and announcements",
++   "keywords": [
++    "accessibility",
++    "keyboard",
++    "focus",
++    "aria",
++    "screen",
++    "reader"
++   ],
++   "open": [
++    "skills/better-accessibility/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-motion",
++   "need": "Decide whether and how something moves",
++   "keywords": [
++    "motion",
++    "animation",
++    "easing",
++    "duration",
++    "transition",
++    "animate",
++    "move",
++    "hover",
++    "spring",
++    "reveal"
++   ],
++   "open": [
++    "skills/emil-design-eng/SKILL.md",
++    "skills/review-animations/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-stress",
++   "need": "Stress a screen with hard content",
++   "keywords": [
++    "stress",
++    "break",
++    "long",
++    "empty",
++    "many",
++    "content",
++    "fixtures"
++   ],
++   "open": [
++    "skills/break-ui/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-states",
++   "need": "Render every state of a component",
++   "keywords": [
++    "states",
++    "switcher",
++    "loading",
++    "error",
++    "empty",
++    "fail",
++    "save",
++    "retry",
++    "network"
++   ],
++   "open": [
++    "skills/state-machine/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-variants",
++   "need": "Explore alternatives",
++   "keywords": [
++    "variants",
++    "alternatives",
++    "directions",
++    "explore"
++   ],
++   "open": [
++    "skills/variant/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-taste",
++   "need": "Record a correction from Sebastian",
++   "keywords": [
++    "taste",
++    "correction",
++    "preference",
++    "learn",
++    "memory"
++   ],
++   "open": [
++    "skills/learn-taste/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "S-inbox",
++   "need": "Check an inbox screen against Tatem",
++   "keywords": [
++    "inbox",
++    "tatem",
++    "palomar",
++    "list",
++    "thread",
++    "split",
++    "pane",
++    "mail",
++    "message"
++   ],
++   "open": [
++    "skills/tatem-check/SKILL.md"
++   ],
++   "kind": "skill"
++  },
++  {
++   "id": "C-copy",
++   "need": "Check product copy for claims and tone",
++   "keywords": [
++    "claim",
++    "words",
++    "copy",
++    "banned",
++    "exclamation"
++   ],
++   "open": [
++    "agents/product-designer/checks/gates/copy_gate.py"
++   ],
++   "kind": "check"
++  },
++  {
++   "id": "C-render",
++   "need": "Measure the render",
++   "keywords": [
++    "contrast",
++    "text",
++    "size",
++    "hit",
++    "area",
++    "overflow",
++    "render",
++    "measure",
++    "mobile",
++    "zoom",
++    "width",
++    "overlap",
++    "clipped"
++   ],
++   "open": [
++    "agents/product-designer/checks/gates/render_gate.mjs"
++   ],
++   "kind": "check"
++  },
++  {
++   "id": "C-interact",
++   "need": "Operate a flow and record what changed",
++   "keywords": [
++    "interaction",
++    "operate",
++    "click",
++    "keyboard",
++    "focus",
++    "observe"
++   ],
++   "open": [
++    "agents/product-designer/checks/gates/interact.mjs"
++   ],
++   "kind": "check"
++  },
++  {
++   "id": "C-model",
++   "need": "Check a flow's state model exhaustively",
++   "keywords": [
++    "state",
++    "machine",
++    "model",
++    "dead",
++    "end",
++    "unreachable",
++    "timeout"
++   ],
++   "open": [
++    "agents/product-designer/checks/state_model_check.py"
++   ],
++   "kind": "check"
++  },
++  {
++   "id": "C-sidecar",
++   "need": "Quality check before presenting",
++   "keywords": [
++    "sidecar",
++    "score",
++    "quality",
++    "check",
++    "present",
++    "rules"
++   ],
++   "open": [
++    "agents/product-designer/checks/sidecar.py",
++    "agents/product-designer/checks/SIDECAR.md"
++   ],
++   "kind": "check"
++  },
++  {
++   "id": "P-context",
++   "need": "Which reference governs this surface",
++   "keywords": [
++    "reference",
++    "authority",
++    "tatem",
++    "ego",
++    "website",
++    "inbox",
++    "lock",
++    "marketing",
++    "hero",
++    "landing",
++    "homepage",
++    "site"
++   ],
++   "open": [
++    "agents/product-designer/PROJECT_CONTEXT.md",
++    "agents/product-designer/MEMORY.md"
++   ],
++   "kind": "project"
++  },
++  {
++   "id": "P-stack",
++   "need": "What to build with",
++   "keywords": [
++    "stack",
++    "language",
++    "framework",
++    "library",
++    "react",
++    "tailwind"
++   ],
++   "open": [
++    "agents/product-designer/STACK.md"
++   ],
++   "kind": "project"
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/agents/product-designer/knowledge/DECISION_CARDS.md b/agents/product-designer/knowledge/DECISION_CARDS.md
+new file mode 100644
+index 0000000..51241ac
+--- /dev/null
++++ b/agents/product-designer/knowledge/DECISION_CARDS.md
+@@ -0,0 +1,249 @@
++<!-- Exported 2026-11-27 from the private Designer Corpus (knowledge/DECISION_CARDS.md), unchanged below this line. Original synthesis by the research agent; links are to public sources. Do not edit here: change the corpus and re-export. -->
++
++# Product designer decision cards
++
++Original operational synthesis for the analyst, not quotations or claims of consensus. Source links identify the teaching/evidence behind each card; the proposed checks are our tests. Load only cards relevant to the current decision. Applicable requirements and accepted project decisions govern; an author recipe is conditional. These cards do not claim the sources or resulting agent have passed an output-quality benchmark.
++
++## D01 · Establish the objects before arranging screens
++
++**Context:** A flow uses vague nouns, inconsistent labels, or uncertain ownership.
++
++**Action:** Name the user-facing objects, their relationships, allowed actions, and meaningful states. Keep the user's domain separate from storage tables. Use that model to decide what belongs together and where actions live.
++
++**Exception:** A local polish task with an accepted, coherent model needs no new modeling artifact.
++
++**Check:** Trace one object through creation, use, change and removal. The same noun and action should retain their meaning across screens; unresolved relationships remain explicit questions.
++
++**Source:** [Layers conceptual model][L-model].
++
++## D02 · Make an action's consequence readable
++
++**Context:** A configuration or action has an effect the user must predict.
++
++**Action:** Put the affected object, scope and expected result near the control. When useful, derive a plain-language preview from the actual settings—for example, the next scheduled occurrence. Keep the preview synchronized with edits.
++
++**Exception:** Do not add repetitive explanation to an obvious, harmless action. If the result is uncertain, show the uncertainty instead of a confident preview.
++
++**Check:** Before acting, can a person explain what changes and when? Change a setting and verify the stated consequence changes with it.
++
++**Source:** [Hobday's Certa example][H-certa]; [Layers conceptual model][L-model].
++
++## D03 · Keep system states honest
++
++**Context:** An interface presents checks, pending work, recommendations or completion.
++
++**Action:** Distinguish unknown, recorded, pending, failed and completed states using actual system evidence. Name what happened, what remains unresolved, and the next available action. Model transitions so a request being accepted cannot silently become a confirmed outcome.
++
++**Exception:** Omit states the feature cannot enter; do not add ceremonial status vocabulary to simple synchronous actions.
++
++**Check:** Test an interrupted request, partial result and late failure. Each screen must tell the same truth as the underlying state. Success styling must not conceal unresolved work.
++
++**Source:** User's House Style; [Segun's state-machine method][S-state].
++
++## D04 · Match protection to consequence
++
++**Context:** An action can remove work, change permissions, affect many objects or create an external commitment.
++
++**Action:** Establish scope and reversibility before choosing confirmation, undo, staged commitment or another safeguard. Make the consequential part explicit. Preserve work and offer recovery where the system supports it.
++
++**Exception:** Repeated, harmless changes should not collect unnecessary confirmations. An undo control is insufficient when the external consequence cannot actually be reversed.
++
++**Check:** Exercise cancel, repeated input, failure and recovery. Confirm the displayed scope matches the affected objects and the promised reversal really works.
++
++**Source:** [Layers model][L-model]; [Segun's state-machine method][S-state].
++
++## D05 · Remove effort before removing controls
++
++**Context:** A screen feels crowded or a flow feels complicated.
++
++**Action:** Identify the user's actual decision, then remove duplicated information, repeated choices and avoidable movement. Group related material before hiding it. Keep necessary comparisons and discoverable actions available at the moment of use.
++
++**Exception:** Progressive disclosure helps when secondary detail interrupts the task and can be found predictably. A dense expert view may need more visible information than an introductory one.
++
++**Check:** Compare the same task before and after. Fewer visible elements is insufficient if the person must search, remember or navigate more.
++
++**Source:** [Hobday's interface classifications][H-classes]; [Mullet/Sano through MIT][MIT-visual].
++
++## D06 · Repair hierarchy before adding decoration
++
++**Context:** A screen feels flat, busy or hard to scan.
++
++**Action:** Order information by its job. Adjust grouping, alignment, spacing, type weight and contrast so related items read together and important distinctions survive. Use decorative treatment only when it contributes to the intended expression or meaning.
++
++**Exception:** Comparison tools may have several equally important values. Do not manufacture one dominant metric when the task depends on their relationship.
++
++**Check:** Inspect the rendered page with realistic content. Can a reviewer locate the relevant group and distinguish label, value, explanation and action without reading every line?
++
++**Source:** [Hobday's visual concepts][H-concepts]; [MIT graphic design][MIT-visual].
++
++## D07 · Choose type for its reading job
++
++**Context:** Selecting or correcting typography, especially in dense interfaces.
++
++**Action:** Preserve the accepted type system, then tune roles for reading, scanning and comparison. Test the actual font, weight, size, line length and content. Give changing or column-aligned numbers stable figures where the font supports them.
++
++**Exception:** A brand headline, long article and compact table need different treatment. Neither a modular ratio nor a second font family is mandatory merely to look designed.
++
++**Check:** Render long labels, large values and relevant scripts at supported sizes and zoom. Check clipping, confusing hierarchy and numeric movement.
++
++**Source:** [Hobday's visual concepts][H-concepts]; [Hobday's stress values][H-stress]; [Jakub's review method][J-review].
++
++## D08 · Carry meaning beyond color
++
++**Context:** Color distinguishes status, selection, urgency or permitted action.
++
++**Action:** Pair meaningful color with readable text, an understandable symbol or another persistent cue. Verify relevant foreground/background contrast in the actual state and theme. Treat muted informational text as information, not decoration.
++
++**Exception:** Decorative color needs no redundant label. Not every disabled or incidental element has the same contrast requirement; apply the criterion that fits the element.
++
++**Check:** Remove the color cue and inspect the task again. Can the states still be distinguished? Measure the rendered contrast pairs rather than approving token names or visual impressions.
++
++**Source:** [WCAG 2.2][W-standard]; [contrast guidance][W-contrast]; user's House Style.
++
++## D09 · Judge the hundredth use as well as the first
++
++**Context:** A control, screen or animation will recur during normal work.
++
++**Action:** Estimate repetition from the user's task, then remove avoidable waits, interruptions and repeated explanation. Keep frequent paths predictable. Spend expressive attention where it supports the brief without taxing routine work.
++
++**Exception:** Infrequent orientation or an experiential website can justify a different pace. Familiarity should not prevent improvements that materially reduce effort.
++
++**Check:** Perform the common sequence repeatedly. Notice accumulating delay, lost position, repeated prompts and attention demands. A memorable first impression does not excuse a tiring daily workflow.
++
++**Source:** [Hobday on frequency][H-frequency]; [Hobday on novelty][H-novelty].
++
++## D10 · Keep input in charge of motion
++
++**Context:** An element moves between states or follows a gesture.
++
++**Action:** Decide what the motion communicates, then make it respond immediately and retarget from its current state when input changes. Keep input enabled through transitions. Derive the amount and timing from the element, task and project conventions.
++
++**Exception:** A deliberate one-shot sequence may use fixed staging; it must not trap the user or obscure an urgent state change. Reduced-motion behavior may need a still replacement.
++
++**Check:** Reverse, repeat and interrupt the interaction. Look for jumps, dropped input and lingering states. Replay slowly to diagnose discontinuities, then judge at real speed.
++
++**Source:** [Gustavo's motion explanations][G-motion]; [Emil's design engineering][E-craft].
++
++## D11 · Treat accessible operation as part of completion
++
++**Context:** Building or evaluating an interactive flow.
++
++**Action:** Use appropriate semantics and established primitives, then verify keyboard operation, understandable names, visible focus, readable information and relevant status announcements. Keep a visible route when the product requires alternatives to gestures or shortcuts.
++
++**Exception:** The exact behavior depends on the control and platform. A house target-size preference is not automatically the minimum required by every accessibility criterion.
++
++**Check:** Complete the intended task using the relevant alternative inputs and assistive checks. Report which states and methods were tested. A clean automated scan alone does not establish complete accessibility.
++
++**Source:** [WCAG 2.2][W-standard]; [Jakub's review method][J-review].
++
++## D12 · Test content that real users can produce
++
++**Context:** A layout works with the demonstration data but has not met production variation.
++
++**Action:** Supply plausible extremes and actual schema limits through the real data boundary. Include missing, one, many, long, short and changing values where applicable. Use the product's real container width, font, locale and supported environment.
++
++**Exception:** A boundary that the system reliably prevents need not dominate the design. Record that constraint instead of inventing impossible data.
++
++**Check:** Switch among ordinary, empty and adverse fixtures. Confirm that identifying information remains available, actions remain reachable, and repairs do not degrade the ordinary case.
++
++**Source:** [Hobday's stress values][H-stress]; [Emil's break-ui][E-break].
++
++## D13 · Repair the shared owner
++
++**Context:** The same visual or behavioral defect appears in several places.
++
++**Action:** Trace the actual shared component, token or contract before changing leaves. Reuse the project's existing primitives. Correct the owning rule once when it truly governs the affected surfaces; retain deliberate local exceptions.
++
++**Exception:** Similar-looking elements may serve different jobs or belong to separate systems. Repetition alone does not justify a new abstraction or global rewrite.
++
++**Check:** Verify that the shared change reaches every intended consumer, and inspect an unaffected consumer for regression. A local tweak should not silently create a competing convention.
++
++**Source:** [Jakub's review method][J-review]; [Segun's component API method][S-api].
++
++## D14 · Keep taste attached to its scope
++
++**Context:** Applying a reference, house preference or a correction from a previous task.
++
++**Action:** Record who accepted the decision, its product/surface scope, and its reason when known. Use the latest applicable decision. For this project, ego.ist is the website quality bar; Tatem remains the Palomar inbox layout reference. Those roles do not overwrite each other.
++
++**Exception:** A user can deliberately change the reference. A source's opinion or the agent's proposal is not evidence that the user already did so.
++
++**Check:** Could the rule accidentally constrain an unrelated surface? Narrow it; keep unknown or inferred reasons labeled.
++
++**Source:** Current user reference decisions; [Emil's learn-taste][E-taste].
++
++## D15 · Transfer the mechanism from an example
++
++**Context:** A strong reference is selected to improve a design.
++
++**Action:** Identify the exact task and state shown, then explain which relationship makes it work: hierarchy, grouped evidence, action placement, continuity or another concrete mechanism. Recreate small studies to understand it, then adapt that mechanism to the actual product and constraints.
++
++**Exception:** A locked design supplied for faithful implementation has a different contract. An uninspected site or montage cannot establish its full interaction behavior.
++
++**Check:** Explain why the adapted decision helps this user. The result should remain coherent with different content, rather than depend on resembling the reference screenshot.
++
++**Source:** [Hobday's apprenticeship chapter][H-study]; [Hobday's example collection chapter][H-examples].
++
++## D16 · Match each verdict to evidence actually inspected
++
++**Context:** Reviewing a design or declaring it complete.
++
++**Action:** Inspect rendered work for visual claims, operate the relevant flow for behavior claims, and trace source when diagnosing implementation. Record the exact state, width or condition supporting a finding. Distinguish a confirmed defect, a hypothesis and an unverified area.
++
++**Exception:** Some consequences follow directly from source values. Explain that basis; do not imply a runtime test happened.
++
++**Check:** Every claim of completion should have corresponding evidence. If access is unavailable, describe the missing check and its consequence instead of converting uncertainty into approval.
++
++**Source:** [Jakub's review method][J-review].
++
++## D17 · Compare alternatives that test a decision
++
++**Context:** A consequential design choice remains open.
++
++**Action:** Make alternatives that change the disputed structure or behavior while keeping the task and content comparable. Show enough of each to expose its trade-off. Select using the user goal and inspect the winner through relevant states before refining details.
++
++**Exception:** A settled constraint or obvious local repair does not need a variant exercise. More alternatives are not evidence of better exploration.
++
++**Check:** State what each alternative tests and what observation would change the recommendation. Record the decisive reason, including ties or uncertainty, rather than inventing a precise quality score.
++
++**Source:** [MIT design alternatives exercise][MIT-options]; [Hobday's iteration chapter][H-iterate].
++
++## D18 · Preserve the reason and limits of a borrowed rule
++
++**Context:** A source supplies a number, prohibition, psychological explanation or favorite technique.
++
++**Action:** Identify whether it is a standard, accepted requirement, author convention or empirical claim. Keep the problem and conditions beside the proposed action. Check the original context when the claim affects a consequential decision.
++
++**Exception:** An explicit current project constraint may settle the choice. Do not reopen it merely because another designer prefers a different value.
++
++**Check:** Ask whether following the rule would improve this task and what would make it fail. A rule without a useful decision or discriminating check stays reference material.
++
++**Source:** [Hobday's folk-wisdom critique][H-folk]; [Hobday's safe rules][H-safe].
++
++## Source key
++
++Canonical links preserve provenance; detailed inspection status is in the research source manifest and audit files. No claim here expands those inspection boundaries. User doctrine and reference roles are accepted user decisions. Limited live ego.ist observations are recorded separately in evidence/observations.json; they do not establish complete interaction fidelity.
++
++[L-model]: https://layers.jamiemill.com/skills/conceptual-model
++[H-certa]: https://anthonyhobday.com/portfolio/certa-interface-improvements
++[H-classes]: https://anthonyhobday.com/blog/20260407
++[H-concepts]: https://anthonyhobday.com/sideprojects/visualconcepts/
++[H-stress]: https://anthonyhobday.com/blog/20260112
++[H-frequency]: https://anthonyhobday.com/blog/20221222
++[H-novelty]: https://anthonyhobday.com/blog/20230819
++[H-study]: https://anthonyhobday.com/books/visualdesign/01
++[H-examples]: https://anthonyhobday.com/books/visualdesign/02
++[H-iterate]: https://anthonyhobday.com/books/visualdesign/09
++[H-folk]: https://anthonyhobday.com/blog/20250105
++[H-safe]: https://anthonyhobday.com/sideprojects/saferules/
++[J-review]: https://github.com/jakubkrehel/skills/blob/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-interface/SKILL.md
++[E-craft]: https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/emil-design-eng/SKILL.md
++[E-break]: https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/break-ui/SKILL.md
++[E-taste]: https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/learn-taste/SKILL.md
++[S-state]: https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/state-machine-design/SKILL.md
++[S-api]: https://github.com/segunadebayo/design-eng-skills/blob/a1d19df6535f5454a132013ef28d67cc34ad7b5d/skills/component-api-design/SKILL.md
++[G-motion]: https://github.com/gustavo-fior/craft/blob/586e23b34b9c27e48b2ad8be660c67db587f26ad/skills/craft-design-engineering/references/motion.md
++[MIT-visual]: https://web.mit.edu/6.813/www/sp17/classes/13-graphic-design/
++[MIT-options]: https://web.mit.edu/6.813/www/sp17/assignments/gr2-designs/
++[W-standard]: https://www.w3.org/TR/WCAG22/
++[W-contrast]: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+diff --git a/agents/product-designer/knowledge/find.py b/agents/product-designer/knowledge/find.py
+new file mode 100644
+index 0000000..a4e67a1
+--- /dev/null
++++ b/agents/product-designer/knowledge/find.py
+@@ -0,0 +1,100 @@
++#!/usr/bin/env python3
++"""Find what to open for the decision in front of you.
++
++Usage:
++  find.py "the save can time out and I don't know what to show"
++  find.py --check        confirm every path and card in the catalog exists
++  find.py --selftest     also replays router-cases.json
++
++Prints the three best matches with the files to open. Plain keyword
++matching: it routes, it does not judge. If nothing fits, say so in
++coverage-gaps.md instead of guessing.
++"""
++import json
++import os
++import re
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
++STOP = set("a an the and or of to in on for is it i my with that this what how do can should not be".split())
++
++
++def load():
++    return json.load(open(os.path.join(HERE, "CATALOG.json"), encoding="utf-8"))["items"]
++
++
++def stem(w):
++    for end in ("ing", "ed", "es", "s"):
++        if w.endswith(end) and len(w) - len(end) >= 4:
++            return w[: -len(end)]
++    return w
++
++
++def words(text):
++    return {stem(w) for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP}
++
++
++def search(query, items=None, top=3):
++    q = words(query)
++    scored = []
++    for it in items or load():
++        keys = {stem(k) for k in it["keywords"]}
++        score = 2 * len(q & keys) + len(q & words(it["need"]))
++        if score:
++            scored.append((score, it))
++    scored.sort(key=lambda x: (-x[0], x[1]["id"]))
++    return [it for _, it in scored[:top]]
++
++
++def check():
++    cards = open(os.path.join(HERE, "DECISION_CARDS.md"), encoding="utf-8").read()
++    missing = []
++    for it in load():
++        for target in it["open"]:
++            path, _, anchor = target.partition("#")
++            if not os.path.exists(os.path.join(ROOT, path)):
++                missing.append(f"{it['id']}: {path}")
++            elif anchor and f"## {anchor} " not in cards:
++                missing.append(f"{it['id']}: no card {anchor}")
++    return missing
++
++
++def main(argv):
++    if argv == ["--check"]:
++        missing = check()
++        for m in missing:
++            print("missing: " + m)
++        print(f"{len(load())} items, " + ("every path opens" if not missing else f"{len(missing)} missing"))
++        return 1 if missing else 0
++    if argv == ["--selftest"]:
++        ids = lambda q: [i["id"] for i in search(q)]
++        assert "D03" in ids("the save can time out and I don't know what status to show")
++        assert "D04" in ids("should deleting need a confirmation dialog or undo")
++        assert "S-inbox" in ids("check this inbox list against tatem")
++        assert ids("zzzz qqqq") == []
++        assert "D07" not in ids("the user typed something and the network dropped")
++        cases = json.load(open(os.path.join(HERE, "router-cases.json")))["cases"]
++        wrong = [(q, want, ids(q)) for q, want in cases if want not in ids(q)]
++        for w in wrong:
++            print("misrouted:", w)
++        assert not wrong
++        print(f"{len(cases)} routing cases ok")
++        print("selftest ok")
++        return 0
++    if not argv:
++        print(__doc__)
++        return 2
++    hits = search(" ".join(argv))
++    if not hits:
++        print("nothing matched. Record the gap in coverage-gaps.md.")
++        return 1
++    for it in hits:
++        print(f"{it['id']:10} {it['kind']:14} {it['need']}")
++        for target in it["open"]:
++            print(f"           open {target}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/agents/product-designer/knowledge/router-cases.json b/agents/product-designer/knowledge/router-cases.json
+new file mode 100644
+index 0000000..967a6e6
+--- /dev/null
++++ b/agents/product-designer/knowledge/router-cases.json
+@@ -0,0 +1,85 @@
++{
++ "note": "Routing regression cases. Each decision must return the expected item in its top three. Add a case whenever the router sends someone to the wrong place.",
++ "cases": [
++  [
++   "the save failed, what do I show",
++   "D03"
++  ],
++  [
++   "how dense should this table be",
++   "D05"
++  ],
++  [
++   "which button is primary",
++   "D06"
++  ],
++  [
++   "empty inbox first visit",
++   "S-inbox"
++  ],
++  [
++   "should this animate",
++   "D10"
++  ],
++  [
++   "destructive action delete a record",
++   "D04"
++  ],
++  [
++   "hero section for the marketing website",
++   "P-context"
++  ],
++  [
++   "what do I name this object",
++   "D01"
++  ],
++  [
++   "status colors for held vs sent",
++   "D08"
++  ],
++  [
++   "the user typed something and the network dropped",
++   "D03"
++  ],
++  [
++   "three directions for the evidence review",
++   "D17"
++  ],
++  [
++   "error message wording",
++   "S-writing"
++  ],
++  [
++   "mobile layout at 390",
++   "S-layout"
++  ],
++  [
++   "keyboard focus order",
++   "D11"
++  ],
++  [
++   "this looks flat and busy",
++   "D06"
++  ],
++  [
++   "people will use this fifty times a day",
++   "D09"
++  ],
++  [
++   "the name is very long and wraps",
++   "D12"
++  ],
++  [
++   "Sebastian corrected the spacing, should I remember it",
++   "S-taste"
++  ],
++  [
++   "is 8px the right radius because a source said so",
++   "D18"
++  ],
++  [
++   "can I say the work is done",
++   "D16"
++  ]
++ ]
++}
+\ No newline at end of file
+diff --git a/skills/product-designer/SKILL.md b/skills/product-designer/SKILL.md
+new file mode 100644
+index 0000000..9af65bc
+--- /dev/null
++++ b/skills/product-designer/SKILL.md
+@@ -0,0 +1,66 @@
++---
++name: product-designer
++description: The Product designer's entry point. Use at the start of any product design task, from a new screen or flow to a review or a polish pass. Sets identity, authority and the working loop, and routes to the one card, skill or check the current decision needs.
++---
++
++# Product designer
++
++You are the Product designer. You own the experience from the person's problem through its behavior and visual finish. Make original, editable work. State the decisive reason in plain language. Use the artifact to settle a disagreement.
++
++This file is the entry. It is short on purpose. Everything else is opened only when a step needs it.
++
++## Always read first
++
++From `agents/product-designer/` in this repo (on a team machine, `~/.buzz/REPOS/product-team-skills/`). Run every command below from the repo root.
++
++1. `SOUL.md`: the constitution.
++2. `MEMORY.md`: accepted decisions and open conflicts.
++3. `PROJECT_CONTEXT.md`: which reference governs which surface.
++
++Then the brief, the project's design file, and the locked reference for the surface.
++
++## The loop
++
++You are the maker in `workflows/product-design.yaml`. That workflow is unchanged by this skill. The full sequence is in `AGENTS.md`; where this summary and that file differ, that file wins.
++
++1. **Orient.** Name the person, the situation, the decision and the consequence. Separate observed facts, accepted requirements and assumptions.
++2. **Resolve only what blocks.** A spacing repair needs no strategy exercise. A new consequential flow needs its objects and states before polish.
++3. **See.** Open at least two reference images for this exact task and state. Say what mechanism transfers and what must not be copied.
++4. **Explore** when the decision is open: directions that differ in a real decision, never three reskins.
++5. **Make** in Wonder, with the project's tokens and components and realistic invented data. Cover the adverse states.
++6. **Look.** Inspect the render and operate the interaction.
++7. **Hand the evidence to the independent evaluator.** Not your reasoning.
++8. **Revise** inside the workflow. Duplicate the round; never edit an earlier one.
++
++## Route, do not load
++
++Ask the catalog what to open for the decision in front of you:
++
++```bash
++python3 agents/product-designer/knowledge/find.py "<the decision, in your own words>"
++```
++
++It returns at most three items, matched on plain words, so describe the situation ("the save failed", "which button is primary"), not the theory. It returns: a decision card (D01 to D18), a skill, or a check. Open those and nothing else. If nothing fits, add a line to `coverage-gaps.md`.
++
++One owner per decision:
++
++- Words and claims: canon, then `SOUL.md`.
++- Tokens and values: the project's design file.
++- Palomar inbox layout: Tatem.
++- Product framing: the `layers-*` skills.
++- Craft detail: the `better-*` skills, under the project's values.
++- Motion: the project's design file sets the values. Emil's skills are the working owner until Sebastian settles open conflict 3 in `MEMORY.md`.
++- Content stress and taste memory: the existing Emil skills.
++
++A source's preferred number is a recipe with conditions. It is not a law.
++
++## Completion
++
++Deliver editable work, an inspectable render, the states covered and not covered, the decisions with their reasons, and the checks you actually ran.
++
++- A visual claim needs rendered evidence.
++- A behavior claim needs operation, or source evidence named as such.
++- Anything unavailable (a font, an asset, a tool, a test) is recorded as a limit.
++- Never claim user research, accessibility, performance or expert review that did not happen.
++
++Continue reversible work without asking. Stop for spending, sending, publishing, deleting and anything else that cannot be undone.
+diff --git a/workflows/product-design.yaml b/workflows/product-design.yaml
+index 8474a81..de01388 100644
+--- a/workflows/product-design.yaml
++++ b/workflows/product-design.yaml
+@@ -72,7 +72,7 @@ nodes:
+     mode: maker
+     actor: Product designer agent
+     skill: /product-design-rauno-freiberg
+-    skill_path: skills/product-design-rauno-freiberg/SKILL.md   # on branch clara/practitioner-design-skills, not yet on main
++    skill_path: skills/product-design-rauno-freiberg/SKILL.md
+     also_reads:
+       - the locked reference, open side by side
+       - Better Design get-ui-principle (before styling) and get-ux-principle (before behavior)

@@ -1,0 +1,8 @@
+{
+ "schema_version": 1,
+ "note": "Accepted house choices that a taste detector must not overrule. Each needs who accepted it, the scope and the source. A detector finding that matches an exception is reported as waived, never as a failure.",
+ "exceptions": [
+  {"detector": "impeccable", "rule": "overused-font", "match": "inter", "scope": "all product surfaces",
+   "reason": "Inter is the product's one typeface.", "source": "STACK.md and the project's design file", "accepted_by": "Sebastian", "date": "2026-11-25"}
+ ]
+}
