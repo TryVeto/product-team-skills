@@ -54,6 +54,10 @@ One owner per decision:
 
 A source's preferred number is a recipe with conditions. It is not a law.
 
+## When the task is a flow, not a screen
+
+A loose brief that asks for something people operate (a calendar, a review flow, a form) ends in a working prototype, a recorded gallery of its core flows and an engineer handoff. The contract is `agents/product-designer/END_TO_END.md`. Read it before you build.
+
 ## Completion
 
 Deliver editable work, an inspectable render, the states covered and not covered, the decisions with their reasons, and the checks you actually ran.
