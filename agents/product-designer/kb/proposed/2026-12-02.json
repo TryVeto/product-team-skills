@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Proposed rule records, 2026-12-02. Not loaded by the sidecar. Mined from Vercel's Web Interface Guidelines, userinterface-wiki, raphaelsalaja/skills and Google Chrome's Modern Web Guidance, and checked against rules.json and 2026-11-28.json for overlap. Sebastian accepts each one; accepted code rules need a gate line before going live, accepted jev rules move to rules.json as 'calibrating'. Wording is ours; each source is linked.",
+  "note": "Proposed rule records, 2026-12-02. Not loaded by the sidecar. Mined from Vercel's Web Interface Guidelines, userinterface-wiki, raphaelsalaja/skills and Google Chrome's Modern Web Guidance, and checked against rules.json and 2026-11-28.json for overlap. Sebastian accepts each one; accepted code rules need a gate line before going live, accepted jev rules move to rules.json as 'calibrating'. Wording is ours; each source is linked. R-140 was added later the same day. It settles userinterface-wiki's 300ms cap against the 500ms full-width sheet in emilkowalski/skills@cdc447ac (skills/gestures/SKILL.md): the cap holds everywhere except edge-attached sheets.",
   "rules": [
     {
       "id": "R-052",
@@ -749,6 +749,36 @@
         "fail": [
           "A date filter ships with saved views and a new settings page",
           "A new component duplicates one the kit already has"
+        ]
+      }
+    },
+    {
+      "id": "R-140",
+      "title": "Motion the user starts ends within 300ms, except edge sheets",
+      "rule": "Motion that answers a click, tap or key finishes within 300ms. The one exception is a full-width sheet or drawer attached to a screen edge, which may take up to 500ms on the steep iOS curve, cubic-bezier(0.32, 0.72, 0, 1). A small floating drawer is not an edge sheet and keeps the 300ms limit.",
+      "applies_to": [
+        "any"
+      ],
+      "checker": "jev",
+      "question": {
+        "instructions": "Does every animation the user triggers finish within 300ms, apart from full-width edge-attached sheets on the iOS sheet curve, which may run to 500ms?",
+        "criteria": {
+          "true": "User-triggered motion ends within 300ms, or it is a full-width edge sheet on cubic-bezier(0.32, 0.72, 0, 1) at 500ms or less",
+          "false": "A menu, dialog, floating drawer or button animates longer than 300ms, or an edge sheet runs past 500ms or uses a slow-starting curve"
+        }
+      },
+      "severity": "minor",
+      "threshold": 0.8,
+      "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/duration-max-300ms.md",
+      "status": "proposed",
+      "examples": {
+        "pass": [
+          "Full-width bottom sheet opens in 500ms on cubic-bezier(0.32, 0.72, 0, 1)",
+          "Floating drawer opens in 200ms"
+        ],
+        "fail": [
+          "Dropdown menu opens in 450ms",
+          "Small floating drawer copies the 500ms sheet timing"
         ]
       }
     }
