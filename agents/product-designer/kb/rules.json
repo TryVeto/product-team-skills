@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Rule records for the design sidecar. See checks/SIDECAR.md. Code rules are live. Jev rules stay 'calibrating' until each has two pass and two fail examples and has been run against them.",
+ "note": "Rule records for the design sidecar. See checks/SIDECAR.md. Live code rules run their gate. A code rule marked 'calibrating' is accepted but its gate line is not built yet; the sidecar reports it as 'not built' and never scores or blocks on it. Jev rules stay 'calibrating' until each has two pass and two fail examples and has been run against them.",
  "rules": [
   {
    "id": "R-001",
@@ -662,6 +662,776 @@
     "fail": [
      "Copying Microsoft's form controls because Outlook is the shape reference",
      "Missive's calendar for an Outlook audience"
+    ]
+   }
+  },
+  {
+   "id": "R-052",
+   "title": "Ellipsis is one character",
+   "rule": "Menus that open a follow-up and loading labels end in the single ellipsis character, never three dots.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "copy:three-dot ellipsis",
+   "severity": "polish",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Rename…",
+     "Loading…"
+    ],
+    "fail": [
+     "Rename...",
+     "Saving..."
+    ]
+   }
+  },
+  {
+   "id": "R-053",
+   "title": "Navigation is a link",
+   "rule": "Anything that goes to another page is an <a href>, so it can open in a new tab and be copied. Click handlers on divs or buttons never navigate.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:navigation without anchor",
+   "severity": "serious",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "<a href=\"/cases/42\">Case 42</a>",
+     "<Link href=\"/settings\">Settings</Link>"
+    ],
+    "fail": [
+     "<div onClick={()=>router.push(\"/cases/42\")}>Case 42</div>",
+     "<button onClick={()=>location.assign(\"/settings\")}>Settings</button>"
+    ]
+   }
+  },
+  {
+   "id": "R-054",
+   "title": "Animate transform and opacity only",
+   "rule": "Transitions and keyframes move transform and opacity. Width, height, top, left and margin are never animated.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:animated layout property",
+   "severity": "serious",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     ".sheet{transition:transform 200ms ease-out}",
+     ".toast{transition:opacity 150ms,transform 150ms}"
+    ],
+    "fail": [
+     ".sheet{transition:height 200ms}",
+     ".panel{transition:left 300ms ease}"
+    ]
+   }
+  },
+  {
+   "id": "R-055",
+   "title": "Images reserve their space",
+   "rule": "Every <img> and video carries width and height, or a set aspect-ratio, so the page never jumps when it loads.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:media without dimensions",
+   "severity": "polish",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "<img src=\"map.png\" width=\"640\" height=\"360\" alt=\"Route map\">",
+     ".thumb{aspect-ratio:16/9}"
+    ],
+    "fail": [
+     "<img src=\"map.png\" alt=\"Route map\">",
+     "<video src=\"clip.mp4\"></video>"
+    ]
+   }
+  },
+  {
+   "id": "R-056",
+   "title": "Fields say what they hold",
+   "rule": "Inputs carry the right type, name, autocomplete and inputmode, so the keyboard, autofill and password managers work.",
+   "applies_to": [
+    "form"
+   ],
+   "checker": "code",
+   "check": "markup:input without type or autocomplete",
+   "severity": "polish",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "<input type=\"email\" name=\"email\" autocomplete=\"email\">",
+     "<input name=\"badge\" inputmode=\"numeric\" autocomplete=\"off\">"
+    ],
+    "fail": [
+     "<input name=\"email\">",
+     "<input type=\"text\" name=\"phone\">"
+    ]
+   }
+  },
+  {
+   "id": "R-057",
+   "title": "Dark themes declare it",
+   "rule": "A dark theme sets color-scheme: dark on <html>, so scrollbars, form controls and the browser chrome match.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:dark theme without color-scheme",
+   "severity": "polish",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     ":root[data-theme=\"dark\"]{color-scheme:dark}",
+     "<meta name=\"color-scheme\" content=\"light dark\">"
+    ],
+    "fail": [
+     ":root[data-theme=\"dark\"]{--bg:#111}",
+     "html.dark{background:#000}"
+    ]
+   }
+  },
+  {
+   "id": "R-058",
+   "title": "Native selects set their colors",
+   "rule": "A native <select> sets both background-color and color, because Windows draws its options with system colors otherwise.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:select without explicit colors",
+   "severity": "polish",
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "select{background-color:var(--color-surface);color:var(--color-text)}",
+     "select,option{background-color:var(--color-surface);color:var(--color-text)}"
+    ],
+    "fail": [
+     "select{color:var(--color-text)}",
+     "select{border:1px solid var(--color-border)}"
+    ]
+   }
+  },
+  {
+   "id": "R-059",
+   "title": "Overlays use the top layer",
+   "rule": "Blocking overlays are a <dialog> opened as modal and the rest use popover, unless the kit provides them. No portals stacked by z-index, no hand-written focus traps.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:role dialog outside dialog element",
+   "severity": "serious",
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "<dialog id=\"confirm\" aria-labelledby=\"confirm-title\">…</dialog>",
+     "<div popover id=\"filters\">…</div>"
+    ],
+    "fail": [
+     "<div role=\"dialog\" aria-modal=\"true\" style=\"z-index:9999\">…</div>",
+     "<div class=\"modal-portal\">…</div>"
+    ]
+   }
+  },
+  {
+   "id": "R-060",
+   "title": "Destructive buttons are never the default",
+   "rule": "A button that deletes or discards never has autofocus and is never what Enter triggers. Focus starts on Cancel.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:autofocus on destructive button",
+   "severity": "blocking",
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "<button autofocus>Cancel</button><button class=\"danger\">Delete case</button>",
+     "<button>Keep draft</button><button class=\"danger\">Discard</button>"
+    ],
+    "fail": [
+     "<button class=\"danger\" autofocus>Delete case</button>",
+     "<form onSubmit={deleteCase}><button type=\"submit\">Delete</button></form>"
+    ]
+   }
+  },
+  {
+   "id": "R-061",
+   "title": "Text follows the system text size",
+   "rule": "Type is set in rem and line-height is unitless, so a reader's own text size setting scales the whole layout without clipping.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "code",
+   "check": "markup:font-size in px",
+   "severity": "polish",
+   "source": "https://github.com/GoogleChrome/modern-web-guidance Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "body{font-size:1rem;line-height:1.5}",
+     ".label{font-size:0.8125rem}"
+    ],
+    "fail": [
+     "body{font-size:16px;line-height:24px}",
+     ".label{font-size:13px}"
+    ]
+   }
+  },
+  {
+   "id": "R-123",
+   "title": "Destructive actions confirm or can be undone",
+   "rule": "Deleting, discarding or sending something that cannot be taken back asks first, or offers Undo for a few seconds. Routine actions do neither.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Can every action that cannot be taken back be stopped before or undone after?",
+    "criteria": {
+     "true": "Each irreversible action asks first or offers Undo, and routine actions do neither",
+     "false": "An irreversible action runs on one press with no undo, or routine actions ask for confirmation"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Delete case → dialog naming the case, with Cancel and Delete case",
+     "Archive → toast with Undo for 8 seconds"
+    ],
+    "fail": [
+     "Delete case runs on one click with no undo",
+     "Every Save opens an Are you sure dialog"
+    ]
+   }
+  },
+  {
+   "id": "R-124",
+   "title": "Errors sit by the field and take focus",
+   "rule": "A form shows each error next to its field. On submit, focus moves to the first field in error.",
+   "applies_to": [
+    "form"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "When a form is submitted with errors, are they shown by their fields with focus on the first?",
+    "criteria": {
+     "true": "Each error sits next to its field and focus moves to the first one",
+     "false": "Errors appear only in a banner or toast, or focus stays where it was"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Badge number field turns red with 'Badge numbers are 5 digits' under it; focus lands there",
+     "Two errors: both shown inline, focus on the first"
+    ],
+    "fail": [
+     "A banner at the top lists errors and focus stays on Submit",
+     "Errors appear only in a toast that disappears"
+    ]
+   }
+  },
+  {
+   "id": "R-125",
+   "title": "Busy buttons keep their label",
+   "rule": "A submit button stays enabled until the request starts, then shows a spinner beside its original label and blocks a second press.",
+   "applies_to": [
+    "form"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does each submit button keep its label while busy and stay enabled until the request starts?",
+    "criteria": {
+     "true": "The label stays beside a spinner, and the button is pressable until the request begins",
+     "false": "The label is replaced by a bare spinner, or the button is disabled with no reason given"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "'Save' becomes spinner + 'Save' while saving",
+     "Submit enabled with empty fields, so pressing it shows what is missing"
+    ],
+    "fail": [
+     "'Save' becomes a bare spinner",
+     "Submit stays disabled with no reason until every field is valid"
+    ]
+   }
+  },
+  {
+   "id": "R-126",
+   "title": "The address holds the view",
+   "rule": "Filters, tabs, sort order and the open page live in the URL, so a view can be shared, bookmarked and restored with Back.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Do filters, tabs, sort and page survive a reload, a shared link and Back?",
+    "criteria": {
+     "true": "The URL carries the view's state and Back restores it",
+     "false": "Reloading or sharing loses the filters, tab or page"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "/cases?status=open&sort=updated opens the same list for a colleague",
+     "Back returns to the same tab and scroll position"
+    ],
+    "fail": [
+     "Filters reset on reload",
+     "Tabs switch without changing the URL"
+    ]
+   }
+  },
+  {
+   "id": "R-127",
+   "title": "Typed work is never lost by accident",
+   "rule": "Leaving a changed form asks first. A dialog holding input closes only from its own buttons or Escape, never from a click outside.",
+   "applies_to": [
+    "form"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Can typed work be lost by navigating away or clicking outside a dialog?",
+    "criteria": {
+     "true": "Leaving a changed form asks first, and dialogs with input ignore outside clicks",
+     "false": "Typed input disappears without a warning"
+    }
+   },
+   "severity": "blocking",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Navigating away from an edited report asks to keep or discard",
+     "Clicking the backdrop of a note dialog with text does nothing"
+    ],
+    "fail": [
+     "A half-written note vanishes when the user clicks outside the dialog",
+     "Switching tabs drops an unsaved form without warning"
+    ]
+   }
+  },
+  {
+   "id": "R-128",
+   "title": "One dialog at a time, none on arrival",
+   "rule": "A dialog never opens on top of another, and none opens when a page loads. Startup problems show inline.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does any dialog open on another dialog or when a page loads?",
+    "criteria": {
+     "true": "At most one dialog is open, and none opens on arrival",
+     "false": "A dialog stacks on a dialog, or a modal opens on page load"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "A confirm inside a dialog replaces its body",
+     "Offline on load shows cached data with a quiet inline note"
+    ],
+    "fail": [
+     "Delete inside an edit dialog opens a second dialog",
+     "A What's new modal greets every visit"
+    ]
+   }
+  },
+  {
+   "id": "R-129",
+   "title": "Dialogs name themselves and show the way out",
+   "rule": "Every dialog takes its name from a visible heading and has a visible Close or Cancel button. Escape alone is not a way out on touch.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does every dialog have a visible heading for its name and a visible way to close it?",
+    "criteria": {
+     "true": "Each dialog is named by its heading and has a Close or Cancel button",
+     "false": "A dialog has no visible heading, or closes only by Escape, swipe or backdrop"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Heading 'Reassign case' with Cancel and Reassign buttons",
+     "Sheet with a visible Close button"
+    ],
+    "fail": [
+     "A dialog announced only as 'dialog'",
+     "A sheet that closes only by swiping or Escape"
+    ]
+   }
+  },
+  {
+   "id": "R-130",
+   "title": "Tooltips hold a short label",
+   "rule": "A tooltip holds a few words and nothing to click. The first one waits a moment; neighbours then show at once. Help that matters is inline, not in a tooltip.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Do tooltips hold only a short label, with needed help shown inline?",
+    "criteria": {
+     "true": "Tooltips are a few words with nothing to click, and required guidance is inline",
+     "false": "A tooltip holds a link or button, or the only explanation of a needed step"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Icon button 'Export' with a tooltip 'Export'",
+     "Inline hint under a field explains the format"
+    ],
+    "fail": [
+     "Tooltip containing a 'Learn more' link",
+     "The only explanation of a required field hides in a tooltip"
+    ]
+   }
+  },
+  {
+   "id": "R-131",
+   "title": "Loading looks like what loads",
+   "rule": "A skeleton has the shape and size of the content it stands for, so nothing moves when data arrives. A blank screen never stands in for loading.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "While data loads, does the screen show placeholders shaped like the final content?",
+    "criteria": {
+     "true": "The skeleton matches the final layout, so nothing moves when data arrives",
+     "false": "A blank screen or lone spinner, then content that shifts the page"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-doherty-perceived-speed.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Table skeleton with the same rows, columns and heights",
+     "Card skeleton with title and two lines at final size"
+    ],
+    "fail": [
+     "A centred spinner, then a table that pushes the page down",
+     "Nothing on screen until the request returns"
+    ]
+   }
+  },
+  {
+   "id": "R-132",
+   "title": "Layouts survive real data",
+   "rule": "Every text slot holds the shortest, the longest and an empty real value without breaking. Long names truncate with a way to read them; flex children that truncate get min-width 0.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does each text slot hold the shortest, longest and empty real values without breaking?",
+    "criteria": {
+     "true": "Long values truncate with a way to read them, and empty values show a word",
+     "false": "Long values overflow or push columns off screen, or empty values collapse the row"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/stress/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "A 60-character name truncates and shows in full on hover and in the detail view",
+     "An empty notes field shows 'No notes'"
+    ],
+    "fail": [
+     "A long address pushes the action column off screen",
+     "An empty title leaves a zero-height row"
+    ]
+   }
+  },
+  {
+   "id": "R-133",
+   "title": "Motion explains a change, or it goes",
+   "rule": "Something moves only to show where it came from or what changed. Frequent actions and keyboard-driven changes get no animation.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does each animation show where something came from or what changed?",
+    "criteria": {
+     "true": "Every animation explains a change, and frequent actions are instant",
+     "false": "Animation plays for decoration, on page load, or on frequent or keyboard-driven actions"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/appropriate-no-decorative.md ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/animate/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "A row slides out when archived, so the user sees where it went",
+     "Command palette opens instantly, every time"
+    ],
+    "fail": [
+     "Cards bounce in on every page load",
+     "A 300ms fade on each keystroke-driven filter"
+    ]
+   }
+  },
+  {
+   "id": "R-134",
+   "title": "Exits are quicker than entrances",
+   "rule": "An overlay leaves faster than it arrived and eases in on exit, so closing never holds the user up.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does each overlay leave faster than it arrived?",
+    "criteria": {
+     "true": "Exit duration is shorter than entrance, with an ease-in curve",
+     "false": "Closing takes as long as opening or longer"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/easing-exit-ease-in.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Dialog enters in 200ms ease-out, leaves in 150ms ease-in",
+     "Toast leaves in 120ms"
+    ],
+    "fail": [
+     "Dialog takes 400ms to close",
+     "Menu exit uses the same slow curve as its entrance"
+    ]
+   }
+  },
+  {
+   "id": "R-135",
+   "title": "Dark mode is its own palette",
+   "rule": "Dark mode uses its own tokens chosen for contrast on dark surfaces, not inverted light colors. Contrast rises on hover, focus and press.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Is the dark theme its own palette, with contrast rising on hover, focus and press?",
+    "criteria": {
+     "true": "Dark tokens are chosen for dark surfaces and interaction raises contrast",
+     "false": "Colors are inverted from light, or hover lowers contrast"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/color/SKILL.md ; https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Dark surfaces step lighter as they rise; status colors desaturated for dark",
+     "Focused row gains contrast in both themes"
+    ],
+    "fail": [
+     "filter:invert(1) on the light theme",
+     "Hover makes a dark row dimmer"
+    ]
+   }
+  },
+  {
+   "id": "R-136",
+   "title": "Dates and numbers follow the reader",
+   "rule": "Dates, times, numbers and currency are formatted for the reader's locale and time zone, never hand-built strings.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Are dates, times and numbers formatted for the reader's locale and time zone?",
+    "criteria": {
+     "true": "Formatting goes through the locale and zone of the reader",
+     "false": "A fixed date pattern or server time zone is shown to everyone"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Intl.DateTimeFormat for '2 Dec 2026, 14:05' in the user's locale",
+     "Counts use Intl.NumberFormat: 1,204"
+    ],
+    "fail": [
+     "`${m}/${d}/${y}` for every user",
+     "Times shown in server UTC with no zone"
+    ]
+   }
+  },
+  {
+   "id": "R-137",
+   "title": "Fewer choices up front",
+   "rule": "A menu or form shows the few options most people use; the rest sit behind one clear step.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Do menus and forms lead with the few common options?",
+    "criteria": {
+     "true": "Common options come first and the rest sit behind one clear step",
+     "false": "Many options of equal weight are shown at once"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-hicks-minimize-choices.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Export shows PDF and CSV; 'More formats…' holds the rest",
+     "Advanced filters collapsed by default"
+    ],
+    "fail": [
+     "A 14-item dropdown with equal weight",
+     "Every setting on one long page"
+    ]
+   }
+  },
+  {
+   "id": "R-138",
+   "title": "Every action answers within 400ms",
+   "rule": "Each press shows a response within 400ms: the change itself, an optimistic update or a progress state. Mutations aim for under 500ms end to end.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does every press show a response within 400ms?",
+    "criteria": {
+     "true": "The change, an optimistic update or a progress state appears within 400ms",
+     "false": "A press shows nothing until the server answers"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-doherty-under-400ms.md ; https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Mark done updates the row at once and reconciles on response",
+     "Upload shows progress immediately"
+    ],
+    "fail": [
+     "Pressing Save shows nothing for two seconds",
+     "A toggle waits for the server before moving"
+    ]
+   }
+  },
+  {
+   "id": "R-139",
+   "title": "Ship the smallest thing that does the job",
+   "rule": "A design adds only what the request needs. New controls, options and screens nobody asked for are removed before review.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does the design add only what the request needs?",
+    "criteria": {
+     "true": "Every new control or screen traces to the request",
+     "false": "Controls, options or screens appear that nobody asked for"
+    }
+   },
+   "severity": "serious",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/restraint/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "The ask was a date filter; the change adds a date filter",
+     "A one-off need is solved with an existing control"
+    ],
+    "fail": [
+     "A date filter ships with saved views and a new settings page",
+     "A new component duplicates one the kit already has"
+    ]
+   }
+  },
+  {
+   "id": "R-140",
+   "title": "Motion the user starts ends within 300ms, except edge sheets",
+   "rule": "Motion that answers a click, tap or key finishes within 300ms. The one exception is a full-width sheet or drawer attached to a screen edge, which may take up to 500ms on the steep iOS curve, cubic-bezier(0.32, 0.72, 0, 1). A small floating drawer is not an edge sheet and keeps the 300ms limit.",
+   "applies_to": [
+    "any"
+   ],
+   "checker": "jev",
+   "question": {
+    "instructions": "Does every animation the user triggers finish within 300ms, apart from full-width edge-attached sheets on the iOS sheet curve, which may run to 500ms?",
+    "criteria": {
+     "true": "User-triggered motion ends within 300ms, or it is a full-width edge sheet on cubic-bezier(0.32, 0.72, 0, 1) at 500ms or less",
+     "false": "A menu, dialog, floating drawer or button animates longer than 300ms, or an edge sheet runs past 500ms or uses a slow-starting curve"
+    }
+   },
+   "severity": "polish",
+   "threshold": 0.8,
+   "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/duration-max-300ms.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
+   "status": "calibrating",
+   "examples": {
+    "pass": [
+     "Full-width bottom sheet opens in 500ms on cubic-bezier(0.32, 0.72, 0, 1)",
+     "Floating drawer opens in 200ms"
+    ],
+    "fail": [
+     "Dropdown menu opens in 450ms",
+     "Small floating drawer copies the 500ms sheet timing"
     ]
    }
   }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Proposed rule records, 2026-12-02. Not loaded by the sidecar. Mined from Vercel's Web Interface Guidelines, userinterface-wiki, raphaelsalaja/skills and Google Chrome's Modern Web Guidance, and checked against rules.json and 2026-11-28.json for overlap. Sebastian accepts each one; accepted code rules need a gate line before going live, accepted jev rules move to rules.json as 'calibrating'. Wording is ours; each source is linked. R-140 was added later the same day. It settles userinterface-wiki's 300ms cap against the 500ms full-width sheet in emilkowalski/skills@cdc447ac (skills/gestures/SKILL.md): the cap holds everywhere except edge-attached sheets.",
+  "note": "Proposed rule records, 2026-12-02. Not loaded by the sidecar. Mined from Vercel's Web Interface Guidelines, userinterface-wiki, raphaelsalaja/skills and Google Chrome's Modern Web Guidance, and checked against rules.json and 2026-11-28.json for overlap. Sebastian accepts each one; accepted code rules need a gate line before going live, accepted jev rules move to rules.json as 'calibrating'. Wording is ours; each source is linked. R-140 was added later the same day. It settles userinterface-wiki's 300ms cap against the 500ms full-width sheet in emilkowalski/skills@cdc447ac (skills/gestures/SKILL.md): the cap holds everywhere except edge-attached sheets. All 28 accepted by Sebastian 2026-12-02 and moved to rules.json as 'calibrating'.",
   "rules": [
     {
       "id": "R-052",
@@ -13,7 +13,7 @@
       "check": "copy:three-dot ellipsis",
       "severity": "minor",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -37,7 +37,7 @@
       "check": "markup:navigation without anchor",
       "severity": "major",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -61,7 +61,7 @@
       "check": "markup:animated layout property",
       "severity": "major",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -85,7 +85,7 @@
       "check": "markup:media without dimensions",
       "severity": "minor",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -109,7 +109,7 @@
       "check": "markup:input without type or autocomplete",
       "severity": "minor",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -133,7 +133,7 @@
       "check": "markup:dark theme without color-scheme",
       "severity": "minor",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -157,7 +157,7 @@
       "check": "markup:select without explicit colors",
       "severity": "minor",
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -181,7 +181,7 @@
       "check": "markup:role dialog outside dialog element",
       "severity": "major",
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -205,7 +205,7 @@
       "check": "markup:autofocus on destructive button",
       "severity": "blocking",
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -229,7 +229,7 @@
       "check": "markup:font-size in px",
       "severity": "minor",
       "source": "https://github.com/GoogleChrome/modern-web-guidance",
-      "status": "proposed",
+      "status": "accepted",
       "gate_candidate": true,
       "examples": {
         "pass": [
@@ -260,7 +260,7 @@
       "severity": "blocking",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Delete case → dialog naming the case, with Cancel and Delete case",
@@ -290,7 +290,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Badge number field turns red with 'Badge numbers are 5 digits' under it; focus lands there",
@@ -320,7 +320,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "'Save' becomes spinner + 'Save' while saving",
@@ -350,7 +350,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "/cases?status=open&sort=updated opens the same list for a colleague",
@@ -380,7 +380,7 @@
       "severity": "blocking",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Navigating away from an edited report asks to keep or discard",
@@ -410,7 +410,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "A confirm inside a dialog replaces its body",
@@ -440,7 +440,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Heading 'Reassign case' with Cancel and Reassign buttons",
@@ -470,7 +470,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Icon button 'Export' with a tooltip 'Export'",
@@ -500,7 +500,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-doherty-perceived-speed.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Table skeleton with the same rows, columns and heights",
@@ -530,7 +530,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/stress/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "A 60-character name truncates and shows in full on hover and in the detail view",
@@ -560,7 +560,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/appropriate-no-decorative.md ; https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/animate/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "A row slides out when archived, so the user sees where it went",
@@ -590,7 +590,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/easing-exit-ease-in.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Dialog enters in 200ms ease-out, leaves in 150ms ease-in",
@@ -620,7 +620,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/color/SKILL.md ; https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Dark surfaces step lighter as they rise; status colors desaturated for dark",
@@ -650,7 +650,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Intl.DateTimeFormat for '2 Dec 2026, 14:05' in the user's locale",
@@ -680,7 +680,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-hicks-minimize-choices.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Export shows PDF and CSV; 'More formats…' holds the rest",
@@ -710,7 +710,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/ux-doherty-under-400ms.md ; https://github.com/vercel-labs/web-interface-guidelines",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Mark done updates the row at once and reconciles on response",
@@ -740,7 +740,7 @@
       "severity": "major",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/restraint/SKILL.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "The ask was a date filter; the change adds a date filter",
@@ -770,7 +770,7 @@
       "severity": "minor",
       "threshold": 0.8,
       "source": "https://github.com/raphaelsalaja/userinterface-wiki/blob/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills/rules/duration-max-300ms.md",
-      "status": "proposed",
+      "status": "accepted",
       "examples": {
         "pass": [
           "Full-width bottom sheet opens in 500ms on cubic-bezier(0.32, 0.72, 0, 1)",
