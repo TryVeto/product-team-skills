@@ -51,3 +51,8 @@ Each folder carries the upstream `LICENSE`. Every source pinned below is MIT.
 
 - `raphaelsalaja/skills`: MIT, commit `80c0b852733da6a1b992ee0da72f2784c5797eee` (2026-11-29). A rule source in `agents/product-designer/improvement/SOURCES.md`. Not pinned: `product-shot`, `package-my-work` and others run Node scripts and record the screen, and the principle skills overlap `better-*` without a matched comparison.
 - `GoogleChrome/modern-web-guidance`: Apache 2.0, version 1.0. A rule source, not pinned. It installs with `npx` and is a platform reference rather than a design owner.
+
+## Anthropic, `anthropics/skills`
+
+- Commit `6e83444ffacecd38b93d1be8381967de84a427f6` (2026-12-01). Apache 2.0, see `skills/frontend-design/LICENSE.txt`.
+- Pinned 2026-12-02, byte-identical to upstream: `frontend-design`.
