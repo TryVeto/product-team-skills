@@ -32,7 +32,12 @@ Each folder carries the upstream `LICENSE`. Every source pinned below is MIT.
 
 ## Emil Kowalski, `emilkowalski/skills`
 
-- Commit `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`, per `references/product-design-agent/EXISTING_REPO.md`. Already in the repo with a license beside each skill. Not re-checked here.
+- Commit `cdc447ac47ade70daa931b5134a56f9ba0b26e95` (2026-11-29). MIT, copyright 2026 Emil Kowalski. Each folder carries the upstream `LICENSE`.
+- Re-pinned 2026-12-02, byte-identical to upstream: all 20 skills, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `write-swift`.
+- Changed since `64eb3deb`: `gestures` and `pick-ui-library` now default drawers and bottom sheets to Base UI's Drawer instead of Vaul, and keep Vaul where a project already uses it. The other 18 were already identical.
+- Overlap: `emil-design-eng` is the same author's design-engineering skill installed elsewhere; the motion skills overlap `better-motion` and `make-interfaces-feel-better`. Present, not owners, until a matched comparison.
+- Not pinned: the repo root's `ui-cheatsheet.md`, `performance-cheatsheet.md` and `.claude-plugin/`, which sit outside the skill folders.
+- Checked: Markdown only, no scripts. `animate-expo` names `npx expo install` for the reader's own project; nothing downloads on its own.
 
 ## Considered and not pinned, 2026-11-28
 
