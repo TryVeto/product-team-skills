@@ -29,7 +29,7 @@ Opened on demand:
 - `TOOLS.md`: every MCP server, plugin and CLI, what each is for, and the order to reach for them.
 - `commands/`: slash commands for designing a new interface, reviewing, stress testing, collecting references, learning taste, reading a trace, the sidecar check, and the weekly review.
 - `checks/`: four code gates, the sidecar, Failproof AI policies, evaluations, queries and dashboards.
-- `kb/rules.json`: the sidecar's rule base, 65 rules. 23 live code rules, 10 accepted code rules whose gate is not built yet, 1 live Jev question and 30 awaiting calibration.
+- `kb/rules.json`: the sidecar's rule base, 65 rules. 33 live code rules, 1 live Jev question, 30 Jev questions awaiting calibration, and 1 live judge rule.
 - `evals/`: the fixed briefs and the blind comparison procedure.
 - `improvement/LOOP.md`: how the agent gets better with use.
 - `memory/`: one dated note per working day.

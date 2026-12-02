@@ -14,6 +14,7 @@ Rules:
   2. The record is never named with one of the retired artifact names.
   3. No exclamation points.
   4. No filler adjectives (list from workflows/product-design.yaml).
+  5. Loading and follow-up labels use a single ellipsis character.
 
 Rule 1 is a heuristic: a claim word passes when a negator comes earlier
 in the same sentence. A person still reads what it flags and what it
@@ -21,6 +22,7 @@ lets through.
 """
 import re
 import sys
+from html.parser import HTMLParser
 
 # Rule 1. Stems and phrases that may appear only when negated.
 CLAIMS = [
@@ -40,6 +42,38 @@ NEGATORS = re.compile(
 )
 SENTENCE = re.compile(r"[^.?\n]+[.?]?")
 TAGS = re.compile(r"<[^>]+>")
+ELLIPSIS_LABEL = re.compile(
+    r"(?:loading|saving|sending|searching|uploading|downloading|processing|"
+    r"rename|browse|choose file|open file|save as|export|import)\s*\.\.\.", re.I,
+)
+
+
+class _Labels(HTMLParser):
+    """Collect text runs, keeping label text split across inline tags together."""
+
+    BOUNDARIES = {"button", "p", "div", "li", "a", "label", "br", "option", "td"}
+    IGNORED = {"script", "style", "template", "pre", "code"}
+
+    def __init__(self):
+        super().__init__()
+        self.runs = [[]]
+        self.ignored = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.IGNORED:
+            self.ignored.append(tag)
+        if tag in self.BOUNDARIES and not self.ignored:
+            self.runs.append([])
+
+    def handle_endtag(self, tag):
+        if self.ignored and self.ignored[-1] == tag:
+            self.ignored.pop()
+        if tag in self.BOUNDARIES and not self.ignored:
+            self.runs.append([])
+
+    def handle_data(self, data):
+        if not self.ignored:
+            self.runs[-1].append(data)
 
 
 def _find(patterns, text):
@@ -49,6 +83,13 @@ def _find(patterns, text):
 def check(text):
     """Return a list of (rule, word, sentence) findings."""
     findings = []
+    labels = _Labels()
+    labels.feed(text)
+    labels.close()
+    for run in labels.runs:
+        label = " ".join("".join(run).split())
+        if ELLIPSIS_LABEL.fullmatch(label):
+            findings.append(("three-dot ellipsis", "...", label))
     text = TAGS.sub(" ", text)
     for m in SENTENCE.finditer(text):
         s = m.group(0).strip()
@@ -86,6 +127,11 @@ def selftest():
         assert check(t), "should fail: " + t
     for t in good:
         assert not check(t), "should pass: " + t + " -> " + str(check(t))
+    for t in ("<button>Rename...</button>", "<p><span>Saving</span>...</p>"):
+        assert any(rule == "three-dot ellipsis" for rule, _, _ in check(t)), t
+    for t in ("<button>Rename…</button>", "<p>Loading…</p>", "<p>Then try saving...</p>",
+              "<script>Saving...</script><code>Rename...</code>"):
+        assert not any(rule == "three-dot ellipsis" for rule, _, _ in check(t)), t
     print("selftest ok")
 
 

@@ -676,7 +676,7 @@
    "check": "copy:three-dot ellipsis",
    "severity": "polish",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "Rename…",
@@ -696,10 +696,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:navigation without anchor",
+   "check": "markup:M14",
    "severity": "serious",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "<a href=\"/cases/42\">Case 42</a>",
@@ -719,10 +719,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:animated layout property",
+   "check": "markup:M15",
    "severity": "serious",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      ".sheet{transition:transform 200ms ease-out}",
@@ -742,10 +742,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:media without dimensions",
+   "check": "markup:M16",
    "severity": "polish",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "<img src=\"map.png\" width=\"640\" height=\"360\" alt=\"Route map\">",
@@ -765,10 +765,10 @@
     "form"
    ],
    "checker": "code",
-   "check": "markup:input without type or autocomplete",
+   "check": "markup:M17",
    "severity": "polish",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "<input type=\"email\" name=\"email\" autocomplete=\"email\">",
@@ -788,10 +788,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:dark theme without color-scheme",
+   "check": "markup:M18",
    "severity": "polish",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      ":root[data-theme=\"dark\"]{color-scheme:dark}",
@@ -811,10 +811,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:select without explicit colors",
+   "check": "markup:M19",
    "severity": "polish",
    "source": "https://github.com/vercel-labs/web-interface-guidelines Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "select{background-color:var(--color-surface);color:var(--color-text)}",
@@ -834,10 +834,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:role dialog outside dialog element",
+   "check": "markup:M20",
    "severity": "serious",
    "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "<dialog id=\"confirm\" aria-labelledby=\"confirm-title\">…</dialog>",
@@ -857,10 +857,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:autofocus on destructive button",
+   "check": "markup:M21",
    "severity": "blocking",
    "source": "https://github.com/raphaelsalaja/skills/blob/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays/SKILL.md Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "<button autofocus>Cancel</button><button class=\"danger\">Delete case</button>",
@@ -880,10 +880,10 @@
     "any"
    ],
    "checker": "code",
-   "check": "markup:font-size in px",
+   "check": "markup:M22",
    "severity": "polish",
    "source": "https://github.com/GoogleChrome/modern-web-guidance Accepted by Sebastian 2026-12-02 (\"LGTM\").",
-   "status": "calibrating",
+   "status": "live",
    "examples": {
     "pass": [
      "body{font-size:1rem;line-height:1.5}",
