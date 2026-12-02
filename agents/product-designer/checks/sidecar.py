@@ -99,7 +99,10 @@ def run(folder, surfaces=(), answers=None, rules=None):
     for r in rules:
         item = {"id": r["id"], "title": r["title"], "severity": r["severity"],
                 "source": r["source"], "checker": r["checker"], "detail": ""}
-        if r["checker"] == "code":
+        if r["checker"] == "code" and r.get("status") != "live":
+            item["status"] = "not built"
+            item["detail"] = "accepted; gate line not built yet"
+        elif r["checker"] == "code":
             kind = r["check"].split(":")[0]
             untested = {"contrast": not has_pairs, "render": not has_render}.get(kind, not has_states)
             hits = found.get(r["check"], [])
@@ -138,7 +141,8 @@ def report(out):
           f"{sum(x['status'] == 'pass' for x in r)} passed.")
     for i, x in enumerate(fails, 1):
         print(f"{i}. {x['severity']:9}{x['title']} ({x['id']}): {x['detail']}  [source: {x['source']}]")
-    for label, status in (("Untested", "untested"), ("Look at", "look"), ("Not asked", "not asked")):
+    for label, status in (("Untested", "untested"), ("Look at", "look"), ("Not asked", "not asked"),
+                          ("Gate not built", "not built")):
         ids = [f"{x['id']} {x['title']}" for x in r if x["status"] == status]
         if ids:
             print(f"{label}: " + "; ".join(ids))
@@ -162,7 +166,9 @@ def selftest():
     json.dump({"findings": []}, open(os.path.join(d, "render.json"), "w"))
     out = run(d)
     assert out["score"] == 100 and not out["blocked"], out
-    assert len(out["questions"]) == 12
+    assert len(out["questions"]) == 27
+    nb = [x for x in out["results"] if x["status"] == "not built"]
+    assert nb and all(x["checker"] == "code" for x in nb), nb   # accepted code rule without a gate: never a silent pass
     out = run(d, answers={"R-101": 0.95, "R-103": 0.2})
     look = [x["id"] for x in out["results"] if x["status"] == "look"]
     assert look == ["R-103"] and not out["blocked"], look   # uncalibrated rule cannot block
