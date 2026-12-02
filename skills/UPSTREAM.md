@@ -46,3 +46,8 @@ Each folder carries the upstream `LICENSE`. Every source pinned below is MIT.
 - Every pinned Jakub and Layers folder holds only Markdown and one `agents/openai.yaml`. No scripts.
 - A search for shell downloads, installers and instructions aimed at the agent found none in the pinned folders.
 - Not done: a full read of every reference file, and any run of the skills.
+
+## Considered and not pinned, 2026-12-02
+
+- `raphaelsalaja/skills`: MIT, commit `80c0b852733da6a1b992ee0da72f2784c5797eee` (2026-11-29). A rule source in `agents/product-designer/improvement/SOURCES.md`. Not pinned: `product-shot`, `package-my-work` and others run Node scripts and record the screen, and the principle skills overlap `better-*` without a matched comparison.
+- `GoogleChrome/modern-web-guidance`: Apache 2.0, version 1.0. A rule source, not pinned. It installs with `npx` and is a platform reference rather than a design owner.
