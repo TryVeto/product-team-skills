@@ -167,8 +167,21 @@ def selftest():
     out = run(d)
     assert out["score"] == 100 and not out["blocked"], out
     assert len(out["questions"]) == 27
-    nb = [x for x in out["results"] if x["status"] == "not built"]
-    assert nb and all(x["checker"] == "code" for x in nb), nb   # accepted code rule without a gate: never a silent pass
+    new_code = [r for r in load_rules() if r["id"] in {f"R-{i:03}" for i in range(52, 62)}]
+    pending = {**next(r for r in new_code if r["id"] == "R-060"), "status": "calibrating"}
+    out = run(d, rules=[pending])
+    assert out["results"][0]["status"] == "not built" and not out["blocked"], out
+    assert run(d, ("form",), rules=new_code)["score"] == 100
+    sample = os.path.join(d, "states", "failing.html")
+    open(sample, "w").write("""
+        <style>html.dark{background:#000}select{border:0}.sheet{transition:height 200ms;font-size:16px}</style>
+        <p>Saving...</p><button onclick="location.assign('/settings')">Settings</button>
+        <img src="map.png" alt="Route map"><input name="email"><select aria-label="Filter"></select>
+        <div class="modal-portal">Confirm</div><button class="danger" autofocus>Delete case</button>
+    """)
+    out = run(d, ("form",), rules=new_code)
+    assert out["blocked"] and len(out["results"]) == 10 and all(x["status"] == "fail" for x in out["results"]), out
+    os.remove(sample)
     out = run(d, answers={"R-101": 0.95, "R-103": 0.2})
     look = [x["id"] for x in out["results"] if x["status"] == "look"]
     assert look == ["R-103"] and not out["blocked"], look   # uncalibrated rule cannot block

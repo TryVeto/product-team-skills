@@ -35,6 +35,8 @@ Each line keeps its source, date and scope. A narrower rule beats a wider one. A
 
 - 2026-12-02, Sebastian, rules: accepted all 28 proposals in `kb/proposed/2026-12-02.json` (R-052 to R-061, R-123 to R-140) with "LGTM". They replaced nothing; they are new. Jev rules entered `kb/rules.json` as calibrating. The 10 code rules are accepted but their gate lines are not built, so the sidecar reports them as "not built". R-140 sets motion durations: 300ms for anything the user starts, 500ms only for full-width edge sheets; easing and the motion owner in conflict 3 stay open.
 
+- 2026-12-02, rules: the 10 code gates for R-052 to R-061 went live in the sidecar.
+
 ## Open conflicts (Sebastian decides; do not pick)
 
 2. **Maker skill.** The practitioner index calls Rauno Freiberg secondary. The loop runs his skill as the maker. The stale YAML comment was removed on 2026-11-27; the maker skill is unchanged until the pilot ends.
