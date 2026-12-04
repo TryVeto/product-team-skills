@@ -99,10 +99,7 @@ def run(folder, surfaces=(), answers=None, rules=None):
     for r in rules:
         item = {"id": r["id"], "title": r["title"], "severity": r["severity"],
                 "source": r["source"], "checker": r["checker"], "detail": ""}
-        if r["checker"] == "code" and r.get("status") != "live":
-            item["status"] = "not built"
-            item["detail"] = "accepted; gate line not built yet"
-        elif r["checker"] == "code":
+        if r["checker"] == "code":
             kind = r["check"].split(":")[0]
             untested = {"contrast": not has_pairs, "render": not has_render}.get(kind, not has_states)
             hits = found.get(r["check"], [])
@@ -141,8 +138,7 @@ def report(out):
           f"{sum(x['status'] == 'pass' for x in r)} passed.")
     for i, x in enumerate(fails, 1):
         print(f"{i}. {x['severity']:9}{x['title']} ({x['id']}): {x['detail']}  [source: {x['source']}]")
-    for label, status in (("Untested", "untested"), ("Look at", "look"), ("Not asked", "not asked"),
-                          ("Gate not built", "not built")):
+    for label, status in (("Untested", "untested"), ("Look at", "look"), ("Not asked", "not asked")):
         ids = [f"{x['id']} {x['title']}" for x in r if x["status"] == status]
         if ids:
             print(f"{label}: " + "; ".join(ids))
@@ -166,22 +162,7 @@ def selftest():
     json.dump({"findings": []}, open(os.path.join(d, "render.json"), "w"))
     out = run(d)
     assert out["score"] == 100 and not out["blocked"], out
-    assert len(out["questions"]) == 27
-    new_code = [r for r in load_rules() if r["id"] in {f"R-{i:03}" for i in range(52, 62)}]
-    pending = {**next(r for r in new_code if r["id"] == "R-060"), "status": "calibrating"}
-    out = run(d, rules=[pending])
-    assert out["results"][0]["status"] == "not built" and not out["blocked"], out
-    assert run(d, ("form",), rules=new_code)["score"] == 100
-    sample = os.path.join(d, "states", "failing.html")
-    open(sample, "w").write("""
-        <style>html.dark{background:#000}select{border:0}.sheet{transition:height 200ms;font-size:16px}</style>
-        <p>Saving...</p><button onclick="location.assign('/settings')">Settings</button>
-        <img src="map.png" alt="Route map"><input name="email"><select aria-label="Filter"></select>
-        <div class="modal-portal">Confirm</div><button class="danger" autofocus>Delete case</button>
-    """)
-    out = run(d, ("form",), rules=new_code)
-    assert out["blocked"] and len(out["results"]) == 10 and all(x["status"] == "fail" for x in out["results"]), out
-    os.remove(sample)
+    assert len(out["questions"]) == 12
     out = run(d, answers={"R-101": 0.95, "R-103": 0.2})
     look = [x["id"] for x in out["results"] if x["status"] == "look"]
     assert look == ["R-103"] and not out["blocked"], look   # uncalibrated rule cannot block

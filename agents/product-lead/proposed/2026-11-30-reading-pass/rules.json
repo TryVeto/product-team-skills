@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "note": "Proposed rule records from the weekly reading pass, 2026-11-30. Not loaded by the sidecar. Wording is ours; each source is linked. Accepted code rules need a gate line and Sebastian's agreement on any threshold before going live.",
+  "rules": [
+    {
+      "id": "R-052",
+      "title": "Selected and open states come from the real attribute",
+      "rule": "When something looks selected, pressed, open, current or disabled, that look is driven by the native or ARIA attribute that says so (aria-selected, aria-pressed, aria-expanded, aria-current, disabled), not by a class alone. The look and what assistive tech hears can then never disagree.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "markup:state class without matching state attribute",
+      "severity": "major",
+      "source": "https://alvaromontoro.com/blog/68117/teach-a-practical-hierarchy-for-styling-design-systems (Alvaro Montoro, 2026-11-20; seen via HeyDesigner 2026-11-23)",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "Markup gate: flag an element whose class contains selected, active, current, open, expanded, pressed or disabled when it carries no matching aria-*/native attribute. Radix/shadcn data-state is fine as long as the aria attribute is also present.",
+      "examples": {
+        "pass": [
+          "<button aria-pressed=\"true\" class=\"aria-pressed:bg-[var(--color-selected)]\">Week</button>",
+          "<div role=\"gridcell\" aria-selected=\"true\">Tue 14</div> styled through [aria-selected=true]"
+        ],
+        "fail": [
+          "<div class=\"day is-selected\">14</div> with no aria-selected",
+          "<a class=\"nav-item active\" href=\"/calendar\">Calendar</a> with no aria-current"
+        ]
+      }
+    },
+    {
+      "id": "R-053",
+      "title": "Nothing moves under the pointer",
+      "rule": "Content that arrives late (a warning, a fetched row, a web font) takes space reserved for it, so no button or row jumps while the officer is reaching for it. A jump under the pointer is how the wrong item gets approved.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "render:unexpected layout shift",
+      "severity": "major",
+      "source": "https://gobacktobasics.com (Rauno Freiberg, 2026-11-25: 'I will not cause layout shift'); https://developer.chrome.com/blog/modern-web-guidance-v1 (Chrome, 2026-11-10: layout-shift prevention named as a gap in model-written code)",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "Render gate: record layout-shift entries without recent input from first paint through each scripted step. Candidate threshold for Sebastian: 0.1 cumulative at load (the published 'good' line) and zero shifts of a button or row during an interact.mjs step. Threshold is his call.",
+      "examples": {
+        "pass": [
+          "The loading state of the day view holds each event row at its final height, so rows fill in without moving",
+          "A field's error message appears in a slot reserved under the field; nothing below it moves"
+        ],
+        "fail": [
+          "A 'Title not yet verified' banner loads late above the list and pushes the Approve button down 40px",
+          "The calendar grid reflows when Inter finishes loading because the fallback font has different metrics"
+        ]
+      }
+    },
+    {
+      "id": "R-054",
+      "title": "An open dialog owns the keyboard",
+      "rule": "While a modal dialog is open, Tab stays inside it and the page behind is inert. Escape closes it, and focus returns to the control that opened it.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "interact:focus escapes open dialog or is not restored",
+      "severity": "major",
+      "source": "https://developer.chrome.com/blog/modern-web-guidance-v1 (Chrome, 2026-11-10: keyboard focus and inert management named as a gap in model-written code)",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "interact.mjs step: open each dialog, press Tab 20 times and check document.activeElement stays inside it; press Escape and check focus is back on the opener.",
+      "examples": {
+        "pass": [
+          "A native <dialog> opened with showModal(); Tab cycles Cancel and Delete reminder only",
+          "After Escape closes 'Delete this reminder?', focus is back on the reminder's Delete button"
+        ],
+        "fail": [
+          "A div modal where the fourth Tab lands on a day cell in the calendar behind it",
+          "Closing the dialog drops focus to the top of the page, so the officer loses their place"
+        ]
+      }
+    }
+  ]
+}

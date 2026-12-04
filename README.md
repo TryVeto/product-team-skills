@@ -1,3 +1,5 @@
+> **This repository is a mirror of the Product Lead agent in Agenta.** Agenta is the source of truth. Edit the agent there; changes made here are overwritten on the next sync (drift is saved for review in Agenta first).
+
 ![12 skills and 1 MCP server from the Veto product team](assets/hero.png)
 
 # product-team-skills

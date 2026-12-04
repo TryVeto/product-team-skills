@@ -25,11 +25,6 @@ Read when a rule record needs a source, or once a month for new rules. Each cand
 
 - **Anthropic, "Improving frontend design through skills"** (claude.com/resources, 2025-11-12). A method source, not a style source. What transfers: name the defaults a model converges on, give concrete alternatives, and keep each skill small and loaded only when needed. Proposed as R-118 in `kb/proposed/2026-11-28.json`.
 
-- **raphaelsalaja/skills** (`raphaelsalaja/skills`, MIT, commit `80c0b85`, 2026-11-29). 35 skills by the userinterface-wiki author. A rule source, not pinned: several skills run scripts or record the screen, and the rest overlap `better-*`. The principle skills (`overlays`, `motion`, `color`, `forms`, `states`, `stress`, `restraint`, `animate`) are the ones worth mining.
-- **Google Chrome, Modern Web Guidance** (`GoogleChrome/modern-web-guidance`, Apache 2.0, 1.0 released 2026-11-10, with Edge and Mozilla on its governance). Platform features and how to use them, not taste. Mine it for code rules where the platform now does the job (top layer, text scale, dark mode, transitions). Rules in our own words with a link; keep the NOTICE if any text is ever copied.
-
-First mined 2026-12-02: 27 records (R-052 to R-061 for code, R-123 to R-139 for judgment) in `kb/proposed/2026-12-02.json`, from Vercel, userinterface-wiki, raphaelsalaja/skills and Modern Web Guidance, checked against `rules.json` and the 2026-11-28 batch for overlap.
-
 A source is added only if it teaches a new decision, exposes a failure, shows better execution or improves a check.
 
 ## The weekly pass
