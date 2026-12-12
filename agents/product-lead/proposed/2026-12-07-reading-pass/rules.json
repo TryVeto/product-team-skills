@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "note": "Proposed rule records from the weekly reading pass, 2026-12-07. Not loaded by the sidecar. Wording is ours; each source is linked, nothing copied. All examples use invented data. Accepted code rules need a gate line, and Sebastian's agreement on any threshold, before going live.",
+  "rules": [
+    {
+      "id": "R-055",
+      "title": "Works under Windows contrast themes",
+      "rule": "With a Windows contrast theme on (forced colors), every control, focus ring, selected item, divider and status shape is still visible. Anything drawn only with a background color or a box-shadow disappears in that mode, so it needs a border, an outline or a system color as well.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "render:forced-colors (proposed V8) plus markup:focus ring drawn only with box-shadow",
+      "severity": "serious",
+      "source": "https://alvaromontoro.com/blog/68118/system-colors-in-css (Alvaro Montoro, 2026-12-03; seen via HeyDesigner 2026-12-04). Method already in kit/skills/better-accessibility (focus-and-keyboard.md); this makes it a checked rule for a Windows audience.",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "Two countable halves. Markup: flag any :focus or :focus-visible rule that removes the outline and draws the ring with box-shadow only (box-shadow is dropped in forced colors). Render: re-run render_gate with Playwright's forcedColors: 'active' emulation, Tab through every control and fail if the focused element's outline width is 0 and it has no border change; also fail if a selected row or toggle has the same computed border and outline as its unselected siblings.",
+      "examples": {
+        "pass": [
+          "The selected file row in the inbox has a 2px left border as well as its tinted background, so it still reads as selected when Windows High Contrast flattens the tint.",
+          "Focus ring: outline: 2px solid var(--color-focus); outline-offset: 2px. Under forced colors the browser repaints it in the system Highlight color and it stays visible."
+        ],
+        "fail": [
+          "Focus ring: outline: none; box-shadow: 0 0 0 2px var(--color-focus). In a contrast theme the shadow is removed and focus vanishes.",
+          "'Funds received' and 'Funds pending' chips told apart only by their fill color, with no border or icon; in a contrast theme both become identical outlined text."
+        ]
+      }
+    },
+    {
+      "id": "R-056",
+      "title": "The answer on screen matches the question on screen",
+      "rule": "When an officer changes a search, filter or selection before the last request returns, a late reply for the old question is dropped. The results, the detail pane and any count always belong to what the field or selection says now.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "interact:out-of-order replies (proposed)",
+      "severity": "blocking",
+      "source": "https://karlkoch.me/writing/what-i-check-before-shipping-ai-generated-ui/ (Karl Koch, 2026-12-01; seen via HeyDesigner 2026-12-01).",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "interact.mjs step type: intercept the screen's data route with page.route, hold the first request for 1.5 s and answer the second at once, type query A then query B, wait for both, then assert the results header, rows and any count match B. Repeat for clicking file 1 then file 2 in a list with a detail pane. Measured on every screen with search, filter or list-and-detail.",
+      "examples": {
+        "pass": [
+          "Officer types 'Halvorsen', then corrects it to 'Halverson' before the first search returns. The first reply arrives last and is ignored; the list shows Halverson results under the field reading 'Halverson'.",
+          "Officer clicks file 24-0318, then 24-0321 quickly. The detail pane shows 24-0321 only, even though 24-0318's data came back second."
+        ],
+        "fail": [
+          "The field reads 'Halverson' but the list shows the three Halvorsen files, because the older reply landed last.",
+          "The list highlights file 24-0321 while the detail pane shows 24-0318's wire instructions."
+        ]
+      }
+    },
+    {
+      "id": "R-057",
+      "title": "A part the kit doesn't have says so",
+      "rule": "When a screen needs something no kit component does, build it, and mark its root with what it is, the job it does and why no kit component fit. Nothing new enters a screen unlabelled, so every gap in the kit is visible and goes to a decision instead of drifting into the product.",
+      "applies_to": ["any"],
+      "checker": "code",
+      "check": "markup:unlabelled new part (proposed)",
+      "severity": "serious",
+      "source": "https://nayaramarques.com/design-system (Nayara Marques, 'A design system AI can build from', 2026; seen via HeyDesigner 2026-12-03). Extends SOUL belief 6 ('a new token needs a named gap') from tokens to components.",
+      "status": "proposed",
+      "gate_candidate": true,
+      "gate_note": "Markup gate on the source: a component in feature code whose root is a raw HTML element styled with classes, rather than a kit component (shadcn roots carry data-slot), must carry data-new, data-job and data-why. Count unlabelled roots; target zero. Labelled parts are listed in the round's report for Sebastian to keep, fold into the kit or drop.",
+      "examples": {
+        "pass": [
+          "<div data-new=\"signature-pad\" data-job=\"capture the buyer's signature on the closing statement\" data-why=\"no kit component takes drawn input\">",
+          "A wire-amount field built from the kit Input, marked data-new=\"amount-input\" data-base=\"Input\" data-why=\"needs fixed decimals and a currency prefix\"."
+        ],
+        "fail": [
+          "A hand-built three-dot menu of divs with Tailwind classes in a table cell, beside the kit's menu button, with no label.",
+          "A new 'status pill' styled inline on the calendar screen that duplicates the kit Badge with a different radius, unmarked."
+        ]
+      }
+    }
+  ]
+}
