@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "note": "Proposed rule records from the weekly reading pass, 2026-12-14. Not loaded by the sidecar. Wording is ours; each source is linked, nothing copied. All examples use invented data. Accepted code rules need a gate line, and Sebastian's agreement on any threshold, before going live.",
+ "rules": [
+  {
+   "id": "R-058",
+   "title": "Fixed parts keep their shape; long text gives way",
+   "rule": "In a row that pairs a fixed-size part (status shape, avatar, checkbox, icon, icon button) with text, the fixed part never shrinks and the text is the part that wraps or truncates. A long file number, address or email never pushes the row past its pane.",
+   "applies_to": ["any"],
+   "checker": "code",
+   "check": "markup:flex child with round radius, svg or checkbox and no flex-shrink 0; markup:ellipsis or truncate on a flex child with no min-width 0; render:round element whose width and height differ by more than 1px; render:pane whose scrollWidth exceeds its clientWidth",
+   "severity": "serious",
+   "source": "jakubkrehel/skills, better-layout, section on which children shrink (commits ee62c73 and f8457b0, 2026-12-07 to 2026-12-12, MIT): https://github.com/jakubkrehel/skills/tree/main/skills/better-layout . Related live rule: no text cut off without an ellipsis. This rule is what makes that ellipsis actually appear in a flex row.",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "Markup half in markup_gate.py: flag a flex child carrying rounded-full, border-radius 50%, an svg or a checkbox without flex-shrink 0 (shrink-0), and a flex child with text-overflow ellipsis or truncate without min-width 0 (min-w-0). Render half in render_gate.mjs at the narrowest width: fail any element with computed border-radius of half its size or more whose rendered width and height differ by over 1px, and any scroll container whose scrollWidth exceeds clientWidth by over 1px without overflow-x auto.",
+   "examples": {
+    "pass": [
+     "Inbox row at a narrow pane: the round 'Funds pending' status dot stays a 10px circle; the subject 'Re: Closing docs for 4417 Larkspur Lane, Unit B' truncates with an ellipsis and shows in full on hover and focus.",
+     "Calendar event chip: the 16px clock icon keeps its size and the title 'Signing with the Okafor family' wraps to two lines inside the chip."
+    ],
+    "fail": [
+     "The sender avatar in a narrow inbox row is squeezed from a 28px circle into a 19 by 28 oval because the long subject beside it won.",
+     "File number ESC-2026-004417-REFI in a flex row with no min-width 0: the ellipsis never appears and the row pushes the detail pane 60px past the window edge."
+    ]
+   }
+  },
+  {
+   "id": "R-059",
+   "title": "Works snapped beside Outlook",
+   "rule": "Every screen works at the narrowest window we support: half of a 1920 by 1080 laptop screen at 150% Windows scaling, about 640 by 690 CSS pixels. Nothing scrolls sideways, nothing is clipped, and the main action of each state stays reachable. Layout changes at that size are repairs (wrap, stack, cap), never a different product.",
+   "applies_to": ["any"],
+   "checker": "code",
+   "check": "render:add 640 to the gate widths; fail when the page scrolls sideways, a control is clipped or covered, or the state's primary action is outside the viewport with no scroll path to it",
+   "severity": "serious",
+   "source": "Method from jakubkrehel/skills, viewport-audit (added 2026-12-06, sweep added 2026-12-08, MIT): https://github.com/jakubkrehel/skills/tree/main/skills/viewport-audit . The 640px figure is ours: 1920 / 1.5 / 2. That officers snap Palomar beside Outlook is inferred from MEMORY (they live in Outlook); no usage data.",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "Threshold change: render_gate.mjs default --widths goes from 1440,1180 to 1440,1180,640 at height 690, and a new code (proposed V9) fails when document scrollWidth exceeds clientWidth by over 1px or when the element marked data-primary has a bounding box outside the viewport after scrolling the page to it. Needs Sebastian's agreement on 640 as the floor; if the Engineer sets an Electron minimum window size, the gate uses that number instead.",
+   "examples": {
+    "pass": [
+     "Inbox at 640px: the file list and the open message stack into one column with a Back button; 'Record review' stays in view at the top of the message.",
+     "Calendar week view at 640px switches to a three-day view with arrows to move by day, and each event title still shows at least its first line."
+    ],
+    "fail": [
+     "Calendar week view at 640px keeps seven columns; Thursday to Sunday run off the right edge and the window scrolls sideways.",
+     "The detail pane keeps a fixed 720px width, so at 640px 'Record review' sits past the right edge with no way to reach it except resizing the window."
+    ]
+   }
+  },
+  {
+   "id": "R-060",
+   "title": "A click during an animation counts",
+   "rule": "Anything that opens, closes or switches with motion can be reversed halfway. The state changes on the click, the motion only shows it. No click is ignored, queued or blocked while something animates, and a closing overlay stops catching clicks the moment it starts closing.",
+   "applies_to": ["any"],
+   "checker": "code",
+   "check": "interact:open then close each dialog, menu, drawer and popover within 100ms; toggle each switch and tab five times in one second; press Escape halfway through an opening; click the page behind a closing overlay",
+   "severity": "serious",
+   "source": "emilkowalski/skills, interrupt-ui (fba220c, 2026-12-08, MIT): https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui . Puts a check behind SOUL's refusal of motion the user must wait through. Sets no duration or easing, so it does not touch open conflict 3 (motion owner).",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "An interact.mjs step list run on every state with motion: after each sequence, the final open or selected state equals the last input; after Escape mid-opening, the overlay is closed and focus is on its trigger; a click at a point behind a closing overlay reaches the element underneath. Fails also on any isAnimating guard or disabled trigger during a transition found in markup.",
+   "examples": {
+    "pass": [
+     "The officer opens the 'Wire details' drawer and clicks Close 80ms later: the drawer turns around from where it is and is shut, and focus is back on 'Wire details'.",
+     "Switching Day, Week, Day, Week quickly in the calendar ends on Week, the last click, with no replay of the earlier transitions."
+    ],
+    "fail": [
+     "The 'Add reminder' dialog ignores Escape until its 250ms entrance finishes, so the officer presses it twice and the second press closes the panel behind it.",
+     "After the file menu fades out, its invisible overlay still catches the next click for 200ms, so the click on 'Mark reviewed' does nothing."
+    ]
+   }
+  },
+  {
+   "id": "R-061",
+   "title": "A long list is one Tab stop",
+   "rule": "A list, toolbar, tab row or calendar grid is one stop for the Tab key. Arrow keys move inside it, and coming back with Tab lands on the item last used. A keyboard or screen-reader user never has to press Tab forty times to get past the inbox.",
+   "applies_to": ["any"],
+   "checker": "code",
+   "check": "interact:from the control before a composite widget, Tab reaches the control after it in at most two presses whatever its item count; arrow keys move focus between its items; Tab out and back returns to the last focused item",
+   "severity": "moderate",
+   "source": "Chrome DevRel, CSS Wrapped 2026, the focusgroup attribute (seen via HeyDesigner 2026-12-09): https://chrome.dev/css-wrapped-2026/ . Pattern from the WAI-ARIA Authoring Practices (roving tabindex). Mechanism note: focusgroup makes this declarative in Chromium; whether our Electron build's Chromium has it is not checked, so the Engineer feature-detects and falls back to roving tabindex.",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "interact.mjs: for each element with role list, listbox, grid, toolbar or tablist (or a focusgroup attribute) holding more than three focusable items, count Tab presses from the previous focusable to the next one outside it; fail above two. Then press ArrowDown or ArrowRight and check focus moved to the next item. Keyboard stays an accelerator: every action in the list is still a visible labelled button.",
+   "examples": {
+    "pass": [
+     "Inbox with 46 files: Tab moves from the search field into the list on the selected file, Down arrow walks the files, one more Tab goes to the 'Record review' button in the detail pane.",
+     "Calendar week grid: one Tab enters on today, arrow keys move by day, Tab leaves to the 'New reminder' button."
+    ],
+    "fail": [
+     "Every inbox row and each of its three row buttons are separate Tab stops, so reaching the detail pane takes 184 presses.",
+     "The toolbar 'Reply, Forward, Record review, Archive' is four Tab stops and arrow keys do nothing inside it."
+    ]
+   }
+  }
+ ]
+}
