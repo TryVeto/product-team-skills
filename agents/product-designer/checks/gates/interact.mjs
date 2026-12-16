@@ -112,7 +112,8 @@ for (let i = 0; i < steps.length; i++) {
     else if (s.do === "expect_text" || s.do === "expect_no_text") {
       const want = s.do === "expect_text";
       let seen = false;
-      try { await page.getByText(s.text, { exact: false }).first().waitFor({ state: "visible", timeout: want ? 3000 : 300 }); seen = true; } catch { seen = false; }
+      const visibleText = page.getByText(s.text, { exact: false }).and(page.locator(":visible"));
+      try { await visibleText.first().waitFor({ state: "visible", timeout: want ? 3000 : 300 }); seen = true; } catch { seen = false; }
       if (seen !== want) { rec.result = "fail"; rec.detail = want ? "text did not appear" : "text is present"; }
     } else { rec.result = "error"; rec.detail = "unknown step"; }
   } catch (e) { rec.result = "error"; rec.detail = String(e.message || e).split("\n")[0].slice(0, 200); }
