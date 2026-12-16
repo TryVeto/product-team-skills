@@ -128,9 +128,9 @@ function measure({ minFont, minHit }) {
     const size = parseFloat(getComputedStyle(el).fontSize);
     if (size < 14) out.push({ code: "V6", detail: `label "${label(el)}" at ${size}px, floor 14px (aim 15px)` });
   }
-  const doc = document.documentElement;
-  if (doc.scrollWidth > doc.clientWidth + 1) {
-    out.push({ code: "V4", detail: `content is ${doc.scrollWidth}px wide in a ${doc.clientWidth}px window` });
+  const scroller = document.scrollingElement ?? document.documentElement;
+  if (scroller.scrollWidth > scroller.clientWidth + 1) {
+    out.push({ code: "V4", detail: `content is ${scroller.scrollWidth}px wide in a ${scroller.clientWidth}px window` });
   }
   return { findings: out, unmeasured };
 }
