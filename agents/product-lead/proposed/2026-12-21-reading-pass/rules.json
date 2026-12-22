@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "note": "Proposed rule records from the weekly reading pass, 2026-12-21. Not loaded by the sidecar. Wording is ours; each source is linked, nothing copied. All examples use invented data. Accepted code rules need a gate line, and Sebastian's agreement on any threshold, before going live.",
+ "rules": [
+  {
+   "id": "R-062",
+   "title": "One click, one action",
+   "rule": "A control that commits something (add a note, mark a file reviewed, send a request, upload a document) acts once however many times it is clicked or Enter is pressed. It shows it is working from the first click, keeps its size and place while it works, and if the action fails it comes back ready to try again with the officer's input still there.",
+   "applies_to": ["any"],
+   "checker": "code",
+   "check": "interact: with the network slowed, double-click and double-press Enter on each committing control; fail when more than one request is sent, when no pending cue appears within 100ms, when the control's box moves or resizes by more than 1px while pending, or when a failed response clears the input or leaves the control disabled",
+   "severity": "serious",
+   "source": "jakubkrehel/make-interfaces-feel-better, feedback.md, sections on a pending Save that keeps Cancel still and on guarding duplicate submits (commit 2a1d3af, 2026-12-18, MIT): https://github.com/jakubkrehel/make-interfaces-feel-better/blob/2a1d3af/skills/make-interfaces-feel-better/feedback.md . Same mechanism shown in the text swap study at https://microinteractions.dev/ (MIT). Related: R-053 (nothing moves under the pointer, proposed), R-112 (failure never reads as done, live).",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "interact.mjs: a new step type that counts outgoing requests (Playwright route or request events) during a double activation, measures the control's bounding box before and during pending, and replays with a forced failure response. 100ms for the pending cue is a proposed threshold and needs Sebastian's agreement.",
+   "examples": {
+    "pass": [
+     "'Mark reviewed' on file ESC-2026-0417: the first click turns the label to 'Marking…' at the same width, a second click does nothing, one request goes out, and the row then reads 'Reviewed 9:14 by you'.",
+     "'Send to lender' fails on a dropped connection: the button returns to 'Send to lender', the attached note stays in the field, and a line under it reads 'Not sent. Check your connection and try again.'"
+    ],
+    "fail": [
+     "An officer double-clicks 'Add note' out of habit and the Okafor refinance file gets the same note twice.",
+     "'Request payoff' swaps its label for a spinner, shrinks by 60px and pulls 'Cancel' under the pointer, so the officer's second click cancels the request."
+    ]
+   }
+  },
+  {
+   "id": "R-063",
+   "title": "A refresh keeps the last good answer and says how old it is",
+   "rule": "When something already on screen is refreshed, the last good result stays visible, marked as updating, until the new one arrives. If the refresh fails, the old result stays with the time it was last current and a plain error with Retry; it never blanks and never reads as current. A refresh never undoes what the officer was doing: the selected row, typed text, scroll position and open panel stay as they were.",
+   "applies_to": ["any"],
+   "checker": "code+model",
+   "check": "interact: load a list, select a row, type in a field and scroll, then trigger one slow refresh and one failed refresh; fail when rows are replaced by placeholders during the slow refresh, when the failed refresh empties the view or shows no last-updated time and error, or when the selection, typed text or scroll position changes. model (Jev): can an officer tell which figures are current and which are from an earlier update?",
+   "severity": "serious",
+   "source": "jakubkrehel/make-interfaces-feel-better, feedback.md, section on replacing a skeleton: keep usable results during a refresh and tell stale from fresh (commit 2a1d3af, 2026-12-18, MIT): https://github.com/jakubkrehel/make-interfaces-feel-better/blob/2a1d3af/skills/make-interfaces-feel-better/feedback.md . OpenAI, 'How we built Intelligent UI in ChatGPT' (2026-12-18): a control the user moved stays where they left it while the rest of the answer arrives: https://openai.com/index/how-we-built-intelligent-ui . Related: SOUL belief 3 (show what the system knows), R-107, R-108, R-112 (live), R-056 (proposed).",
+   "status": "proposed",
+   "gate_candidate": true,
+   "gate_note": "Code half in interact.mjs: steps that stub a slow and a failing refresh, then compare row count, the selected row's aria-selected, a field's value and scrollTop before and after, and look for a visible last-updated time and a Retry button after failure. The Jev half judges whether current and older figures read differently; it is not a gate.",
+   "examples": {
+    "pass": [
+     "Inbox refresh after reconnecting: the 23 rows stay, an 'Updating' label sits beside the list header, the new message on file ESC-2026-0912 appears at the top, and the thread the officer had open stays open.",
+     "A calendar refresh fails at 10:42: Thursday's three signings stay, the header reads 'Last updated 10:31. Couldn't update. Retry', and nothing is grayed as though it were gone."
+    ],
+    "fail": [
+     "Clicking Refresh replaces the inbox with skeleton rows for four seconds, and the half-written reply to the title company is cleared when the list comes back.",
+     "A failed refresh of the closing checklist keeps yesterday's ticks with no time and no error, so 'Payoff letter received' looks current though the lender's update never arrived."
+    ]
+   }
+  }
+ ]
+}
